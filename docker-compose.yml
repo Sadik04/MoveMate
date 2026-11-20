@@ -1,0 +1,22 @@
+# Optional: run PostgreSQL in Docker instead of installing it.
+#   docker compose up -d      (start)
+#   docker compose down       (stop; data is kept in the "pgdata" volume)
+services:
+  db:
+    image: postgres:16
+    container_name: movemate-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: movemate
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  pgdata:

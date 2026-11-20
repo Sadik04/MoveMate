@@ -1,0 +1,121 @@
+import { useEffect, useState } from 'react';
+import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import { api } from '../api';
+import { API_URL } from '../config';
+import { Button, ErrorBox } from '../components/ui';
+import { colors } from '../theme';
+
+// Each role gets its own home screen after login.
+const ENDPOINT = {
+  customer: '/api/customer/home',
+  driver: '/api/driver/jobs',
+};
+
+export default function HomeScreen({ session, onLogout }) {
+  const { user, token } = session;
+  const [data, setData] = useState(null);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    const path = ENDPOINT[user.role];
+    if (!path) return;
+    api(path, { token })
+      .then(setData)
+      .catch((err) => (err.status === 401 ? onLogout() : setError(err.message)));
+  }, [user.role, token, onLogout]);
+
+  const firstName = user.fullName.split(' ')[0];
+
+  return (
+    <View>
+      <View style={styles.top}>
+        <View>
+          <Text style={styles.h1}>Hi, {firstName}</Text>
+          <Text style={styles.sub}>{user.email}</Text>
+        </View>
+        <View style={styles.rolePill}><Text style={styles.roleText}>{ROLE_LABEL[user.role]}</Text></View>
+      </View>
+      <ErrorBox message={error} />
+
+      {user.role === 'customer' && <CustomerHome data={data} />}
+      {user.role === 'driver' && <DriverHome data={data} />}
+      {(user.role === 'agency_staff' || user.role === 'admin') && (
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>Use the web dashboard</Text>
+          <Text style={styles.cardText}>
+            {ROLE_LABEL[user.role]} tools run on the web dashboard. Open {API_URL.replace(':5000', ':5173')} on your computer.
+          </Text>
+        </View>
+      )}
+
+      <Button title="Log out" variant="outline" onPress={onLogout} />
+    </View>
+  );
+}
+
+const ROLE_LABEL = { customer: 'Customer', driver: 'Driver', agency_staff: 'Agency Staff', admin: 'Super Admin' };
+
+// Screen C3 - Customer home
+function CustomerHome({ data }) {
+  return (
+    <>
+      <View style={styles.hero}>
+        <Text style={styles.heroTitle}>Plan a new move</Text>
+        <Text style={styles.heroText}>Instant estimates arrive in Sprint 2.</Text>
+      </View>
+      <View style={styles.stats}>
+        <Stat label="Active bookings" value={data ? data.activeBookings : null} />
+        <Stat label="All bookings" value={data ? data.totalBookings : null} />
+      </View>
+    </>
+  );
+}
+
+// Screen D1 - Driver assigned jobs
+function DriverHome({ data }) {
+  if (!data) return <ActivityIndicator color={colors.blue} style={{ marginVertical: 24 }} />;
+  return (
+    <View style={styles.card}>
+      <Text style={styles.cardTitle}>My jobs</Text>
+      {data.jobs.length === 0 ? (
+        <Text style={styles.cardText}>No jobs assigned yet. Agencies start assigning jobs in Sprint 4.</Text>
+      ) : (
+        data.jobs.map((j) => (
+          <View key={j.id} style={styles.job}>
+            <Text style={styles.jobRoute}>{j.pickup} → {j.dropoff}</Text>
+            <Text style={styles.cardText}>{new Date(j.moveDate).toLocaleString()} · {j.status}</Text>
+          </View>
+        ))
+      )}
+    </View>
+  );
+}
+
+function Stat({ label, value }) {
+  return (
+    <View style={styles.stat}>
+      <Text style={styles.statLabel}>{label}</Text>
+      {value === null ? <ActivityIndicator color={colors.blue} /> : <Text style={styles.statValue}>{value}</Text>}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginTop: 12, marginBottom: 20 },
+  h1: { fontSize: 24, fontWeight: '800', color: colors.ink },
+  sub: { fontSize: 13, color: colors.muted, marginTop: 2 },
+  rolePill: { backgroundColor: '#FFF4E6', borderRadius: 999, paddingHorizontal: 12, paddingVertical: 5 },
+  roleText: { color: '#B45309', fontWeight: '700', fontSize: 12 },
+  hero: { backgroundColor: colors.blue, borderRadius: 16, padding: 18, marginBottom: 16 },
+  heroTitle: { color: '#fff', fontSize: 18, fontWeight: '800' },
+  heroText: { color: '#DCE6FF', fontSize: 13, marginTop: 4 },
+  stats: { flexDirection: 'row', gap: 12, marginBottom: 6 },
+  stat: { flex: 1, backgroundColor: colors.light, borderRadius: 14, padding: 14 },
+  statLabel: { fontSize: 12, color: colors.muted, fontWeight: '600' },
+  statValue: { fontSize: 26, fontWeight: '800', color: colors.ink, marginTop: 4 },
+  card: { borderWidth: 1, borderColor: colors.line, borderRadius: 14, padding: 16, marginBottom: 6 },
+  cardTitle: { fontSize: 16, fontWeight: '800', color: colors.ink, marginBottom: 6 },
+  cardText: { fontSize: 13.5, color: colors.muted, lineHeight: 19 },
+  job: { paddingVertical: 10, borderTopWidth: 1, borderTopColor: colors.light },
+  jobRoute: { fontSize: 14, fontWeight: '700', color: colors.ink },
+});

@@ -1,0 +1,1114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2840" height="3880" viewBox="0 0 2840 3880" xmlns:c2pa="http://c2pa.org/manifest">
+<rect id="Background" x="0" y="0" width="2840" height="3880" fill="#F7F8FB"/>
+<g id="Header">
+<text x="60.0" y="70.0" font-family="Inter, Arial, sans-serif" font-size="32" font-weight="800" fill="#1F2A44" text-anchor="start">MoveMate — Complete UI Diagram (Low-fidelity wireframes &amp; navigation flow)</text>
+<text x="60.0" y="104.0" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="500" fill="#6B7593" text-anchor="start">24 screens · 4 roles · Customer mobile app (React Native), Agency &amp; Admin web dashboards (React.js), Driver mobile app</text>
+<rect x="2180.0" y="40.0" width="600.0" height="80.0" rx="12" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<line x1="2200.0" y1="68.0" x2="2260.0" y2="68.0" stroke="#2F6BFF" stroke-width="2.2"/>
+<polygon points="2260.0,68.0 2248.0,62.0 2248.0,74.0" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1" stroke-linejoin="round"/>
+<text x="2272.0" y="73.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#1F2A44" text-anchor="start">Navigation (user action)</text>
+<line x1="2200.0" y1="98.0" x2="2260.0" y2="98.0" stroke="#F59E0B" stroke-width="2.2" stroke-dasharray="7 5"/>
+<polygon points="2260.0,98.0 2248.0,92.0 2248.0,104.0" fill="#F59E0B" stroke="#F59E0B" stroke-width="1" stroke-linejoin="round"/>
+<text x="2272.0" y="103.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#1F2A44" text-anchor="start">Real-time data update across roles</text>
+</g>
+<g id="Lane: 1 · Customer Mobile App">
+<rect x="40.0" y="150.0" width="2760.0" height="1560.0" rx="20" fill="#FFFFFF" stroke="#E1E6F0" stroke-width="1.5"/>
+<rect x="40.0" y="150.0" width="12.0" height="1560.0" rx="6" fill="#2F6BFF" stroke="none" stroke-width="0"/>
+<text x="80.0" y="194.0" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#1F2A44" text-anchor="start">1 · Customer Mobile App</text>
+<text x="80.0" y="220.0" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#6B7593" text-anchor="start">Guest &amp; registered customer — estimate, book, pay, track, invoice</text>
+</g>
+<g id="C1 · ">
+<rect x="150.0" y="300.0" width="300.0" height="600.0" rx="36" fill="#FFFFFF" stroke="#2A3550" stroke-width="3"/>
+<rect x="265.0" y="312.0" width="70.0" height="18.0" rx="9" fill="#2A3550" stroke="#2A3550" stroke-width="1.2"/>
+<text x="180.0" y="326.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1F2A44" text-anchor="start">9:41</text>
+<text x="420.0" y="326.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#1F2A44" text-anchor="end">100%</text>
+<line x1="153.0" y1="390.0" x2="447.0" y2="390.0" stroke="#D5DBE7" stroke-width="1"/>
+<text x="174.0" y="370.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="800" fill="#1F2A44" text-anchor="start"></text>
+<rect x="240.4" y="918.0" width="119.2" height="30.0" rx="15" fill="#1F2A44" stroke="#1F2A44" stroke-width="1.2"/>
+<text x="300.0" y="938.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">C1 · Welcome</text>
+<rect x="250.0" y="450.0" width="100.0" height="100.0" rx="24" fill="#EAF0FF" stroke="#EAF0FF" stroke-width="1.2"/>
+<rect x="286.0" y="491.0" width="20.0" height="16.0" rx="3" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1.2"/>
+<rect x="306.0" y="496.0" width="10.0" height="11.0" rx="2" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1.2"/>
+<circle cx="292.0" cy="509.0" r="3.5" fill="#1F2A44" stroke="#1F2A44" stroke-width="1"/>
+<circle cx="310.0" cy="509.0" r="3.5" fill="#1F2A44" stroke="#1F2A44" stroke-width="1"/>
+<text x="300.0" y="594.0" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="800" fill="#1F2A44" text-anchor="middle">MoveMate</text>
+<text x="300.0" y="620.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#6B7593" text-anchor="middle">Seamless relocation, one tap away</text>
+<rect x="172.0" y="710.0" width="256.0" height="38.0" rx="10" fill="#F59E0B" stroke="#F59E0B" stroke-width="1.5"/>
+<text x="300.0" y="734.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Get Instant Estimate</text>
+<rect x="172.0" y="760.0" width="256.0" height="38.0" rx="10" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1.5"/>
+<text x="300.0" y="784.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Log in</text>
+<rect x="172.0" y="810.0" width="256.0" height="38.0" rx="10" fill="#fff" stroke="#2F6BFF" stroke-width="1.5"/>
+<text x="300.0" y="834.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#2F6BFF" text-anchor="middle">Create account</text>
+<text x="300.0" y="876.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500" fill="#6B7593" text-anchor="middle">No account needed for estimates</text>
+</g>
+<g id="C2 · Log in">
+<rect x="580.0" y="300.0" width="300.0" height="600.0" rx="36" fill="#FFFFFF" stroke="#2A3550" stroke-width="3"/>
+<rect x="695.0" y="312.0" width="70.0" height="18.0" rx="9" fill="#2A3550" stroke="#2A3550" stroke-width="1.2"/>
+<text x="610.0" y="326.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1F2A44" text-anchor="start">9:41</text>
+<text x="850.0" y="326.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#1F2A44" text-anchor="end">100%</text>
+<line x1="583.0" y1="390.0" x2="877.0" y2="390.0" stroke="#D5DBE7" stroke-width="1"/>
+<text x="604.0" y="370.0" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#1F2A44" text-anchor="start">←</text>
+<text x="730.0" y="370.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="800" fill="#1F2A44" text-anchor="middle">Log in</text>
+<rect x="640.0" y="918.0" width="180.0" height="30.0" rx="15" fill="#1F2A44" stroke="#1F2A44" stroke-width="1.2"/>
+<text x="730.0" y="938.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">C2 · Login / Sign up</text>
+<text x="602.0" y="420.0" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="800" fill="#1F2A44" text-anchor="start">Welcome back</text>
+<text x="602.0" y="442.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6B7593" text-anchor="start">Log in to book and track moves</text>
+<text x="602.0" y="480.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#6B7593" text-anchor="start">Email or phone</text>
+<rect x="602.0" y="486.0" width="256.0" height="34.0" rx="8" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="612.0" y="508.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#9AA3B8" text-anchor="start">you@example.com</text>
+<text x="602.0" y="540.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#6B7593" text-anchor="start">Password</text>
+<rect x="602.0" y="546.0" width="256.0" height="34.0" rx="8" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="612.0" y="568.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#9AA3B8" text-anchor="start">••••••••</text>
+<text x="858.0" y="602.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#2F6BFF" text-anchor="end">Forgot password?</text>
+<rect x="602.0" y="625.0" width="256.0" height="38.0" rx="10" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1.5"/>
+<text x="730.0" y="649.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Log in</text>
+<line x1="602.0" y1="695.0" x2="858.0" y2="695.0" stroke="#D5DBE7" stroke-width="1"/>
+<rect x="715.0" y="687.0" width="30.0" height="16.0" rx="0" fill="#fff" stroke="#fff" stroke-width="1.2"/>
+<text x="730.0" y="700.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500" fill="#6B7593" text-anchor="middle">or</text>
+<rect x="602.0" y="720.0" width="256.0" height="38.0" rx="10" fill="#fff" stroke="#2F6BFF" stroke-width="1.5"/>
+<text x="730.0" y="744.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#2F6BFF" text-anchor="middle">Continue with Google</text>
+<text x="730.0" y="800.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#2F6BFF" text-anchor="middle">New here? Create account</text>
+<text x="730.0" y="830.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#6B7593" text-anchor="middle">Role detected after login (Customer /</text>
+<text x="730.0" y="846.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#6B7593" text-anchor="middle">Agency / Driver / Admin)</text>
+</g>
+<g id="C3 · ">
+<rect x="1010.0" y="300.0" width="300.0" height="600.0" rx="36" fill="#FFFFFF" stroke="#2A3550" stroke-width="3"/>
+<rect x="1125.0" y="312.0" width="70.0" height="18.0" rx="9" fill="#2A3550" stroke="#2A3550" stroke-width="1.2"/>
+<text x="1040.0" y="326.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1F2A44" text-anchor="start">9:41</text>
+<text x="1280.0" y="326.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#1F2A44" text-anchor="end">100%</text>
+<line x1="1013.0" y1="390.0" x2="1307.0" y2="390.0" stroke="#D5DBE7" stroke-width="1"/>
+<text x="1034.0" y="370.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="800" fill="#1F2A44" text-anchor="start"></text>
+<line x1="1013.0" y1="840.0" x2="1307.0" y2="840.0" stroke="#D5DBE7" stroke-width="1"/>
+<circle cx="1055.0" cy="858.0" r="7" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1.5"/>
+<text x="1055.0" y="882.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#2F6BFF" text-anchor="middle">Home</text>
+<circle cx="1125.0" cy="858.0" r="7" fill="#fff" stroke="#6B7593" stroke-width="1.5"/>
+<text x="1125.0" y="882.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#6B7593" text-anchor="middle">Bookings</text>
+<circle cx="1195.0" cy="858.0" r="7" fill="#fff" stroke="#6B7593" stroke-width="1.5"/>
+<text x="1195.0" y="882.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#6B7593" text-anchor="middle">Track</text>
+<circle cx="1265.0" cy="858.0" r="7" fill="#fff" stroke="#6B7593" stroke-width="1.5"/>
+<text x="1265.0" y="882.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#6B7593" text-anchor="middle">Profile</text>
+<rect x="1111.8" y="918.0" width="96.4" height="30.0" rx="15" fill="#1F2A44" stroke="#1F2A44" stroke-width="1.2"/>
+<text x="1160.0" y="938.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">C3 · Home</text>
+<circle cx="1278.0" cy="364.0" r="10" fill="#fff" stroke="#1F2A44" stroke-width="1.6"/>
+<circle cx="1285.0" cy="357.0" r="4" fill="#DC2626" stroke="#DC2626" stroke-width="1"/>
+<text x="1032.0" y="416.0" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="800" fill="#1F2A44" text-anchor="start">Hi, Rahim</text>
+<text x="1032.0" y="438.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6B7593" text-anchor="start">Where are you moving next?</text>
+<rect x="1032.0" y="458.0" width="256.0" height="110.0" rx="14" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1.2"/>
+<text x="1048.0" y="488.0" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#fff" text-anchor="start">Plan a new move</text>
+<text x="1048.0" y="508.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#DCE6FF" text-anchor="start">Get a price in under 5 seconds</text>
+<rect x="1048.0" y="524.0" width="110.0" height="30.0" rx="8" fill="#fff" stroke="#fff" stroke-width="1.2"/>
+<text x="1103.0" y="544.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#2F6BFF" text-anchor="middle">Start estimate</text>
+<text x="1032.0" y="596.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#1F2A44" text-anchor="start">Quick actions</text>
+<rect x="1032.0" y="606.0" width="58.0" height="58.0" rx="12" fill="#F3F6FC" stroke="#F3F6FC" stroke-width="1.2"/>
+<circle cx="1061.0" cy="628.0" r="9" fill="#fff" stroke="#2F6BFF" stroke-width="1.6"/>
+<text x="1061.0" y="656.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1F2A44" text-anchor="middle">Estimate</text>
+<rect x="1098.0" y="606.0" width="58.0" height="58.0" rx="12" fill="#F3F6FC" stroke="#F3F6FC" stroke-width="1.2"/>
+<circle cx="1127.0" cy="628.0" r="9" fill="#fff" stroke="#2F6BFF" stroke-width="1.6"/>
+<text x="1127.0" y="656.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1F2A44" text-anchor="middle">Bookings</text>
+<rect x="1164.0" y="606.0" width="58.0" height="58.0" rx="12" fill="#F3F6FC" stroke="#F3F6FC" stroke-width="1.2"/>
+<circle cx="1193.0" cy="628.0" r="9" fill="#fff" stroke="#2F6BFF" stroke-width="1.6"/>
+<text x="1193.0" y="656.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1F2A44" text-anchor="middle">Track</text>
+<rect x="1230.0" y="606.0" width="58.0" height="58.0" rx="12" fill="#F3F6FC" stroke="#F3F6FC" stroke-width="1.2"/>
+<circle cx="1259.0" cy="628.0" r="9" fill="#fff" stroke="#2F6BFF" stroke-width="1.6"/>
+<text x="1259.0" y="656.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1F2A44" text-anchor="middle">Invoices</text>
+<text x="1032.0" y="692.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#1F2A44" text-anchor="start">Active booking</text>
+<rect x="1032.0" y="702.0" width="256.0" height="96.0" rx="12" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="1044.0" y="724.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2A44" text-anchor="start">#MM-1042 · Mini Truck</text>
+<text x="1044.0" y="744.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#6B7593" text-anchor="start">Dhanmondi → Bashundhara</text>
+<rect x="1044.0" y="756.0" width="80.0" height="22.0" rx="11" fill="#EAF0FF" stroke="#EAF0FF" stroke-width="1.2"/>
+<text x="1084.0" y="771.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#2F6BFF" text-anchor="middle">In Transit</text>
+<text x="1276.0" y="771.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#2F6BFF" text-anchor="end">Track →</text>
+</g>
+<g id="C4 · Move details">
+<rect x="1440.0" y="300.0" width="300.0" height="600.0" rx="36" fill="#FFFFFF" stroke="#2A3550" stroke-width="3"/>
+<rect x="1555.0" y="312.0" width="70.0" height="18.0" rx="9" fill="#2A3550" stroke="#2A3550" stroke-width="1.2"/>
+<text x="1470.0" y="326.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1F2A44" text-anchor="start">9:41</text>
+<text x="1710.0" y="326.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#1F2A44" text-anchor="end">100%</text>
+<line x1="1443.0" y1="390.0" x2="1737.0" y2="390.0" stroke="#D5DBE7" stroke-width="1"/>
+<text x="1464.0" y="370.0" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#1F2A44" text-anchor="start">←</text>
+<text x="1590.0" y="370.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="800" fill="#1F2A44" text-anchor="middle">Move details</text>
+<rect x="1511.4" y="918.0" width="157.2" height="30.0" rx="15" fill="#1F2A44" stroke="#1F2A44" stroke-width="1.2"/>
+<text x="1590.0" y="938.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">C4 · Move Details</text>
+<text x="1462.0" y="418.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#1F2A44" text-anchor="start">Home size</text>
+<rect x="1462.0" y="428.0" width="58.0" height="36.0" rx="10" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="1491.0" y="451.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1F2A44" text-anchor="middle">Studio</text>
+<rect x="1527.0" y="428.0" width="58.0" height="36.0" rx="10" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="1556.0" y="451.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1F2A44" text-anchor="middle">1 BHK</text>
+<rect x="1592.0" y="428.0" width="58.0" height="36.0" rx="10" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1.2"/>
+<text x="1621.0" y="451.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">2 BHK</text>
+<rect x="1657.0" y="428.0" width="58.0" height="36.0" rx="10" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="1686.0" y="451.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1F2A44" text-anchor="middle">3 BHK+</text>
+<text x="1462.0" y="494.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#1F2A44" text-anchor="start">Floor</text>
+<rect x="1462.0" y="504.0" width="120.0" height="36.0" rx="8" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="1474.0" y="527.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#1F2A44" text-anchor="start">2nd floor</text>
+<rect x="1598.0" y="504.0" width="120.0" height="36.0" rx="8" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="1610.0" y="527.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1F2A44" text-anchor="start">Lift available</text>
+<rect x="1688.0" y="514.0" width="22.0" height="16.0" rx="8" fill="#F3F6FC" stroke="#6B7593" stroke-width="1.2"/>
+<circle cx="1696.0" cy="522.0" r="6" fill="#fff" stroke="#6B7593" stroke-width="1.2"/>
+<text x="1462.0" y="570.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#1F2A44" text-anchor="start">Heavy items</text>
+<rect x="1462.0" y="582.0" width="124.0" height="36.0" rx="8" fill="#F5F8FF" stroke="#2F6BFF" stroke-width="1.5"/>
+<rect x="1472.0" y="593.0" width="14.0" height="14.0" rx="4" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1.2"/>
+<text x="1494.0" y="605.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1F2A44" text-anchor="start">Fridge</text>
+<rect x="1594.0" y="582.0" width="124.0" height="36.0" rx="8" fill="#F5F8FF" stroke="#2F6BFF" stroke-width="1.5"/>
+<rect x="1604.0" y="593.0" width="14.0" height="14.0" rx="4" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1.2"/>
+<text x="1626.0" y="605.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1F2A44" text-anchor="start">Sofa</text>
+<rect x="1462.0" y="626.0" width="124.0" height="36.0" rx="8" fill="#F5F8FF" stroke="#2F6BFF" stroke-width="1.5"/>
+<rect x="1472.0" y="637.0" width="14.0" height="14.0" rx="4" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1.2"/>
+<text x="1494.0" y="649.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1F2A44" text-anchor="start">Wardrobe</text>
+<rect x="1594.0" y="626.0" width="124.0" height="36.0" rx="8" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<rect x="1604.0" y="637.0" width="14.0" height="14.0" rx="4" fill="#fff" stroke="#6B7593" stroke-width="1.2"/>
+<text x="1626.0" y="649.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1F2A44" text-anchor="start">Washer</text>
+<rect x="1462.0" y="670.0" width="124.0" height="36.0" rx="8" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<rect x="1472.0" y="681.0" width="14.0" height="14.0" rx="4" fill="#fff" stroke="#6B7593" stroke-width="1.2"/>
+<text x="1494.0" y="693.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1F2A44" text-anchor="start">Piano</text>
+<rect x="1594.0" y="670.0" width="124.0" height="36.0" rx="8" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<rect x="1604.0" y="681.0" width="14.0" height="14.0" rx="4" fill="#fff" stroke="#6B7593" stroke-width="1.2"/>
+<text x="1626.0" y="693.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1F2A44" text-anchor="start">AC unit</text>
+<rect x="1462.0" y="726.0" width="256.0" height="56.0" rx="12" fill="#F3F6FC" stroke="#F3F6FC" stroke-width="1.2"/>
+<text x="1474.0" y="748.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#6B7593" text-anchor="start">Estimated load (from home size)</text>
+<text x="1474.0" y="770.0" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800" fill="#1F2A44" text-anchor="start">~10 m³ · 3 heavy items</text>
+<rect x="1462.0" y="800.0" width="256.0" height="38.0" rx="10" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1.5"/>
+<text x="1590.0" y="824.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Calculate estimate</text>
+</g>
+<g id="C5 · Your estimate">
+<rect x="1870.0" y="300.0" width="300.0" height="600.0" rx="36" fill="#FFFFFF" stroke="#2A3550" stroke-width="3"/>
+<rect x="1985.0" y="312.0" width="70.0" height="18.0" rx="9" fill="#2A3550" stroke="#2A3550" stroke-width="1.2"/>
+<text x="1900.0" y="326.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1F2A44" text-anchor="start">9:41</text>
+<text x="2140.0" y="326.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#1F2A44" text-anchor="end">100%</text>
+<line x1="1873.0" y1="390.0" x2="2167.0" y2="390.0" stroke="#D5DBE7" stroke-width="1"/>
+<text x="1894.0" y="370.0" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#1F2A44" text-anchor="start">←</text>
+<text x="2020.0" y="370.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="800" fill="#1F2A44" text-anchor="middle">Your estimate</text>
+<rect x="1926.2" y="918.0" width="187.6" height="30.0" rx="15" fill="#1F2A44" stroke="#1F2A44" stroke-width="1.2"/>
+<text x="2020.0" y="938.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">C5 · Instant Estimate</text>
+<text x="1892.0" y="410.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#6B7593" text-anchor="start">Pickup</text>
+<rect x="1892.0" y="416.0" width="256.0" height="34.0" rx="8" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="1902.0" y="438.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#9AA3B8" text-anchor="start">House 12, Rd 5, Dhanmondi</text>
+<text x="1892.0" y="466.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#6B7593" text-anchor="start">Drop-off</text>
+<rect x="1892.0" y="472.0" width="256.0" height="34.0" rx="8" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="1902.0" y="494.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#9AA3B8" text-anchor="start">Block C, Bashundhara R/A</text>
+<rect x="1892.0" y="522.0" width="256.0" height="128.0" rx="14" fill="#0F1D3D" stroke="#0F1D3D" stroke-width="1.2"/>
+<text x="1908.0" y="548.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#AFC0E4" text-anchor="start">Estimated price</text>
+<text x="1908.0" y="578.0" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#fff" text-anchor="start">BDT 6,500 – 8,000</text>
+<text x="1908.0" y="602.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#AFC0E4" text-anchor="start">14.2 km · 2 BHK · 2nd floor</text>
+<text x="1908.0" y="632.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#F59E0B" text-anchor="start">View price breakdown ›</text>
+<text x="1892.0" y="678.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6B7593" text-anchor="start">Vehicle</text>
+<text x="2148.0" y="678.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2A44" text-anchor="end">Mini Truck (7 ft)</text>
+<line x1="1892.0" y1="686.0" x2="2148.0" y2="686.0" stroke="#D5DBE7" stroke-width="1"/>
+<text x="1892.0" y="708.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6B7593" text-anchor="start">Crew</text>
+<text x="2148.0" y="708.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2A44" text-anchor="end">3 packers</text>
+<line x1="1892.0" y1="716.0" x2="2148.0" y2="716.0" stroke="#D5DBE7" stroke-width="1"/>
+<text x="1892.0" y="738.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6B7593" text-anchor="start">Why</text>
+<text x="2148.0" y="738.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2A44" text-anchor="end">3 heavy items</text>
+<line x1="1892.0" y1="746.0" x2="2148.0" y2="746.0" stroke="#D5DBE7" stroke-width="1"/>
+<rect x="1892.0" y="768.0" width="256.0" height="38.0" rx="10" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1.5"/>
+<text x="2020.0" y="792.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Find movers</text>
+<text x="2020.0" y="828.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#6B7593" text-anchor="middle">Guest? You'll be asked to log in to book</text>
+</g>
+<g id="C6 · Recommended movers">
+<rect x="2300.0" y="300.0" width="300.0" height="600.0" rx="36" fill="#FFFFFF" stroke="#2A3550" stroke-width="3"/>
+<rect x="2415.0" y="312.0" width="70.0" height="18.0" rx="9" fill="#2A3550" stroke="#2A3550" stroke-width="1.2"/>
+<text x="2330.0" y="326.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1F2A44" text-anchor="start">9:41</text>
+<text x="2570.0" y="326.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#1F2A44" text-anchor="end">100%</text>
+<line x1="2303.0" y1="390.0" x2="2597.0" y2="390.0" stroke="#D5DBE7" stroke-width="1"/>
+<text x="2324.0" y="370.0" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#1F2A44" text-anchor="start">←</text>
+<text x="2450.0" y="370.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="800" fill="#1F2A44" text-anchor="middle">Recommended movers</text>
+<rect x="2371.4" y="918.0" width="157.2" height="30.0" rx="15" fill="#1F2A44" stroke="#1F2A44" stroke-width="1.2"/>
+<text x="2450.0" y="938.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">C6 · Agency Match</text>
+<rect x="2322.0" y="410.0" width="88.0" height="26.0" rx="13" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1.2"/>
+<text x="2366.0" y="427.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#fff" text-anchor="middle">Best match</text>
+<rect x="2418.0" y="410.0" width="55.0" height="26.0" rx="13" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="2445.5" y="427.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1F2A44" text-anchor="middle">Price</text>
+<rect x="2481.0" y="410.0" width="61.6" height="26.0" rx="13" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="2511.8" y="427.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1F2A44" text-anchor="middle">Rating</text>
+<rect x="2322.0" y="450.0" width="256.0" height="102.0" rx="12" fill="#fff" stroke="#2F6BFF" stroke-width="1.8"/>
+<rect x="2478.0" y="460.0" width="88.0" height="20.0" rx="10" fill="#F59E0B" stroke="#F59E0B" stroke-width="1.2"/>
+<text x="2522.0" y="474.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">BEST MATCH</text>
+<text x="2334.0" y="476.0" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800" fill="#1F2A44" text-anchor="start">Shifty Movers</text>
+<text x="2334.0" y="496.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500" fill="#6B7593" text-anchor="start">★ 4.8  ·  Verified  ·  arrives 12 min</text>
+<text x="2334.0" y="530.0" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800" fill="#2F6BFF" text-anchor="start">BDT 7,200</text>
+<rect x="2492.0" y="512.0" width="74.0" height="28.0" rx="8" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1.2"/>
+<text x="2529.0" y="531.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">Select</text>
+<rect x="2322.0" y="562.0" width="256.0" height="102.0" rx="12" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="2334.0" y="588.0" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800" fill="#1F2A44" text-anchor="start">Dhaka Packers</text>
+<text x="2334.0" y="608.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500" fill="#6B7593" text-anchor="start">★ 4.6  ·  Verified  ·  arrives 20 min</text>
+<text x="2334.0" y="642.0" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800" fill="#2F6BFF" text-anchor="start">BDT 6,900</text>
+<rect x="2492.0" y="624.0" width="74.0" height="28.0" rx="8" fill="#fff" stroke="#2F6BFF" stroke-width="1.2"/>
+<text x="2529.0" y="643.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#2F6BFF" text-anchor="middle">Select</text>
+<rect x="2322.0" y="674.0" width="256.0" height="102.0" rx="12" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="2334.0" y="700.0" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800" fill="#1F2A44" text-anchor="start">QuickShift BD</text>
+<text x="2334.0" y="720.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500" fill="#6B7593" text-anchor="start">★ 4.4  ·  Verified  ·  arrives 26 min</text>
+<text x="2334.0" y="754.0" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800" fill="#2F6BFF" text-anchor="start">BDT 6,600</text>
+<rect x="2492.0" y="736.0" width="74.0" height="28.0" rx="8" fill="#fff" stroke="#2F6BFF" stroke-width="1.2"/>
+<text x="2529.0" y="755.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#2F6BFF" text-anchor="middle">Select</text>
+</g>
+<g id="C7 · Confirm booking">
+<rect x="150.0" y="1020.0" width="300.0" height="600.0" rx="36" fill="#FFFFFF" stroke="#2A3550" stroke-width="3"/>
+<rect x="265.0" y="1032.0" width="70.0" height="18.0" rx="9" fill="#2A3550" stroke="#2A3550" stroke-width="1.2"/>
+<text x="180.0" y="1046.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1F2A44" text-anchor="start">9:41</text>
+<text x="420.0" y="1046.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#1F2A44" text-anchor="end">100%</text>
+<line x1="153.0" y1="1110.0" x2="447.0" y2="1110.0" stroke="#D5DBE7" stroke-width="1"/>
+<text x="174.0" y="1090.0" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#1F2A44" text-anchor="start">←</text>
+<text x="300.0" y="1090.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="800" fill="#1F2A44" text-anchor="middle">Confirm booking</text>
+<rect x="210.0" y="1638.0" width="180.0" height="30.0" rx="15" fill="#1F2A44" stroke="#1F2A44" stroke-width="1.2"/>
+<text x="300.0" y="1658.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">C7 · Booking Details</text>
+<rect x="172.0" y="1130.0" width="256.0" height="64.0" rx="12" fill="#F3F6FC" stroke="#F3F6FC" stroke-width="1.2"/>
+<text x="184.0" y="1154.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="800" fill="#1F2A44" text-anchor="start">Shifty Movers · Mini Truck</text>
+<text x="184.0" y="1176.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#6B7593" text-anchor="start">3 packers · 2 BHK</text>
+<text x="172.0" y="1214.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#6B7593" text-anchor="start">Date</text>
+<rect x="172.0" y="1220.0" width="120.0" height="34.0" rx="8" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="182.0" y="1242.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#9AA3B8" text-anchor="start">Sat, 21 Nov</text>
+<text x="308.0" y="1214.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#6B7593" text-anchor="start">Time</text>
+<rect x="308.0" y="1220.0" width="120.0" height="34.0" rx="8" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="318.0" y="1242.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#9AA3B8" text-anchor="start">9:00 AM</text>
+<text x="172.0" y="1272.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#6B7593" text-anchor="start">Contact number</text>
+<rect x="172.0" y="1278.0" width="256.0" height="34.0" rx="8" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="182.0" y="1300.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#9AA3B8" text-anchor="start">+880 17XX-XXXXXX</text>
+<rect x="172.0" y="1330.0" width="256.0" height="40.0" rx="10" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="184.0" y="1355.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1F2A44" text-anchor="start">Add packing service</text>
+<rect x="376.0" y="1340.0" width="40.0" height="20.0" rx="10" fill="#16A34A" stroke="#16A34A" stroke-width="1.2"/>
+<circle cx="406.0" cy="1350.0" r="7" fill="#fff" stroke="#fff" stroke-width="1"/>
+<text x="172.0" y="1400.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6B7593" text-anchor="start">Moving fare</text>
+<text x="428.0" y="1400.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2A44" text-anchor="end">BDT 7,200</text>
+<text x="172.0" y="1428.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6B7593" text-anchor="start">Packing</text>
+<text x="428.0" y="1428.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2A44" text-anchor="end">BDT 800</text>
+<text x="172.0" y="1456.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6B7593" text-anchor="start">Advance now (20%)</text>
+<text x="428.0" y="1456.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2A44" text-anchor="end">BDT 1,600</text>
+<line x1="172.0" y1="1476.0" x2="428.0" y2="1476.0" stroke="#D5DBE7" stroke-width="1"/>
+<text x="172.0" y="1498.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#1F2A44" text-anchor="start">Total</text>
+<text x="428.0" y="1498.0" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800" fill="#2F6BFF" text-anchor="end">BDT 8,000</text>
+<rect x="172.0" y="1514.0" width="256.0" height="38.0" rx="10" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1.5"/>
+<text x="300.0" y="1538.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Confirm &amp; pay advance</text>
+</g>
+<g id="C8 · Payment">
+<rect x="580.0" y="1020.0" width="300.0" height="600.0" rx="36" fill="#FFFFFF" stroke="#2A3550" stroke-width="3"/>
+<rect x="695.0" y="1032.0" width="70.0" height="18.0" rx="9" fill="#2A3550" stroke="#2A3550" stroke-width="1.2"/>
+<text x="610.0" y="1046.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1F2A44" text-anchor="start">9:41</text>
+<text x="850.0" y="1046.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#1F2A44" text-anchor="end">100%</text>
+<line x1="583.0" y1="1110.0" x2="877.0" y2="1110.0" stroke="#D5DBE7" stroke-width="1"/>
+<text x="604.0" y="1090.0" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#1F2A44" text-anchor="start">←</text>
+<text x="730.0" y="1090.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="800" fill="#1F2A44" text-anchor="middle">Payment</text>
+<rect x="670.4" y="1638.0" width="119.2" height="30.0" rx="15" fill="#1F2A44" stroke="#1F2A44" stroke-width="1.2"/>
+<text x="730.0" y="1658.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">C8 · Payment</text>
+<text x="730.0" y="1150.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6B7593" text-anchor="middle">Advance amount</text>
+<text x="730.0" y="1184.0" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="800" fill="#1F2A44" text-anchor="middle">BDT 1,600</text>
+<text x="602.0" y="1226.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#1F2A44" text-anchor="start">Choose method</text>
+<rect x="602.0" y="1238.0" width="256.0" height="44.0" rx="10" fill="#fff" stroke="#2F6BFF" stroke-width="1.8"/>
+<text x="646.0" y="1265.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#1F2A44" text-anchor="start">bKash</text>
+<circle cx="624.0" cy="1260.0" r="8" fill="#fff" stroke="#2F6BFF" stroke-width="1.8"/>
+<circle cx="624.0" cy="1260.0" r="4" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1"/>
+<rect x="602.0" y="1290.0" width="256.0" height="44.0" rx="10" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="646.0" y="1317.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#1F2A44" text-anchor="start">Nagad</text>
+<circle cx="624.0" cy="1312.0" r="8" fill="#fff" stroke="#6B7593" stroke-width="1.8"/>
+<rect x="602.0" y="1342.0" width="256.0" height="44.0" rx="10" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="646.0" y="1369.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#1F2A44" text-anchor="start">Debit / Credit card</text>
+<circle cx="624.0" cy="1364.0" r="8" fill="#fff" stroke="#6B7593" stroke-width="1.8"/>
+<rect x="602.0" y="1394.0" width="256.0" height="44.0" rx="10" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="646.0" y="1421.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#1F2A44" text-anchor="start">Cash on delivery</text>
+<circle cx="624.0" cy="1416.0" r="8" fill="#fff" stroke="#6B7593" stroke-width="1.8"/>
+<text x="602.0" y="1466.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#6B7593" text-anchor="start">Secured by payment gateway · TLS encrypted</text>
+<rect x="602.0" y="1486.0" width="256.0" height="38.0" rx="10" fill="#16A34A" stroke="#16A34A" stroke-width="1.5"/>
+<text x="730.0" y="1510.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Pay BDT 1,600</text>
+<text x="730.0" y="1548.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#6B7593" text-anchor="middle">Booking confirmed after payment</text>
+</g>
+<g id="C9 · Live tracking">
+<rect x="1010.0" y="1020.0" width="300.0" height="600.0" rx="36" fill="#FFFFFF" stroke="#2A3550" stroke-width="3"/>
+<rect x="1125.0" y="1032.0" width="70.0" height="18.0" rx="9" fill="#2A3550" stroke="#2A3550" stroke-width="1.2"/>
+<text x="1040.0" y="1046.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1F2A44" text-anchor="start">9:41</text>
+<text x="1280.0" y="1046.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#1F2A44" text-anchor="end">100%</text>
+<line x1="1013.0" y1="1110.0" x2="1307.0" y2="1110.0" stroke="#D5DBE7" stroke-width="1"/>
+<text x="1034.0" y="1090.0" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#1F2A44" text-anchor="start">←</text>
+<text x="1160.0" y="1090.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="800" fill="#1F2A44" text-anchor="middle">Live tracking</text>
+<line x1="1013.0" y1="1560.0" x2="1307.0" y2="1560.0" stroke="#D5DBE7" stroke-width="1"/>
+<circle cx="1055.0" cy="1578.0" r="7" fill="#fff" stroke="#6B7593" stroke-width="1.5"/>
+<text x="1055.0" y="1602.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#6B7593" text-anchor="middle">Home</text>
+<circle cx="1125.0" cy="1578.0" r="7" fill="#fff" stroke="#6B7593" stroke-width="1.5"/>
+<text x="1125.0" y="1602.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#6B7593" text-anchor="middle">Bookings</text>
+<circle cx="1195.0" cy="1578.0" r="7" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1.5"/>
+<text x="1195.0" y="1602.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#2F6BFF" text-anchor="middle">Track</text>
+<circle cx="1265.0" cy="1578.0" r="7" fill="#fff" stroke="#6B7593" stroke-width="1.5"/>
+<text x="1265.0" y="1602.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#6B7593" text-anchor="middle">Profile</text>
+<rect x="1077.6" y="1638.0" width="164.8" height="30.0" rx="15" fill="#1F2A44" stroke="#1F2A44" stroke-width="1.2"/>
+<text x="1160.0" y="1658.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">C9 · Live Tracking</text>
+<rect x="1026.0" y="1116.0" width="268.0" height="200.0" rx="10" fill="#E8F0E6" stroke="#C9D8C4" stroke-width="1.2"/>
+<line x1="1079.6" y1="1116.0" x2="1079.6" y2="1316.0" stroke="#D3E0CF" stroke-width="1"/>
+<line x1="1133.2" y1="1116.0" x2="1133.2" y2="1316.0" stroke="#D3E0CF" stroke-width="1"/>
+<line x1="1186.8" y1="1116.0" x2="1186.8" y2="1316.0" stroke="#D3E0CF" stroke-width="1"/>
+<line x1="1240.4" y1="1116.0" x2="1240.4" y2="1316.0" stroke="#D3E0CF" stroke-width="1"/>
+<line x1="1026.0" y1="1166.0" x2="1294.0" y2="1166.0" stroke="#D3E0CF" stroke-width="1"/>
+<line x1="1026.0" y1="1216.0" x2="1294.0" y2="1216.0" stroke="#D3E0CF" stroke-width="1"/>
+<line x1="1026.0" y1="1266.0" x2="1294.0" y2="1266.0" stroke="#D3E0CF" stroke-width="1"/>
+<polyline points="1062.0,1280.0 1112.0,1250.0 1152.0,1260.0 1202.0,1200.0 1257.0,1170.0" fill="none" stroke="#2F6BFF" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="1062.0" cy="1280.0" r="9" fill="#16A34A" stroke="#fff" stroke-width="2.5"/>
+<circle cx="1257.0" cy="1170.0" r="9" fill="#DC2626" stroke="#fff" stroke-width="2.5"/>
+<rect x="1138.0" y="1249.0" width="20.0" height="16.0" rx="3" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1.2"/>
+<rect x="1158.0" y="1254.0" width="10.0" height="11.0" rx="2" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1.2"/>
+<circle cx="1144.0" cy="1267.0" r="3.5" fill="#1F2A44" stroke="#1F2A44" stroke-width="1"/>
+<circle cx="1162.0" cy="1267.0" r="3.5" fill="#1F2A44" stroke="#1F2A44" stroke-width="1"/>
+<rect x="1032.0" y="1326.0" width="256.0" height="70.0" rx="12" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="1044.0" y="1350.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#6B7593" text-anchor="start">Arriving in</text>
+<text x="1044.0" y="1378.0" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#1F2A44" text-anchor="start">18 min · 5.3 km</text>
+<rect x="1202.0" y="1342.0" width="74.0" height="40.0" rx="10" fill="#EAF0FF" stroke="#EAF0FF" stroke-width="1.2"/>
+<text x="1239.0" y="1367.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#2F6BFF" text-anchor="middle">ETA 10:42</text>
+<line x1="1050.0" y1="1422.0" x2="1124.0" y2="1422.0" stroke="#2F6BFF" stroke-width="3"/>
+<circle cx="1050.0" cy="1422.0" r="7" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="2"/>
+<text x="1050.0" y="1446.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#6B7593" text-anchor="middle">Dispatched</text>
+<line x1="1124.0" y1="1422.0" x2="1198.0" y2="1422.0" stroke="#2F6BFF" stroke-width="3"/>
+<circle cx="1124.0" cy="1422.0" r="7" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="2"/>
+<text x="1124.0" y="1446.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#6B7593" text-anchor="middle">At pickup</text>
+<line x1="1198.0" y1="1422.0" x2="1272.0" y2="1422.0" stroke="#D5DBE7" stroke-width="3"/>
+<circle cx="1198.0" cy="1422.0" r="7" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="2"/>
+<text x="1198.0" y="1446.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#2F6BFF" text-anchor="middle">In transit</text>
+<circle cx="1272.0" cy="1422.0" r="7" fill="#fff" stroke="#6B7593" stroke-width="2"/>
+<text x="1272.0" y="1446.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#6B7593" text-anchor="middle">Completed</text>
+<rect x="1032.0" y="1464.0" width="256.0" height="64.0" rx="12" fill="#F3F6FC" stroke="#F3F6FC" stroke-width="1.2"/>
+<circle cx="1060.0" cy="1496.0" r="16" fill="#DCE6FF" stroke="#DCE6FF" stroke-width="1"/>
+<text x="1086.0" y="1490.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2A44" text-anchor="start">Karim (Driver)</text>
+<text x="1086.0" y="1508.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#6B7593" text-anchor="start">DHA-METRO-T 11-2345</text>
+<rect x="1228.0" y="1480.0" width="50.0" height="32.0" rx="8" fill="#16A34A" stroke="#16A34A" stroke-width="1.2"/>
+<text x="1253.0" y="1501.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">Call</text>
+</g>
+<g id="C10 · Invoice &amp; review">
+<rect x="1440.0" y="1020.0" width="300.0" height="600.0" rx="36" fill="#FFFFFF" stroke="#2A3550" stroke-width="3"/>
+<rect x="1555.0" y="1032.0" width="70.0" height="18.0" rx="9" fill="#2A3550" stroke="#2A3550" stroke-width="1.2"/>
+<text x="1470.0" y="1046.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1F2A44" text-anchor="start">9:41</text>
+<text x="1710.0" y="1046.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#1F2A44" text-anchor="end">100%</text>
+<line x1="1443.0" y1="1110.0" x2="1737.0" y2="1110.0" stroke="#D5DBE7" stroke-width="1"/>
+<text x="1464.0" y="1090.0" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#1F2A44" text-anchor="start">←</text>
+<text x="1590.0" y="1090.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="800" fill="#1F2A44" text-anchor="middle">Invoice &amp; review</text>
+<rect x="1492.4" y="1638.0" width="195.2" height="30.0" rx="15" fill="#1F2A44" stroke="#1F2A44" stroke-width="1.2"/>
+<text x="1590.0" y="1658.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">C10 · Invoice &amp; Rating</text>
+<rect x="1462.0" y="1130.0" width="256.0" height="186.0" rx="12" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="1474.0" y="1154.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="800" fill="#1F2A44" text-anchor="start">INV-2026-1042</text>
+<rect x="1632.0" y="1140.0" width="74.0" height="20.0" rx="10" fill="#DCFCE7" stroke="#DCFCE7" stroke-width="1.2"/>
+<text x="1669.0" y="1154.0" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="800" fill="#16A34A" text-anchor="middle">PAID</text>
+<text x="1474.0" y="1186.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#6B7593" text-anchor="start">Moving fare</text>
+<text x="1706.0" y="1186.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1F2A44" text-anchor="end">BDT 7,200</text>
+<text x="1474.0" y="1212.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#6B7593" text-anchor="start">Packing service</text>
+<text x="1706.0" y="1212.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1F2A44" text-anchor="end">BDT 800</text>
+<text x="1474.0" y="1238.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#6B7593" text-anchor="start">Advance paid</text>
+<text x="1706.0" y="1238.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1F2A44" text-anchor="end">BDT −1,600</text>
+<text x="1474.0" y="1264.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#6B7593" text-anchor="start">Paid on delivery</text>
+<text x="1706.0" y="1264.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1F2A44" text-anchor="end">BDT −6,400</text>
+<line x1="1474.0" y1="1286.0" x2="1706.0" y2="1286.0" stroke="#D5DBE7" stroke-width="1"/>
+<text x="1474.0" y="1306.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2A44" text-anchor="start">Balance</text>
+<text x="1706.0" y="1306.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="800" fill="#16A34A" text-anchor="end">BDT 0</text>
+<rect x="1462.0" y="1328.0" width="256.0" height="34.0" rx="10" fill="#fff" stroke="#2F6BFF" stroke-width="1.5"/>
+<text x="1590.0" y="1350.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#2F6BFF" text-anchor="middle">Download PDF</text>
+<text x="1462.0" y="1390.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#1F2A44" text-anchor="start">Rate Shifty Movers</text>
+<text x="1462.0" y="1422.0" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="400" fill="#F59E0B" text-anchor="start">★</text>
+<text x="1492.0" y="1422.0" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="400" fill="#F59E0B" text-anchor="start">★</text>
+<text x="1522.0" y="1422.0" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="400" fill="#F59E0B" text-anchor="start">★</text>
+<text x="1552.0" y="1422.0" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="400" fill="#F59E0B" text-anchor="start">★</text>
+<text x="1582.0" y="1422.0" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="400" fill="#D5DBE7" text-anchor="start">★</text>
+<rect x="1462.0" y="1436.0" width="256.0" height="60.0" rx="10" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="1472.0" y="1458.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9AA3B8" text-anchor="start">Careful packers, on time…</text>
+<rect x="1462.0" y="1508.0" width="256.0" height="38.0" rx="10" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1.5"/>
+<text x="1590.0" y="1532.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Submit review</text>
+</g>
+<g id="C11 · Notifications">
+<rect x="1870.0" y="1020.0" width="300.0" height="600.0" rx="36" fill="#FFFFFF" stroke="#2A3550" stroke-width="3"/>
+<rect x="1985.0" y="1032.0" width="70.0" height="18.0" rx="9" fill="#2A3550" stroke="#2A3550" stroke-width="1.2"/>
+<text x="1900.0" y="1046.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1F2A44" text-anchor="start">9:41</text>
+<text x="2140.0" y="1046.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#1F2A44" text-anchor="end">100%</text>
+<line x1="1873.0" y1="1110.0" x2="2167.0" y2="1110.0" stroke="#D5DBE7" stroke-width="1"/>
+<text x="1894.0" y="1090.0" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#1F2A44" text-anchor="start">←</text>
+<text x="2020.0" y="1090.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="800" fill="#1F2A44" text-anchor="middle">Notifications</text>
+<rect x="1933.8" y="1638.0" width="172.4" height="30.0" rx="15" fill="#1F2A44" stroke="#1F2A44" stroke-width="1.2"/>
+<text x="2020.0" y="1658.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">C11 · Notifications</text>
+<rect x="1892.0" y="1130.0" width="256.0" height="70.0" rx="10" fill="#F5F8FF" stroke="#D5DBE7" stroke-width="1.2"/>
+<circle cx="1914.0" cy="1165.0" r="10" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1"/>
+<text x="1934.0" y="1158.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2A44" text-anchor="start">Driver is in transit</text>
+<text x="1934.0" y="1178.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#6B7593" text-anchor="start">Karim left pickup · ETA 10:42</text>
+<circle cx="2136.0" cy="1146.0" r="4" fill="#DC2626" stroke="#DC2626" stroke-width="1"/>
+<rect x="1892.0" y="1210.0" width="256.0" height="70.0" rx="10" fill="#F5F8FF" stroke="#D5DBE7" stroke-width="1.2"/>
+<circle cx="1914.0" cy="1245.0" r="10" fill="#16A34A" stroke="#16A34A" stroke-width="1"/>
+<text x="1934.0" y="1238.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2A44" text-anchor="start">Payment received</text>
+<text x="1934.0" y="1258.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#6B7593" text-anchor="start">BDT 1,600 advance via bKash</text>
+<circle cx="2136.0" cy="1226.0" r="4" fill="#DC2626" stroke="#DC2626" stroke-width="1"/>
+<rect x="1892.0" y="1290.0" width="256.0" height="70.0" rx="10" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<circle cx="1914.0" cy="1325.0" r="10" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1"/>
+<text x="1934.0" y="1318.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2A44" text-anchor="start">Booking accepted</text>
+<text x="1934.0" y="1338.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#6B7593" text-anchor="start">Shifty Movers accepted #MM-1042</text>
+<rect x="1892.0" y="1370.0" width="256.0" height="70.0" rx="10" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<circle cx="1914.0" cy="1405.0" r="10" fill="#F59E0B" stroke="#F59E0B" stroke-width="1"/>
+<text x="1934.0" y="1398.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2A44" text-anchor="start">Truck assigned</text>
+<text x="1934.0" y="1418.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#6B7593" text-anchor="start">Mini Truck DHA-11-2345</text>
+<rect x="1892.0" y="1450.0" width="256.0" height="70.0" rx="10" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<circle cx="1914.0" cy="1485.0" r="10" fill="#6B7593" stroke="#6B7593" stroke-width="1"/>
+<text x="1934.0" y="1478.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2A44" text-anchor="start">Estimate saved</text>
+<text x="1934.0" y="1498.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#6B7593" text-anchor="start">BDT 6,500 – 8,000</text>
+<text x="2020.0" y="1550.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#2F6BFF" text-anchor="middle">Mark all as read</text>
+</g>
+<g id="Flow: Log in">
+<polyline points="456.0,480.0 574.0,480.0" fill="none" stroke="#2F6BFF" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="574.0,480.0 560.0,473.0 560.0,487.0" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1" stroke-linejoin="round"/>
+<rect x="487.8" y="446.0" width="54.4" height="22.0" rx="11" fill="#FFFFFF" stroke="#2F6BFF" stroke-width="1.2"/>
+<text x="515.0" y="461.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#2F6BFF" text-anchor="middle">Log in</text>
+</g>
+<g id="Flow: Success">
+<polyline points="886.0,600.0 1004.0,600.0" fill="none" stroke="#2F6BFF" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="1004.0,600.0 990.0,593.0 990.0,607.0" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1" stroke-linejoin="round"/>
+<rect x="914.6" y="566.0" width="60.8" height="22.0" rx="11" fill="#FFFFFF" stroke="#2F6BFF" stroke-width="1.2"/>
+<text x="945.0" y="581.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#2F6BFF" text-anchor="middle">Success</text>
+</g>
+<g id="Flow: Plan a move">
+<polyline points="1316.0,600.0 1434.0,600.0" fill="none" stroke="#2F6BFF" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="1434.0,600.0 1420.0,593.0 1420.0,607.0" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1" stroke-linejoin="round"/>
+<rect x="1331.8" y="566.0" width="86.4" height="22.0" rx="11" fill="#FFFFFF" stroke="#2F6BFF" stroke-width="1.2"/>
+<text x="1375.0" y="581.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#2F6BFF" text-anchor="middle">Plan a move</text>
+</g>
+<g id="Flow: Calculate">
+<polyline points="1746.0,600.0 1864.0,600.0" fill="none" stroke="#2F6BFF" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="1864.0,600.0 1850.0,593.0 1850.0,607.0" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1" stroke-linejoin="round"/>
+<rect x="1768.2" y="566.0" width="73.6" height="22.0" rx="11" fill="#FFFFFF" stroke="#2F6BFF" stroke-width="1.2"/>
+<text x="1805.0" y="581.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#2F6BFF" text-anchor="middle">Calculate</text>
+</g>
+<g id="Flow: Find movers">
+<polyline points="2176.0,600.0 2294.0,600.0" fill="none" stroke="#2F6BFF" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="2294.0,600.0 2280.0,593.0 2280.0,607.0" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1" stroke-linejoin="round"/>
+<rect x="2191.8" y="566.0" width="86.4" height="22.0" rx="11" fill="#FFFFFF" stroke="#2F6BFF" stroke-width="1.2"/>
+<text x="2235.0" y="581.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#2F6BFF" text-anchor="middle">Find movers</text>
+</g>
+<g id="Flow: Guest: Get Instant Estimate (no login)">
+<path d="M350,296 C410,210 1500,210 1560,294" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1560.0,294.0 1557.6,278.5 1546.2,286.7" fill="#F59E0B" stroke="#F59E0B" stroke-width="1" stroke-linejoin="round"/>
+<rect x="825.4" y="218.0" width="259.2" height="22.0" rx="11" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.2"/>
+<text x="955.0" y="233.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#F59E0B" text-anchor="middle">Guest: Get Instant Estimate (no login)</text>
+</g>
+<g id="Flow: Select agency (login required)">
+<polyline points="2450.0,954.0 2450.0,960.0 300.0,960.0 300.0,1012.0" fill="none" stroke="#2F6BFF" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="300.0,1012.0 307.0,998.0 293.0,998.0" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1" stroke-linejoin="round"/>
+<rect x="1296.0" y="946.0" width="208.0" height="22.0" rx="11" fill="#FFFFFF" stroke="#2F6BFF" stroke-width="1.2"/>
+<text x="1400.0" y="961.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#2F6BFF" text-anchor="middle">Select agency (login required)</text>
+</g>
+<g id="Flow: Confirm">
+<polyline points="456.0,1320.0 574.0,1320.0" fill="none" stroke="#2F6BFF" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="574.0,1320.0 560.0,1313.0 560.0,1327.0" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1" stroke-linejoin="round"/>
+<rect x="484.6" y="1286.0" width="60.8" height="22.0" rx="11" fill="#FFFFFF" stroke="#2F6BFF" stroke-width="1.2"/>
+<text x="515.0" y="1301.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#2F6BFF" text-anchor="middle">Confirm</text>
+</g>
+<g id="Flow: Payment success">
+<polyline points="886.0,1320.0 1004.0,1320.0" fill="none" stroke="#2F6BFF" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="1004.0,1320.0 990.0,1313.0 990.0,1327.0" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1" stroke-linejoin="round"/>
+<rect x="889.0" y="1286.0" width="112.0" height="22.0" rx="11" fill="#FFFFFF" stroke="#2F6BFF" stroke-width="1.2"/>
+<text x="945.0" y="1301.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#2F6BFF" text-anchor="middle">Payment success</text>
+</g>
+<g id="Flow: Completed">
+<polyline points="1316.0,1320.0 1434.0,1320.0" fill="none" stroke="#2F6BFF" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="1434.0,1320.0 1420.0,1313.0 1420.0,1327.0" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1" stroke-linejoin="round"/>
+<rect x="1338.2" y="1286.0" width="73.6" height="22.0" rx="11" fill="#FFFFFF" stroke="#2F6BFF" stroke-width="1.2"/>
+<text x="1375.0" y="1301.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#2F6BFF" text-anchor="middle">Completed</text>
+</g>
+<rect x="2200.0" y="1180.0" width="330.0" height="170.0" rx="12" fill="#FFFBEB" stroke="#F5D18A" stroke-width="1.2"/>
+<text x="2216.0" y="1210.0" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800" fill="#1F2A44" text-anchor="start">Other entry points</text>
+<text x="2216.0" y="1236.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#1F2A44" text-anchor="start">• C11 opens from the bell icon on C3</text>
+<text x="2216.0" y="1258.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#1F2A44" text-anchor="start">• C9 opens from 'Track →' on C3 or the</text>
+<text x="2216.0" y="1280.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#1F2A44" text-anchor="start">   Track tab (bottom navigation)</text>
+<text x="2216.0" y="1302.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#1F2A44" text-anchor="start">• C10 opens automatically when the</text>
+<text x="2216.0" y="1324.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#1F2A44" text-anchor="start">   driver marks the job Completed (D4)</text>
+<g id="Lane: 2 · Moving Agency Web Dashboard">
+<rect x="40.0" y="1770.0" width="2760.0" height="640.0" rx="20" fill="#FFFFFF" stroke="#E1E6F0" stroke-width="1.5"/>
+<rect x="40.0" y="1770.0" width="12.0" height="640.0" rx="6" fill="#F59E0B" stroke="none" stroke-width="0"/>
+<text x="80.0" y="1814.0" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#1F2A44" text-anchor="start">2 · Moving Agency Web Dashboard</text>
+<text x="80.0" y="1840.0" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#6B7593" text-anchor="start">Agency staff — requests, assignment, fleet, profile</text>
+</g>
+<g id="A1 · Dashboard">
+<rect x="110.0" y="1900.0" width="460.0" height="320.0" rx="10" fill="#FFFFFF" stroke="#2A3550" stroke-width="2.5"/>
+<rect x="110.0" y="1900.0" width="460.0" height="26.0" rx="10" fill="#E9EDF5" stroke="#2A3550" stroke-width="2.5"/>
+<rect x="111.5" y="1914.0" width="457.0" height="13.0" rx="0" fill="#E9EDF5" stroke="none" stroke-width="0"/>
+<circle cx="126.0" cy="1913.0" r="4.5" fill="#F87171" stroke="none" stroke-width="0"/>
+<circle cx="140.0" cy="1913.0" r="4.5" fill="#FBBF24" stroke="none" stroke-width="0"/>
+<circle cx="154.0" cy="1913.0" r="4.5" fill="#34D399" stroke="none" stroke-width="0"/>
+<rect x="180.0" y="1906.0" width="370.0" height="14.0" rx="7" fill="#fff" stroke="#fff" stroke-width="1.2"/>
+<text x="190.0" y="1917.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#6B7593" text-anchor="start">app.movemate.com/agency-dashboard</text>
+<rect x="111.5" y="1926.0" width="100.0" height="292.5" rx="0" fill="#0F1D3D" stroke="none" stroke-width="0"/>
+<text x="124.0" y="1950.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#fff" text-anchor="start">MoveMate</text>
+<rect x="118.0" y="1960.0" width="88.0" height="22.0" rx="6" fill="#2F6BFF" stroke="none" stroke-width="0"/>
+<text x="126.0" y="1975.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#fff" text-anchor="start">Dashboard</text>
+<text x="126.0" y="2001.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#AFC0E4" text-anchor="start">Requests</text>
+<text x="126.0" y="2027.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#AFC0E4" text-anchor="start">Assign</text>
+<text x="126.0" y="2053.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#AFC0E4" text-anchor="start">Fleet &amp; Crew</text>
+<text x="126.0" y="2079.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#AFC0E4" text-anchor="start">Profile</text>
+<text x="228.0" y="1952.0" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800" fill="#1F2A44" text-anchor="start">Dashboard</text>
+<line x1="212.0" y1="1964.0" x2="570.0" y2="1964.0" stroke="#D5DBE7" stroke-width="1"/>
+<rect x="246.2" y="2234.0" width="187.6" height="30.0" rx="15" fill="#1F2A44" stroke="#1F2A44" stroke-width="1.2"/>
+<text x="340.0" y="2254.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">A1 · Agency Dashboard</text>
+<rect x="228.0" y="1980.0" width="74.0" height="58.0" rx="8" fill="#F3F6FC" stroke="#F3F6FC" stroke-width="1.2"/>
+<text x="236.0" y="2000.0" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600" fill="#6B7593" text-anchor="start">New requests</text>
+<text x="236.0" y="2026.0" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#2F6BFF" text-anchor="start">6</text>
+<rect x="310.0" y="1980.0" width="74.0" height="58.0" rx="8" fill="#F3F6FC" stroke="#F3F6FC" stroke-width="1.2"/>
+<text x="318.0" y="2000.0" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600" fill="#6B7593" text-anchor="start">Active jobs</text>
+<text x="318.0" y="2026.0" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#F59E0B" text-anchor="start">4</text>
+<rect x="392.0" y="1980.0" width="74.0" height="58.0" rx="8" fill="#F3F6FC" stroke="#F3F6FC" stroke-width="1.2"/>
+<text x="400.0" y="2000.0" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600" fill="#6B7593" text-anchor="start">Free trucks</text>
+<text x="400.0" y="2026.0" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#16A34A" text-anchor="start">3</text>
+<rect x="474.0" y="1980.0" width="74.0" height="58.0" rx="8" fill="#F3F6FC" stroke="#F3F6FC" stroke-width="1.2"/>
+<text x="482.0" y="2000.0" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600" fill="#6B7593" text-anchor="start">Today BDT</text>
+<text x="482.0" y="2026.0" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#1F2A44" text-anchor="start">42k</text>
+<text x="228.0" y="2064.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1F2A44" text-anchor="start">Recent requests</text>
+<rect x="228.0" y="2074.0" width="330.0" height="28.0" rx="6" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="236.0" y="2092.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1F2A44" text-anchor="start">#MM-1042</text>
+<text x="298.0" y="2092.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#6B7593" text-anchor="start">Dhanmondi → Bashundhara</text>
+<text x="550.0" y="2092.0" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#F59E0B" text-anchor="end">Pending</text>
+<rect x="228.0" y="2108.0" width="330.0" height="28.0" rx="6" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="236.0" y="2126.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1F2A44" text-anchor="start">#MM-1039</text>
+<text x="298.0" y="2126.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#6B7593" text-anchor="start">Uttara → Mirpur</text>
+<text x="550.0" y="2126.0" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#2F6BFF" text-anchor="end">Assigned</text>
+<rect x="228.0" y="2142.0" width="330.0" height="28.0" rx="6" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="236.0" y="2160.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1F2A44" text-anchor="start">#MM-1036</text>
+<text x="298.0" y="2160.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#6B7593" text-anchor="start">Gulshan → Banani</text>
+<text x="550.0" y="2160.0" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#16A34A" text-anchor="end">In transit</text>
+</g>
+<g id="A2 · Booking requests">
+<rect x="655.0" y="1900.0" width="460.0" height="320.0" rx="10" fill="#FFFFFF" stroke="#2A3550" stroke-width="2.5"/>
+<rect x="655.0" y="1900.0" width="460.0" height="26.0" rx="10" fill="#E9EDF5" stroke="#2A3550" stroke-width="2.5"/>
+<rect x="656.5" y="1914.0" width="457.0" height="13.0" rx="0" fill="#E9EDF5" stroke="none" stroke-width="0"/>
+<circle cx="671.0" cy="1913.0" r="4.5" fill="#F87171" stroke="none" stroke-width="0"/>
+<circle cx="685.0" cy="1913.0" r="4.5" fill="#FBBF24" stroke="none" stroke-width="0"/>
+<circle cx="699.0" cy="1913.0" r="4.5" fill="#34D399" stroke="none" stroke-width="0"/>
+<rect x="725.0" y="1906.0" width="370.0" height="14.0" rx="7" fill="#fff" stroke="#fff" stroke-width="1.2"/>
+<text x="735.0" y="1917.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#6B7593" text-anchor="start">app.movemate.com/incoming-requests</text>
+<rect x="656.5" y="1926.0" width="100.0" height="292.5" rx="0" fill="#0F1D3D" stroke="none" stroke-width="0"/>
+<text x="669.0" y="1950.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#fff" text-anchor="start">MoveMate</text>
+<text x="671.0" y="1975.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#AFC0E4" text-anchor="start">Dashboard</text>
+<rect x="663.0" y="1986.0" width="88.0" height="22.0" rx="6" fill="#2F6BFF" stroke="none" stroke-width="0"/>
+<text x="671.0" y="2001.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#fff" text-anchor="start">Requests</text>
+<text x="671.0" y="2027.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#AFC0E4" text-anchor="start">Assign</text>
+<text x="671.0" y="2053.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#AFC0E4" text-anchor="start">Fleet &amp; Crew</text>
+<text x="671.0" y="2079.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#AFC0E4" text-anchor="start">Profile</text>
+<text x="773.0" y="1952.0" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800" fill="#1F2A44" text-anchor="start">Booking requests</text>
+<line x1="757.0" y1="1964.0" x2="1115.0" y2="1964.0" stroke="#D5DBE7" stroke-width="1"/>
+<rect x="787.4" y="2234.0" width="195.2" height="30.0" rx="15" fill="#1F2A44" stroke="#1F2A44" stroke-width="1.2"/>
+<text x="885.0" y="2254.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">A2 · Incoming Requests</text>
+<rect x="773.0" y="1980.0" width="330.0" height="26.0" rx="6" fill="#F3F6FC" stroke="#F3F6FC" stroke-width="1.2"/>
+<text x="781.0" y="1997.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#6B7593" text-anchor="start">Booking</text>
+<text x="843.0" y="1997.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#6B7593" text-anchor="start">Route</text>
+<text x="941.0" y="1997.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#6B7593" text-anchor="start">Load</text>
+<text x="981.0" y="1997.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#6B7593" text-anchor="start">Date</text>
+<text x="1031.0" y="1997.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#6B7593" text-anchor="start">Action</text>
+<rect x="773.0" y="2012.0" width="330.0" height="36.0" rx="6" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="781.0" y="2034.0" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#1F2A44" text-anchor="start">#MM-1042</text>
+<text x="843.0" y="2034.0" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#6B7593" text-anchor="start">Dhanmondi→Bash.</text>
+<text x="941.0" y="2034.0" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#1F2A44" text-anchor="start">10 m³</text>
+<text x="981.0" y="2034.0" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#1F2A44" text-anchor="start">21 Nov</text>
+<rect x="1021.0" y="2019.0" width="36.0" height="22.0" rx="5" fill="#16A34A" stroke="#16A34A" stroke-width="1.2"/>
+<text x="1039.0" y="2034.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle">Acc</text>
+<rect x="1061.0" y="2019.0" width="36.0" height="22.0" rx="5" fill="#fff" stroke="#DC2626" stroke-width="1.2"/>
+<text x="1079.0" y="2034.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#DC2626" text-anchor="middle">Rej</text>
+<rect x="773.0" y="2054.0" width="330.0" height="36.0" rx="6" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="781.0" y="2076.0" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#1F2A44" text-anchor="start">#MM-1043</text>
+<text x="843.0" y="2076.0" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#6B7593" text-anchor="start">Mohakhali→Uttara</text>
+<text x="941.0" y="2076.0" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#1F2A44" text-anchor="start">6 m³</text>
+<text x="981.0" y="2076.0" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#1F2A44" text-anchor="start">22 Nov</text>
+<rect x="1021.0" y="2061.0" width="36.0" height="22.0" rx="5" fill="#16A34A" stroke="#16A34A" stroke-width="1.2"/>
+<text x="1039.0" y="2076.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle">Acc</text>
+<rect x="1061.0" y="2061.0" width="36.0" height="22.0" rx="5" fill="#fff" stroke="#DC2626" stroke-width="1.2"/>
+<text x="1079.0" y="2076.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#DC2626" text-anchor="middle">Rej</text>
+<rect x="773.0" y="2096.0" width="330.0" height="36.0" rx="6" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="781.0" y="2118.0" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#1F2A44" text-anchor="start">#MM-1044</text>
+<text x="843.0" y="2118.0" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#6B7593" text-anchor="start">Mirpur→Gulshan</text>
+<text x="941.0" y="2118.0" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#1F2A44" text-anchor="start">14 m³</text>
+<text x="981.0" y="2118.0" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#1F2A44" text-anchor="start">22 Nov</text>
+<rect x="1021.0" y="2103.0" width="36.0" height="22.0" rx="5" fill="#16A34A" stroke="#16A34A" stroke-width="1.2"/>
+<text x="1039.0" y="2118.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle">Acc</text>
+<rect x="1061.0" y="2103.0" width="36.0" height="22.0" rx="5" fill="#fff" stroke="#DC2626" stroke-width="1.2"/>
+<text x="1079.0" y="2118.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#DC2626" text-anchor="middle">Rej</text>
+<text x="773.0" y="2156.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#6B7593" text-anchor="start">Reject requires a reason · customer notified instantly</text>
+</g>
+<g id="A3 · Assign vehicle &amp; driver">
+<rect x="1200.0" y="1900.0" width="460.0" height="320.0" rx="10" fill="#FFFFFF" stroke="#2A3550" stroke-width="2.5"/>
+<rect x="1200.0" y="1900.0" width="460.0" height="26.0" rx="10" fill="#E9EDF5" stroke="#2A3550" stroke-width="2.5"/>
+<rect x="1201.5" y="1914.0" width="457.0" height="13.0" rx="0" fill="#E9EDF5" stroke="none" stroke-width="0"/>
+<circle cx="1216.0" cy="1913.0" r="4.5" fill="#F87171" stroke="none" stroke-width="0"/>
+<circle cx="1230.0" cy="1913.0" r="4.5" fill="#FBBF24" stroke="none" stroke-width="0"/>
+<circle cx="1244.0" cy="1913.0" r="4.5" fill="#34D399" stroke="none" stroke-width="0"/>
+<rect x="1270.0" y="1906.0" width="370.0" height="14.0" rx="7" fill="#fff" stroke="#fff" stroke-width="1.2"/>
+<text x="1280.0" y="1917.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#6B7593" text-anchor="start">app.movemate.com/assign-vehicle</text>
+<rect x="1201.5" y="1926.0" width="100.0" height="292.5" rx="0" fill="#0F1D3D" stroke="none" stroke-width="0"/>
+<text x="1214.0" y="1950.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#fff" text-anchor="start">MoveMate</text>
+<text x="1216.0" y="1975.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#AFC0E4" text-anchor="start">Dashboard</text>
+<text x="1216.0" y="2001.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#AFC0E4" text-anchor="start">Requests</text>
+<rect x="1208.0" y="2012.0" width="88.0" height="22.0" rx="6" fill="#2F6BFF" stroke="none" stroke-width="0"/>
+<text x="1216.0" y="2027.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#fff" text-anchor="start">Assign</text>
+<text x="1216.0" y="2053.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#AFC0E4" text-anchor="start">Fleet &amp; Crew</text>
+<text x="1216.0" y="2079.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#AFC0E4" text-anchor="start">Profile</text>
+<text x="1318.0" y="1952.0" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800" fill="#1F2A44" text-anchor="start">Assign vehicle &amp; driver</text>
+<line x1="1302.0" y1="1964.0" x2="1660.0" y2="1964.0" stroke="#D5DBE7" stroke-width="1"/>
+<rect x="1343.8" y="2234.0" width="172.4" height="30.0" rx="15" fill="#1F2A44" stroke="#1F2A44" stroke-width="1.2"/>
+<text x="1430.0" y="2254.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">A3 · Assign Vehicle</text>
+<rect x="1318.0" y="1980.0" width="330.0" height="40.0" rx="8" fill="#F3F6FC" stroke="#F3F6FC" stroke-width="1.2"/>
+<text x="1328.0" y="1997.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1F2A44" text-anchor="start">#MM-1042 · 10.4 m³ · needs Mini Truck</text>
+<text x="1328.0" y="2013.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#6B7593" text-anchor="start">Pickup: Dhanmondi · 21 Nov, 9:00 AM</text>
+<text x="1318.0" y="2042.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1F2A44" text-anchor="start">Nearest suitable vehicles (Google Maps ETA)</text>
+<rect x="1318.0" y="2052.0" width="330.0" height="34.0" rx="6" fill="#F5F8FF" stroke="#2F6BFF" stroke-width="1.2"/>
+<circle cx="1332.0" cy="2069.0" r="6" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1.5"/>
+<text x="1346.0" y="2073.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1F2A44" text-anchor="start">Mini Truck · DHA-11-2345</text>
+<text x="1640.0" y="2073.0" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#6B7593" text-anchor="end">2.1 km · 8 min</text>
+<rect x="1318.0" y="2092.0" width="330.0" height="34.0" rx="6" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<circle cx="1332.0" cy="2109.0" r="6" fill="#fff" stroke="#2F6BFF" stroke-width="1.5"/>
+<text x="1346.0" y="2113.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1F2A44" text-anchor="start">Mini Truck · DHA-14-0912</text>
+<text x="1640.0" y="2113.0" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#6B7593" text-anchor="end">4.8 km · 15 min</text>
+<text x="1318.0" y="2146.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#6B7593" text-anchor="start">Driver</text>
+<rect x="1318.0" y="2152.0" width="200.0" height="34.0" rx="8" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="1328.0" y="2174.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#9AA3B8" text-anchor="start">Karim Hossain (available)</text>
+<rect x="1532.0" y="2152.0" width="116.0" height="34.0" rx="8" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1.2"/>
+<text x="1590.0" y="2174.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">Assign &amp; notify</text>
+</g>
+<g id="A4 · Fleet &amp; crew">
+<rect x="1745.0" y="1900.0" width="460.0" height="320.0" rx="10" fill="#FFFFFF" stroke="#2A3550" stroke-width="2.5"/>
+<rect x="1745.0" y="1900.0" width="460.0" height="26.0" rx="10" fill="#E9EDF5" stroke="#2A3550" stroke-width="2.5"/>
+<rect x="1746.5" y="1914.0" width="457.0" height="13.0" rx="0" fill="#E9EDF5" stroke="none" stroke-width="0"/>
+<circle cx="1761.0" cy="1913.0" r="4.5" fill="#F87171" stroke="none" stroke-width="0"/>
+<circle cx="1775.0" cy="1913.0" r="4.5" fill="#FBBF24" stroke="none" stroke-width="0"/>
+<circle cx="1789.0" cy="1913.0" r="4.5" fill="#34D399" stroke="none" stroke-width="0"/>
+<rect x="1815.0" y="1906.0" width="370.0" height="14.0" rx="7" fill="#fff" stroke="#fff" stroke-width="1.2"/>
+<text x="1825.0" y="1917.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#6B7593" text-anchor="start">app.movemate.com/fleet-management</text>
+<rect x="1746.5" y="1926.0" width="100.0" height="292.5" rx="0" fill="#0F1D3D" stroke="none" stroke-width="0"/>
+<text x="1759.0" y="1950.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#fff" text-anchor="start">MoveMate</text>
+<text x="1761.0" y="1975.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#AFC0E4" text-anchor="start">Dashboard</text>
+<text x="1761.0" y="2001.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#AFC0E4" text-anchor="start">Requests</text>
+<text x="1761.0" y="2027.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#AFC0E4" text-anchor="start">Assign</text>
+<rect x="1753.0" y="2038.0" width="88.0" height="22.0" rx="6" fill="#2F6BFF" stroke="none" stroke-width="0"/>
+<text x="1761.0" y="2053.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#fff" text-anchor="start">Fleet &amp; Crew</text>
+<text x="1761.0" y="2079.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#AFC0E4" text-anchor="start">Profile</text>
+<text x="1863.0" y="1952.0" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800" fill="#1F2A44" text-anchor="start">Fleet &amp; crew</text>
+<line x1="1847.0" y1="1964.0" x2="2205.0" y2="1964.0" stroke="#D5DBE7" stroke-width="1"/>
+<rect x="1881.2" y="2234.0" width="187.6" height="30.0" rx="15" fill="#1F2A44" stroke="#1F2A44" stroke-width="1.2"/>
+<text x="1975.0" y="2254.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">A4 · Fleet Management</text>
+<rect x="2093.0" y="1974.0" width="100.0" height="24.0" rx="6" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1.2"/>
+<text x="2143.0" y="1990.0" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">+ Add vehicle</text>
+<rect x="1863.0" y="2006.0" width="330.0" height="36.0" rx="6" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="1871.0" y="2022.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1F2A44" text-anchor="start">DHA-11-2345</text>
+<text x="1871.0" y="2036.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#6B7593" text-anchor="start">Mini Truck · 12 m³</text>
+<rect x="2089.0" y="2014.0" width="96.0" height="20.0" rx="10" fill="#fff" stroke="#16A34A" stroke-width="1.2"/>
+<text x="2137.0" y="2028.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#16A34A" text-anchor="middle">Available</text>
+<rect x="1863.0" y="2048.0" width="330.0" height="36.0" rx="6" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="1871.0" y="2064.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1F2A44" text-anchor="start">DHA-14-0912</text>
+<text x="1871.0" y="2078.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#6B7593" text-anchor="start">Mini Truck · 12 m³</text>
+<rect x="2089.0" y="2056.0" width="96.0" height="20.0" rx="10" fill="#fff" stroke="#F59E0B" stroke-width="1.2"/>
+<text x="2137.0" y="2070.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#F59E0B" text-anchor="middle">On job</text>
+<rect x="1863.0" y="2090.0" width="330.0" height="36.0" rx="6" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="1871.0" y="2106.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1F2A44" text-anchor="start">DHA-20-7781</text>
+<text x="1871.0" y="2120.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#6B7593" text-anchor="start">Large Truck · 28 m³</text>
+<rect x="2089.0" y="2098.0" width="96.0" height="20.0" rx="10" fill="#fff" stroke="#DC2626" stroke-width="1.2"/>
+<text x="2137.0" y="2112.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#DC2626" text-anchor="middle">Maintenance</text>
+<text x="1863.0" y="2148.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#2F6BFF" text-anchor="start">Crew available today: 9 packers  ·  Edit crew ›</text>
+</g>
+<g id="A5 · Agency profile">
+<rect x="2290.0" y="1900.0" width="460.0" height="320.0" rx="10" fill="#FFFFFF" stroke="#2A3550" stroke-width="2.5"/>
+<rect x="2290.0" y="1900.0" width="460.0" height="26.0" rx="10" fill="#E9EDF5" stroke="#2A3550" stroke-width="2.5"/>
+<rect x="2291.5" y="1914.0" width="457.0" height="13.0" rx="0" fill="#E9EDF5" stroke="none" stroke-width="0"/>
+<circle cx="2306.0" cy="1913.0" r="4.5" fill="#F87171" stroke="none" stroke-width="0"/>
+<circle cx="2320.0" cy="1913.0" r="4.5" fill="#FBBF24" stroke="none" stroke-width="0"/>
+<circle cx="2334.0" cy="1913.0" r="4.5" fill="#34D399" stroke="none" stroke-width="0"/>
+<rect x="2360.0" y="1906.0" width="370.0" height="14.0" rx="7" fill="#fff" stroke="#fff" stroke-width="1.2"/>
+<text x="2370.0" y="1917.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#6B7593" text-anchor="start">app.movemate.com/agency-profile</text>
+<rect x="2291.5" y="1926.0" width="100.0" height="292.5" rx="0" fill="#0F1D3D" stroke="none" stroke-width="0"/>
+<text x="2304.0" y="1950.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#fff" text-anchor="start">MoveMate</text>
+<text x="2306.0" y="1975.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#AFC0E4" text-anchor="start">Dashboard</text>
+<text x="2306.0" y="2001.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#AFC0E4" text-anchor="start">Requests</text>
+<text x="2306.0" y="2027.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#AFC0E4" text-anchor="start">Assign</text>
+<text x="2306.0" y="2053.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#AFC0E4" text-anchor="start">Fleet &amp; Crew</text>
+<rect x="2298.0" y="2064.0" width="88.0" height="22.0" rx="6" fill="#2F6BFF" stroke="none" stroke-width="0"/>
+<text x="2306.0" y="2079.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#fff" text-anchor="start">Profile</text>
+<text x="2408.0" y="1952.0" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800" fill="#1F2A44" text-anchor="start">Agency profile</text>
+<line x1="2392.0" y1="1964.0" x2="2750.0" y2="1964.0" stroke="#D5DBE7" stroke-width="1"/>
+<rect x="2433.8" y="2234.0" width="172.4" height="30.0" rx="15" fill="#1F2A44" stroke="#1F2A44" stroke-width="1.2"/>
+<text x="2520.0" y="2254.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">A5 · Agency Profile</text>
+<text x="2408.0" y="1980.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#6B7593" text-anchor="start">Agency name</text>
+<rect x="2408.0" y="1986.0" width="160.0" height="34.0" rx="8" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="2418.0" y="2008.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#9AA3B8" text-anchor="start">Shifty Movers Ltd.</text>
+<text x="2578.0" y="1980.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#6B7593" text-anchor="start">Phone</text>
+<rect x="2578.0" y="1986.0" width="160.0" height="34.0" rx="8" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="2588.0" y="2008.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#9AA3B8" text-anchor="start">+880 2-XXXXXXX</text>
+<text x="2408.0" y="2036.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#6B7593" text-anchor="start">Service areas</text>
+<rect x="2408.0" y="2042.0" width="330.0" height="34.0" rx="8" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="2418.0" y="2064.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#9AA3B8" text-anchor="start">Dhaka North, Dhaka South</text>
+<text x="2408.0" y="2104.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1F2A44" text-anchor="start">Verification documents</text>
+<rect x="2408.0" y="2112.0" width="330.0" height="40.0" rx="6" fill="#fff" stroke="#D5DBE7" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="2418.0" y="2137.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1F2A44" text-anchor="start">trade_licence.pdf  ·  uploaded</text>
+<rect x="2648.0" y="2121.0" width="82.0" height="22.0" rx="11" fill="#FEF3C7" stroke="#FEF3C7" stroke-width="1.2"/>
+<text x="2689.0" y="2136.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#B45309" text-anchor="middle">Pending</text>
+<rect x="2638.0" y="2166.0" width="100.0" height="28.0" rx="6" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1.2"/>
+<text x="2688.0" y="2185.0" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">Save profile</text>
+</g>
+<g id="Flow: View requests">
+<polyline points="576.0,2060.0 649.0,2060.0" fill="none" stroke="#2F6BFF" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="649.0,2060.0 635.0,2053.0 635.0,2067.0" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1" stroke-linejoin="round"/>
+<rect x="562.9" y="2024.0" width="99.2" height="22.0" rx="11" fill="#FFFFFF" stroke="#2F6BFF" stroke-width="1.2"/>
+<text x="612.5" y="2039.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#2F6BFF" text-anchor="middle">View requests</text>
+</g>
+<g id="Flow: Accept">
+<polyline points="1121.0,2060.0 1194.0,2060.0" fill="none" stroke="#2F6BFF" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="1194.0,2060.0 1180.0,2053.0 1180.0,2067.0" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1" stroke-linejoin="round"/>
+<rect x="1130.3" y="2024.0" width="54.4" height="22.0" rx="11" fill="#FFFFFF" stroke="#2F6BFF" stroke-width="1.2"/>
+<text x="1157.5" y="2039.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#2F6BFF" text-anchor="middle">Accept</text>
+</g>
+<g id="Flow: Manage fleet">
+<polyline points="1666.0,2060.0 1739.0,2060.0" fill="none" stroke="#2F6BFF" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="1739.0,2060.0 1725.0,2053.0 1725.0,2067.0" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1" stroke-linejoin="round"/>
+<rect x="1656.1" y="2024.0" width="92.8" height="22.0" rx="11" fill="#FFFFFF" stroke="#2F6BFF" stroke-width="1.2"/>
+<text x="1702.5" y="2039.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#2F6BFF" text-anchor="middle">Manage fleet</text>
+</g>
+<g id="Flow: Sidebar">
+<polyline points="2211.0,2060.0 2284.0,2060.0" fill="none" stroke="#6B7593" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<polygon points="2284.0,2060.0 2270.0,2053.0 2270.0,2067.0" fill="#6B7593" stroke="#6B7593" stroke-width="1" stroke-linejoin="round"/>
+<rect x="2217.1" y="2024.0" width="60.8" height="22.0" rx="11" fill="#FFFFFF" stroke="#6B7593" stroke-width="1.2"/>
+<text x="2247.5" y="2039.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#6B7593" text-anchor="middle">Sidebar</text>
+</g>
+<g id="Lane: 3 · Driver / Packer Mobile App">
+<rect x="40.0" y="2450.0" width="2760.0" height="800.0" rx="20" fill="#FFFFFF" stroke="#E1E6F0" stroke-width="1.5"/>
+<rect x="40.0" y="2450.0" width="12.0" height="800.0" rx="6" fill="#16A34A" stroke="none" stroke-width="0"/>
+<text x="80.0" y="2494.0" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#1F2A44" text-anchor="start">3 · Driver / Packer Mobile App</text>
+<text x="80.0" y="2520.0" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#6B7593" text-anchor="start">Assigned jobs, navigation and transit status (synced live to customer &amp; agency)</text>
+</g>
+<g id="D1 · ">
+<rect x="150.0" y="2570.0" width="300.0" height="600.0" rx="36" fill="#FFFFFF" stroke="#2A3550" stroke-width="3"/>
+<rect x="265.0" y="2582.0" width="70.0" height="18.0" rx="9" fill="#2A3550" stroke="#2A3550" stroke-width="1.2"/>
+<text x="180.0" y="2596.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1F2A44" text-anchor="start">9:41</text>
+<text x="420.0" y="2596.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#1F2A44" text-anchor="end">100%</text>
+<line x1="153.0" y1="2660.0" x2="447.0" y2="2660.0" stroke="#D5DBE7" stroke-width="1"/>
+<text x="174.0" y="2640.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="800" fill="#1F2A44" text-anchor="start"></text>
+<rect x="217.6" y="3188.0" width="164.8" height="30.0" rx="15" fill="#1F2A44" stroke="#1F2A44" stroke-width="1.2"/>
+<text x="300.0" y="3208.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">D1 · Assigned Jobs</text>
+<text x="172.0" y="2644.0" font-family="Inter, Arial, sans-serif" font-size="1" font-weight="400" fill="#1F2A44" text-anchor="start"></text>
+<text x="172.0" y="2674.0" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="800" fill="#1F2A44" text-anchor="start">My jobs</text>
+<text x="172.0" y="2694.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#6B7593" text-anchor="start">Today · 2 assigned</text>
+<rect x="172.0" y="2716.0" width="256.0" height="138.0" rx="12" fill="#fff" stroke="#2F6BFF" stroke-width="1.8"/>
+<rect x="342.0" y="2726.0" width="74.0" height="20.0" rx="10" fill="#F59E0B" stroke="#F59E0B" stroke-width="1.2"/>
+<text x="379.0" y="2740.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">NEW</text>
+<text x="184.0" y="2742.0" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800" fill="#1F2A44" text-anchor="start">#MM-1042</text>
+<text x="184.0" y="2764.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#6B7593" text-anchor="start">Dhanmondi → Bashundhara</text>
+<text x="184.0" y="2784.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1F2A44" text-anchor="start">9:00 AM · 10.4 m³</text>
+<rect x="184.0" y="2804.0" width="110.0" height="34.0" rx="8" fill="#16A34A" stroke="#16A34A" stroke-width="1.2"/>
+<text x="239.0" y="2826.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">Accept</text>
+<rect x="306.0" y="2804.0" width="110.0" height="34.0" rx="8" fill="#fff" stroke="#DC2626" stroke-width="1.2"/>
+<text x="361.0" y="2826.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#DC2626" text-anchor="middle">Reject</text>
+<rect x="172.0" y="2866.0" width="256.0" height="138.0" rx="12" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="184.0" y="2892.0" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800" fill="#1F2A44" text-anchor="start">#MM-1047</text>
+<text x="184.0" y="2914.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#6B7593" text-anchor="start">Banani → Uttara</text>
+<text x="184.0" y="2934.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1F2A44" text-anchor="start">2:30 PM · 6 m³</text>
+<rect x="184.0" y="2954.0" width="232.0" height="34.0" rx="8" fill="#fff" stroke="#2F6BFF" stroke-width="1.2"/>
+<text x="300.0" y="2976.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#2F6BFF" text-anchor="middle">View details</text>
+</g>
+<g id="D2 · Job #MM-1042">
+<rect x="580.0" y="2570.0" width="300.0" height="600.0" rx="36" fill="#FFFFFF" stroke="#2A3550" stroke-width="3"/>
+<rect x="695.0" y="2582.0" width="70.0" height="18.0" rx="9" fill="#2A3550" stroke="#2A3550" stroke-width="1.2"/>
+<text x="610.0" y="2596.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1F2A44" text-anchor="start">9:41</text>
+<text x="850.0" y="2596.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#1F2A44" text-anchor="end">100%</text>
+<line x1="583.0" y1="2660.0" x2="877.0" y2="2660.0" stroke="#D5DBE7" stroke-width="1"/>
+<text x="604.0" y="2640.0" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#1F2A44" text-anchor="start">←</text>
+<text x="730.0" y="2640.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="800" fill="#1F2A44" text-anchor="middle">Job #MM-1042</text>
+<rect x="655.2" y="3188.0" width="149.6" height="30.0" rx="15" fill="#1F2A44" stroke="#1F2A44" stroke-width="1.2"/>
+<text x="730.0" y="3208.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">D2 · Job Details</text>
+<text x="602.0" y="2692.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#6B7593" text-anchor="start">Pickup</text>
+<text x="602.0" y="2712.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#1F2A44" text-anchor="start">House 12, Rd 5, Dhanmondi</text>
+<line x1="602.0" y1="2722.0" x2="858.0" y2="2722.0" stroke="#D5DBE7" stroke-width="1"/>
+<text x="602.0" y="2742.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#6B7593" text-anchor="start">Drop-off</text>
+<text x="602.0" y="2762.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#1F2A44" text-anchor="start">Block C, Bashundhara R/A</text>
+<line x1="602.0" y1="2772.0" x2="858.0" y2="2772.0" stroke="#D5DBE7" stroke-width="1"/>
+<text x="602.0" y="2792.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#6B7593" text-anchor="start">Date</text>
+<text x="602.0" y="2812.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#1F2A44" text-anchor="start">Sat 21 Nov · 9:00 AM</text>
+<line x1="602.0" y1="2822.0" x2="858.0" y2="2822.0" stroke="#D5DBE7" stroke-width="1"/>
+<text x="602.0" y="2842.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#6B7593" text-anchor="start">Load</text>
+<text x="602.0" y="2862.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#1F2A44" text-anchor="start">10.4 m³ · 3 heavy items</text>
+<line x1="602.0" y1="2872.0" x2="858.0" y2="2872.0" stroke="#D5DBE7" stroke-width="1"/>
+<text x="602.0" y="2892.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#6B7593" text-anchor="start">Crew</text>
+<text x="602.0" y="2912.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#1F2A44" text-anchor="start">3 packers</text>
+<line x1="602.0" y1="2922.0" x2="858.0" y2="2922.0" stroke="#D5DBE7" stroke-width="1"/>
+<rect x="602.0" y="2942.0" width="256.0" height="56.0" rx="12" fill="#F3F6FC" stroke="#F3F6FC" stroke-width="1.2"/>
+<text x="614.0" y="2966.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2A44" text-anchor="start">Customer: Rahim</text>
+<text x="614.0" y="2984.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#6B7593" text-anchor="start">+880 17XX-XXXXXX</text>
+<rect x="798.0" y="2954.0" width="50.0" height="30.0" rx="8" fill="#16A34A" stroke="#16A34A" stroke-width="1.2"/>
+<text x="823.0" y="2974.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">Call</text>
+<rect x="602.0" y="3016.0" width="256.0" height="38.0" rx="10" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1.5"/>
+<text x="730.0" y="3040.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Start navigation</text>
+</g>
+<g id="D3 · Navigation">
+<rect x="1010.0" y="2570.0" width="300.0" height="600.0" rx="36" fill="#FFFFFF" stroke="#2A3550" stroke-width="3"/>
+<rect x="1125.0" y="2582.0" width="70.0" height="18.0" rx="9" fill="#2A3550" stroke="#2A3550" stroke-width="1.2"/>
+<text x="1040.0" y="2596.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1F2A44" text-anchor="start">9:41</text>
+<text x="1280.0" y="2596.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#1F2A44" text-anchor="end">100%</text>
+<line x1="1013.0" y1="2660.0" x2="1307.0" y2="2660.0" stroke="#D5DBE7" stroke-width="1"/>
+<text x="1034.0" y="2640.0" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#1F2A44" text-anchor="start">←</text>
+<text x="1160.0" y="2640.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="800" fill="#1F2A44" text-anchor="middle">Navigation</text>
+<rect x="1058.6" y="3188.0" width="202.8" height="30.0" rx="15" fill="#1F2A44" stroke="#1F2A44" stroke-width="1.2"/>
+<text x="1160.0" y="3208.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">D3 · Route &amp; Navigation</text>
+<rect x="1026.0" y="2666.0" width="268.0" height="330.0" rx="10" fill="#E8F0E6" stroke="#C9D8C4" stroke-width="1.2"/>
+<line x1="1079.6" y1="2666.0" x2="1079.6" y2="2996.0" stroke="#D3E0CF" stroke-width="1"/>
+<line x1="1133.2" y1="2666.0" x2="1133.2" y2="2996.0" stroke="#D3E0CF" stroke-width="1"/>
+<line x1="1186.8" y1="2666.0" x2="1186.8" y2="2996.0" stroke="#D3E0CF" stroke-width="1"/>
+<line x1="1240.4" y1="2666.0" x2="1240.4" y2="2996.0" stroke="#D3E0CF" stroke-width="1"/>
+<line x1="1026.0" y1="2748.5" x2="1294.0" y2="2748.5" stroke="#D3E0CF" stroke-width="1"/>
+<line x1="1026.0" y1="2831.0" x2="1294.0" y2="2831.0" stroke="#D3E0CF" stroke-width="1"/>
+<line x1="1026.0" y1="2913.5" x2="1294.0" y2="2913.5" stroke="#D3E0CF" stroke-width="1"/>
+<polyline points="1072.0,2960.0 1072.0,2880.0 1162.0,2860.0 1182.0,2770.0 1252.0,2720.0" fill="none" stroke="#2F6BFF" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="1072.0" cy="2960.0" r="9" fill="#16A34A" stroke="#fff" stroke-width="2.5"/>
+<circle cx="1252.0" cy="2720.0" r="9" fill="#DC2626" stroke="#fff" stroke-width="2.5"/>
+<rect x="1148.0" y="2853.0" width="20.0" height="16.0" rx="3" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1.2"/>
+<rect x="1168.0" y="2858.0" width="10.0" height="11.0" rx="2" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1.2"/>
+<circle cx="1154.0" cy="2871.0" r="3.5" fill="#1F2A44" stroke="#1F2A44" stroke-width="1"/>
+<circle cx="1172.0" cy="2871.0" r="3.5" fill="#1F2A44" stroke="#1F2A44" stroke-width="1"/>
+<rect x="1042.0" y="2676.0" width="236.0" height="40.0" rx="10" fill="#0F1D3D" stroke="#0F1D3D" stroke-width="1.2"/>
+<text x="1054.0" y="2701.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="start">↱  Turn right on Satmasjid Rd · 400 m</text>
+<rect x="1032.0" y="3012.0" width="256.0" height="52.0" rx="12" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="1044.0" y="3034.0" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800" fill="#1F2A44" text-anchor="start">ETA 10:42 · 5.3 km</text>
+<text x="1044.0" y="3052.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#6B7593" text-anchor="start">Live traffic via Google Maps</text>
+<rect x="1032.0" y="3076.0" width="256.0" height="38.0" rx="10" fill="#F59E0B" stroke="#F59E0B" stroke-width="1.5"/>
+<text x="1160.0" y="3100.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Update status</text>
+</g>
+<g id="D4 · Update status">
+<rect x="1440.0" y="2570.0" width="300.0" height="600.0" rx="36" fill="#FFFFFF" stroke="#2A3550" stroke-width="3"/>
+<rect x="1555.0" y="2582.0" width="70.0" height="18.0" rx="9" fill="#2A3550" stroke="#2A3550" stroke-width="1.2"/>
+<text x="1470.0" y="2596.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1F2A44" text-anchor="start">9:41</text>
+<text x="1710.0" y="2596.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#1F2A44" text-anchor="end">100%</text>
+<line x1="1443.0" y1="2660.0" x2="1737.0" y2="2660.0" stroke="#D5DBE7" stroke-width="1"/>
+<text x="1464.0" y="2640.0" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#1F2A44" text-anchor="start">←</text>
+<text x="1590.0" y="2640.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="800" fill="#1F2A44" text-anchor="middle">Update status</text>
+<rect x="1503.8" y="3188.0" width="172.4" height="30.0" rx="15" fill="#1F2A44" stroke="#1F2A44" stroke-width="1.2"/>
+<text x="1590.0" y="3208.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">D4 · Transit Status</text>
+<text x="1462.0" y="2686.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#6B7593" text-anchor="start">Current: Arrived at pickup</text>
+<rect x="1462.0" y="2706.0" width="256.0" height="64.0" rx="12" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.8"/>
+<text x="1482.0" y="2745.0" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800" fill="#16A34A" text-anchor="start">Dispatched</text>
+<text x="1698.0" y="2745.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#16A34A" text-anchor="end">Done</text>
+<rect x="1462.0" y="2782.0" width="256.0" height="64.0" rx="12" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.8"/>
+<text x="1482.0" y="2821.0" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800" fill="#16A34A" text-anchor="start">Arrived at pickup</text>
+<text x="1698.0" y="2821.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#16A34A" text-anchor="end">Done</text>
+<rect x="1462.0" y="2858.0" width="256.0" height="64.0" rx="12" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1.8"/>
+<text x="1482.0" y="2897.0" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800" fill="#fff" text-anchor="start">In transit</text>
+<text x="1698.0" y="2897.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="end">Tap ›</text>
+<rect x="1462.0" y="2934.0" width="256.0" height="64.0" rx="12" fill="#fff" stroke="#D5DBE7" stroke-width="1.8"/>
+<text x="1482.0" y="2973.0" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800" fill="#6B7593" text-anchor="start">Completed</text>
+<text x="1698.0" y="2973.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#6B7593" text-anchor="end">—</text>
+<text x="1462.0" y="3022.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500" fill="#6B7593" text-anchor="start">Status order is enforced; each tap pushes</text>
+<text x="1462.0" y="3040.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500" fill="#6B7593" text-anchor="start">a live update to the customer (C9) and</text>
+<text x="1462.0" y="3058.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500" fill="#6B7593" text-anchor="start">agency dashboard (A1).</text>
+</g>
+<g id="Flow: Accept">
+<polyline points="456.0,2870.0 574.0,2870.0" fill="none" stroke="#2F6BFF" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="574.0,2870.0 560.0,2863.0 560.0,2877.0" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1" stroke-linejoin="round"/>
+<rect x="487.8" y="2834.0" width="54.4" height="22.0" rx="11" fill="#FFFFFF" stroke="#2F6BFF" stroke-width="1.2"/>
+<text x="515.0" y="2849.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#2F6BFF" text-anchor="middle">Accept</text>
+</g>
+<g id="Flow: Start navigation">
+<polyline points="886.0,2870.0 1004.0,2870.0" fill="none" stroke="#2F6BFF" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="1004.0,2870.0 990.0,2863.0 990.0,2877.0" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1" stroke-linejoin="round"/>
+<rect x="885.8" y="2834.0" width="118.4" height="22.0" rx="11" fill="#FFFFFF" stroke="#2F6BFF" stroke-width="1.2"/>
+<text x="945.0" y="2849.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#2F6BFF" text-anchor="middle">Start navigation</text>
+</g>
+<g id="Flow: Update status">
+<polyline points="1316.0,2870.0 1434.0,2870.0" fill="none" stroke="#2F6BFF" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="1434.0,2870.0 1420.0,2863.0 1420.0,2877.0" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1" stroke-linejoin="round"/>
+<rect x="1325.4" y="2834.0" width="99.2" height="22.0" rx="11" fill="#FFFFFF" stroke="#2F6BFF" stroke-width="1.2"/>
+<text x="1375.0" y="2849.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#2F6BFF" text-anchor="middle">Update status</text>
+</g>
+<g id="Flow: ">
+<polyline points="1746.0,2770.0 1890.0,2770.0" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polygon points="1890.0,2770.0 1876.0,2763.0 1876.0,2777.0" fill="#F59E0B" stroke="#F59E0B" stroke-width="1" stroke-linejoin="round"/>
+</g>
+<rect x="1900.0" y="2690.0" width="620.0" height="250.0" rx="14" fill="#FFFBEB" stroke="#F5D18A" stroke-width="1.2"/>
+<text x="1924.0" y="2726.0" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#1F2A44" text-anchor="start">Real-time sync (FR-06 / FR-07)</text>
+<text x="1924.0" y="2758.0" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F2A44" text-anchor="start">• D4 status change → C9 stepper + C11 push notification</text>
+<text x="1924.0" y="2786.0" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F2A44" text-anchor="start">• D3 live GPS (every 5–10 s) → truck marker &amp; ETA on C9</text>
+<text x="1924.0" y="2814.0" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F2A44" text-anchor="start">• D1 Accept / Reject → A1 &amp; A2 update instantly</text>
+<text x="1924.0" y="2842.0" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F2A44" text-anchor="start">• A2 Accept / Reject → C11 notification to customer</text>
+<text x="1924.0" y="2870.0" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F2A44" text-anchor="start">• A3 Assign → new job card appears on D1</text>
+<text x="1924.0" y="2898.0" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F2A44" text-anchor="start">• D4 'Completed' → C10 invoice is generated</text>
+<g id="Lane: 4 · Super Admin Web Panel">
+<rect x="40.0" y="3290.0" width="2760.0" height="540.0" rx="20" fill="#FFFFFF" stroke="#E1E6F0" stroke-width="1.5"/>
+<rect x="40.0" y="3290.0" width="12.0" height="540.0" rx="6" fill="#7C3AED" stroke="none" stroke-width="0"/>
+<text x="80.0" y="3334.0" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#1F2A44" text-anchor="start">4 · Super Admin Web Panel</text>
+<text x="80.0" y="3360.0" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#6B7593" text-anchor="start">Verification, user management, monitoring and reports</text>
+</g>
+<g id="S1 · System overview">
+<rect x="110.0" y="3420.0" width="460.0" height="320.0" rx="10" fill="#FFFFFF" stroke="#2A3550" stroke-width="2.5"/>
+<rect x="110.0" y="3420.0" width="460.0" height="26.0" rx="10" fill="#E9EDF5" stroke="#2A3550" stroke-width="2.5"/>
+<rect x="111.5" y="3434.0" width="457.0" height="13.0" rx="0" fill="#E9EDF5" stroke="none" stroke-width="0"/>
+<circle cx="126.0" cy="3433.0" r="4.5" fill="#F87171" stroke="none" stroke-width="0"/>
+<circle cx="140.0" cy="3433.0" r="4.5" fill="#FBBF24" stroke="none" stroke-width="0"/>
+<circle cx="154.0" cy="3433.0" r="4.5" fill="#34D399" stroke="none" stroke-width="0"/>
+<rect x="180.0" y="3426.0" width="370.0" height="14.0" rx="7" fill="#fff" stroke="#fff" stroke-width="1.2"/>
+<text x="190.0" y="3437.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#6B7593" text-anchor="start">app.movemate.com/admin-overview</text>
+<rect x="111.5" y="3446.0" width="100.0" height="292.5" rx="0" fill="#0F1D3D" stroke="none" stroke-width="0"/>
+<text x="124.0" y="3470.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#fff" text-anchor="start">MoveMate</text>
+<rect x="118.0" y="3480.0" width="88.0" height="22.0" rx="6" fill="#2F6BFF" stroke="none" stroke-width="0"/>
+<text x="126.0" y="3495.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#fff" text-anchor="start">Overview</text>
+<text x="126.0" y="3521.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#AFC0E4" text-anchor="start">Verification</text>
+<text x="126.0" y="3547.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#AFC0E4" text-anchor="start">Users</text>
+<text x="126.0" y="3573.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#AFC0E4" text-anchor="start">Reports</text>
+<text x="126.0" y="3599.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#AFC0E4" text-anchor="start">Settings</text>
+<text x="228.0" y="3472.0" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800" fill="#1F2A44" text-anchor="start">System overview</text>
+<line x1="212.0" y1="3484.0" x2="570.0" y2="3484.0" stroke="#D5DBE7" stroke-width="1"/>
+<rect x="253.8" y="3754.0" width="172.4" height="30.0" rx="15" fill="#1F2A44" stroke="#1F2A44" stroke-width="1.2"/>
+<text x="340.0" y="3774.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">S1 · Admin Overview</text>
+<rect x="228.0" y="3500.0" width="74.0" height="58.0" rx="8" fill="#F3F6FC" stroke="#F3F6FC" stroke-width="1.2"/>
+<text x="236.0" y="3520.0" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600" fill="#6B7593" text-anchor="start">Bookings today</text>
+<text x="236.0" y="3546.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="800" fill="#2F6BFF" text-anchor="start">128</text>
+<rect x="310.0" y="3500.0" width="74.0" height="58.0" rx="8" fill="#F3F6FC" stroke="#F3F6FC" stroke-width="1.2"/>
+<text x="318.0" y="3520.0" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600" fill="#6B7593" text-anchor="start">Active trucks</text>
+<text x="318.0" y="3546.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="800" fill="#16A34A" text-anchor="start">57</text>
+<rect x="392.0" y="3500.0" width="74.0" height="58.0" rx="8" fill="#F3F6FC" stroke="#F3F6FC" stroke-width="1.2"/>
+<text x="400.0" y="3520.0" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600" fill="#6B7593" text-anchor="start">Pending verif.</text>
+<text x="400.0" y="3546.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="800" fill="#F59E0B" text-anchor="start">9</text>
+<rect x="474.0" y="3500.0" width="74.0" height="58.0" rx="8" fill="#F3F6FC" stroke="#F3F6FC" stroke-width="1.2"/>
+<text x="482.0" y="3520.0" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600" fill="#6B7593" text-anchor="start">Uptime</text>
+<text x="482.0" y="3546.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="800" fill="#1F2A44" text-anchor="start">99.9%</text>
+<text x="228.0" y="3584.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1F2A44" text-anchor="start">Bookings · last 7 days</text>
+<rect x="238.0" y="3651.0" width="26.0" height="45.0" rx="4" fill="#BFD0FF" stroke="#BFD0FF" stroke-width="1.2"/>
+<rect x="282.0" y="3640.5" width="26.0" height="55.5" rx="4" fill="#BFD0FF" stroke="#BFD0FF" stroke-width="1.2"/>
+<rect x="326.0" y="3645.0" width="26.0" height="51.0" rx="4" fill="#BFD0FF" stroke="#BFD0FF" stroke-width="1.2"/>
+<rect x="370.0" y="3628.5" width="26.0" height="67.5" rx="4" fill="#BFD0FF" stroke="#BFD0FF" stroke-width="1.2"/>
+<rect x="414.0" y="3632.2" width="26.0" height="63.8" rx="4" fill="#BFD0FF" stroke="#BFD0FF" stroke-width="1.2"/>
+<rect x="458.0" y="3613.5" width="26.0" height="82.5" rx="4" fill="#BFD0FF" stroke="#BFD0FF" stroke-width="1.2"/>
+<rect x="502.0" y="3600.0" width="26.0" height="96.0" rx="4" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1.2"/>
+</g>
+<g id="S2 · Pending verification">
+<rect x="800.0" y="3420.0" width="460.0" height="320.0" rx="10" fill="#FFFFFF" stroke="#2A3550" stroke-width="2.5"/>
+<rect x="800.0" y="3420.0" width="460.0" height="26.0" rx="10" fill="#E9EDF5" stroke="#2A3550" stroke-width="2.5"/>
+<rect x="801.5" y="3434.0" width="457.0" height="13.0" rx="0" fill="#E9EDF5" stroke="none" stroke-width="0"/>
+<circle cx="816.0" cy="3433.0" r="4.5" fill="#F87171" stroke="none" stroke-width="0"/>
+<circle cx="830.0" cy="3433.0" r="4.5" fill="#FBBF24" stroke="none" stroke-width="0"/>
+<circle cx="844.0" cy="3433.0" r="4.5" fill="#34D399" stroke="none" stroke-width="0"/>
+<rect x="870.0" y="3426.0" width="370.0" height="14.0" rx="7" fill="#fff" stroke="#fff" stroke-width="1.2"/>
+<text x="880.0" y="3437.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#6B7593" text-anchor="start">app.movemate.com/verify-agencies-and-drivers</text>
+<rect x="801.5" y="3446.0" width="100.0" height="292.5" rx="0" fill="#0F1D3D" stroke="none" stroke-width="0"/>
+<text x="814.0" y="3470.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#fff" text-anchor="start">MoveMate</text>
+<text x="816.0" y="3495.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#AFC0E4" text-anchor="start">Overview</text>
+<rect x="808.0" y="3506.0" width="88.0" height="22.0" rx="6" fill="#2F6BFF" stroke="none" stroke-width="0"/>
+<text x="816.0" y="3521.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#fff" text-anchor="start">Verification</text>
+<text x="816.0" y="3547.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#AFC0E4" text-anchor="start">Users</text>
+<text x="816.0" y="3573.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#AFC0E4" text-anchor="start">Reports</text>
+<text x="816.0" y="3599.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#AFC0E4" text-anchor="start">Settings</text>
+<text x="918.0" y="3472.0" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800" fill="#1F2A44" text-anchor="start">Pending verification</text>
+<line x1="902.0" y1="3484.0" x2="1260.0" y2="3484.0" stroke="#D5DBE7" stroke-width="1"/>
+<rect x="902.0" y="3754.0" width="256.0" height="30.0" rx="15" fill="#1F2A44" stroke="#1F2A44" stroke-width="1.2"/>
+<text x="1030.0" y="3774.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">S2 · Verify Agencies &amp; Drivers</text>
+<rect x="918.0" y="3492.0" width="101.2" height="26.0" rx="13" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1.2"/>
+<text x="968.6" y="3509.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#fff" text-anchor="middle">Agencies (5)</text>
+<rect x="1027.2" y="3492.0" width="94.6" height="26.0" rx="13" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="1074.5" y="3509.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1F2A44" text-anchor="middle">Drivers (4)</text>
+<rect x="918.0" y="3528.0" width="330.0" height="40.0" rx="6" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="926.0" y="3545.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1F2A44" text-anchor="start">Shifty Movers Ltd.</text>
+<text x="926.0" y="3560.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#2F6BFF" text-anchor="start">trade_licence.pdf</text>
+<rect x="1136.0" y="3537.0" width="52.0" height="22.0" rx="5" fill="#16A34A" stroke="#16A34A" stroke-width="1.2"/>
+<text x="1162.0" y="3552.0" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">Approve</text>
+<rect x="1194.0" y="3537.0" width="48.0" height="22.0" rx="5" fill="#fff" stroke="#DC2626" stroke-width="1.2"/>
+<text x="1218.0" y="3552.0" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#DC2626" text-anchor="middle">Reject</text>
+<rect x="918.0" y="3574.0" width="330.0" height="40.0" rx="6" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="926.0" y="3591.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1F2A44" text-anchor="start">Dhaka Packers</text>
+<text x="926.0" y="3606.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#2F6BFF" text-anchor="start">trade_licence.pdf</text>
+<rect x="1136.0" y="3583.0" width="52.0" height="22.0" rx="5" fill="#16A34A" stroke="#16A34A" stroke-width="1.2"/>
+<text x="1162.0" y="3598.0" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">Approve</text>
+<rect x="1194.0" y="3583.0" width="48.0" height="22.0" rx="5" fill="#fff" stroke="#DC2626" stroke-width="1.2"/>
+<text x="1218.0" y="3598.0" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#DC2626" text-anchor="middle">Reject</text>
+<rect x="918.0" y="3620.0" width="330.0" height="40.0" rx="6" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="926.0" y="3637.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1F2A44" text-anchor="start">QuickShift BD</text>
+<text x="926.0" y="3652.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#2F6BFF" text-anchor="start">tin_certificate.pdf</text>
+<rect x="1136.0" y="3629.0" width="52.0" height="22.0" rx="5" fill="#16A34A" stroke="#16A34A" stroke-width="1.2"/>
+<text x="1162.0" y="3644.0" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">Approve</text>
+<rect x="1194.0" y="3629.0" width="48.0" height="22.0" rx="5" fill="#fff" stroke="#DC2626" stroke-width="1.2"/>
+<text x="1218.0" y="3644.0" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#DC2626" text-anchor="middle">Reject</text>
+<text x="918.0" y="3682.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#6B7593" text-anchor="start">Unverified agencies are hidden from matching</text>
+</g>
+<g id="S3 · User management">
+<rect x="1490.0" y="3420.0" width="460.0" height="320.0" rx="10" fill="#FFFFFF" stroke="#2A3550" stroke-width="2.5"/>
+<rect x="1490.0" y="3420.0" width="460.0" height="26.0" rx="10" fill="#E9EDF5" stroke="#2A3550" stroke-width="2.5"/>
+<rect x="1491.5" y="3434.0" width="457.0" height="13.0" rx="0" fill="#E9EDF5" stroke="none" stroke-width="0"/>
+<circle cx="1506.0" cy="3433.0" r="4.5" fill="#F87171" stroke="none" stroke-width="0"/>
+<circle cx="1520.0" cy="3433.0" r="4.5" fill="#FBBF24" stroke="none" stroke-width="0"/>
+<circle cx="1534.0" cy="3433.0" r="4.5" fill="#34D399" stroke="none" stroke-width="0"/>
+<rect x="1560.0" y="3426.0" width="370.0" height="14.0" rx="7" fill="#fff" stroke="#fff" stroke-width="1.2"/>
+<text x="1570.0" y="3437.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#6B7593" text-anchor="start">app.movemate.com/user-management</text>
+<rect x="1491.5" y="3446.0" width="100.0" height="292.5" rx="0" fill="#0F1D3D" stroke="none" stroke-width="0"/>
+<text x="1504.0" y="3470.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#fff" text-anchor="start">MoveMate</text>
+<text x="1506.0" y="3495.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#AFC0E4" text-anchor="start">Overview</text>
+<text x="1506.0" y="3521.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#AFC0E4" text-anchor="start">Verification</text>
+<rect x="1498.0" y="3532.0" width="88.0" height="22.0" rx="6" fill="#2F6BFF" stroke="none" stroke-width="0"/>
+<text x="1506.0" y="3547.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#fff" text-anchor="start">Users</text>
+<text x="1506.0" y="3573.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#AFC0E4" text-anchor="start">Reports</text>
+<text x="1506.0" y="3599.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#AFC0E4" text-anchor="start">Settings</text>
+<text x="1608.0" y="3472.0" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800" fill="#1F2A44" text-anchor="start">User management</text>
+<line x1="1592.0" y1="3484.0" x2="1950.0" y2="3484.0" stroke="#D5DBE7" stroke-width="1"/>
+<rect x="1630.0" y="3754.0" width="180.0" height="30.0" rx="15" fill="#1F2A44" stroke="#1F2A44" stroke-width="1.2"/>
+<text x="1720.0" y="3774.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">S3 · User Management</text>
+<rect x="1608.0" y="3494.0" width="220.0" height="26.0" rx="6" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="1618.0" y="3511.0" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#9AA3B8" text-anchor="start">Search name, email, role…</text>
+<rect x="1608.0" y="3528.0" width="330.0" height="30.0" rx="6" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="1616.0" y="3547.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1F2A44" text-anchor="start">Rahim Uddin</text>
+<text x="1728.0" y="3547.0" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#6B7593" text-anchor="start">Customer</text>
+<text x="1808.0" y="3547.0" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#16A34A" text-anchor="start">Active</text>
+<text x="1930.0" y="3547.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#2F6BFF" text-anchor="end">Suspend</text>
+<rect x="1608.0" y="3564.0" width="330.0" height="30.0" rx="6" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="1616.0" y="3583.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1F2A44" text-anchor="start">Karim Hossain</text>
+<text x="1728.0" y="3583.0" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#6B7593" text-anchor="start">Driver</text>
+<text x="1808.0" y="3583.0" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#16A34A" text-anchor="start">Active</text>
+<text x="1930.0" y="3583.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#2F6BFF" text-anchor="end">Suspend</text>
+<rect x="1608.0" y="3600.0" width="330.0" height="30.0" rx="6" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="1616.0" y="3619.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1F2A44" text-anchor="start">Fast Move Co.</text>
+<text x="1728.0" y="3619.0" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#6B7593" text-anchor="start">Agency</text>
+<text x="1808.0" y="3619.0" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#DC2626" text-anchor="start">Suspended</text>
+<text x="1930.0" y="3619.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#2F6BFF" text-anchor="end">Reactivate</text>
+<rect x="1608.0" y="3636.0" width="330.0" height="30.0" rx="6" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="1616.0" y="3655.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1F2A44" text-anchor="start">Nusrat Jahan</text>
+<text x="1728.0" y="3655.0" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#6B7593" text-anchor="start">Customer</text>
+<text x="1808.0" y="3655.0" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#16A34A" text-anchor="start">Active</text>
+<text x="1930.0" y="3655.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#2F6BFF" text-anchor="end">Suspend</text>
+</g>
+<g id="S4 · Reports &amp; analytics">
+<rect x="2180.0" y="3420.0" width="460.0" height="320.0" rx="10" fill="#FFFFFF" stroke="#2A3550" stroke-width="2.5"/>
+<rect x="2180.0" y="3420.0" width="460.0" height="26.0" rx="10" fill="#E9EDF5" stroke="#2A3550" stroke-width="2.5"/>
+<rect x="2181.5" y="3434.0" width="457.0" height="13.0" rx="0" fill="#E9EDF5" stroke="none" stroke-width="0"/>
+<circle cx="2196.0" cy="3433.0" r="4.5" fill="#F87171" stroke="none" stroke-width="0"/>
+<circle cx="2210.0" cy="3433.0" r="4.5" fill="#FBBF24" stroke="none" stroke-width="0"/>
+<circle cx="2224.0" cy="3433.0" r="4.5" fill="#34D399" stroke="none" stroke-width="0"/>
+<rect x="2250.0" y="3426.0" width="370.0" height="14.0" rx="7" fill="#fff" stroke="#fff" stroke-width="1.2"/>
+<text x="2260.0" y="3437.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#6B7593" text-anchor="start">app.movemate.com/reports</text>
+<rect x="2181.5" y="3446.0" width="100.0" height="292.5" rx="0" fill="#0F1D3D" stroke="none" stroke-width="0"/>
+<text x="2194.0" y="3470.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#fff" text-anchor="start">MoveMate</text>
+<text x="2196.0" y="3495.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#AFC0E4" text-anchor="start">Overview</text>
+<text x="2196.0" y="3521.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#AFC0E4" text-anchor="start">Verification</text>
+<text x="2196.0" y="3547.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#AFC0E4" text-anchor="start">Users</text>
+<rect x="2188.0" y="3558.0" width="88.0" height="22.0" rx="6" fill="#2F6BFF" stroke="none" stroke-width="0"/>
+<text x="2196.0" y="3573.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#fff" text-anchor="start">Reports</text>
+<text x="2196.0" y="3599.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#AFC0E4" text-anchor="start">Settings</text>
+<text x="2298.0" y="3472.0" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800" fill="#1F2A44" text-anchor="start">Reports &amp; analytics</text>
+<line x1="2282.0" y1="3484.0" x2="2640.0" y2="3484.0" stroke="#D5DBE7" stroke-width="1"/>
+<rect x="2350.4" y="3754.0" width="119.2" height="30.0" rx="15" fill="#1F2A44" stroke="#1F2A44" stroke-width="1.2"/>
+<text x="2410.0" y="3774.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">S4 · Reports</text>
+<rect x="2298.0" y="3492.0" width="101.2" height="26.0" rx="13" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1.2"/>
+<text x="2348.6" y="3509.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#fff" text-anchor="middle">Last 30 days</text>
+<rect x="2407.2" y="3492.0" width="88.0" height="26.0" rx="13" fill="#fff" stroke="#D5DBE7" stroke-width="1.2"/>
+<text x="2451.2" y="3509.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1F2A44" text-anchor="middle">Export CSV</text>
+<rect x="2298.0" y="3528.0" width="160.0" height="150.0" rx="8" fill="#F3F6FC" stroke="#F3F6FC" stroke-width="1.2"/>
+<text x="2308.0" y="3548.0" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#1F2A44" text-anchor="start">Completion rate</text>
+<circle cx="2378.0" cy="3616.0" r="40" fill="none" stroke="#DDE5F7" stroke-width="14"/>
+<path d="M2378,3576 A40,40 0 1,1 2342,3598" fill="none" stroke="#16A34A" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="2378.0" y="3621.0" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800" fill="#1F2A44" text-anchor="middle">92%</text>
+<rect x="2468.0" y="3528.0" width="160.0" height="150.0" rx="8" fill="#F3F6FC" stroke="#F3F6FC" stroke-width="1.2"/>
+<text x="2478.0" y="3548.0" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#1F2A44" text-anchor="start">Top agencies</text>
+<text x="2478.0" y="3574.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1F2A44" text-anchor="start">Shifty</text>
+<rect x="2478.0" y="3580.0" width="126.0" height="10.0" rx="5" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1.2"/>
+<text x="2478.0" y="3610.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1F2A44" text-anchor="start">Dhaka Pk.</text>
+<rect x="2478.0" y="3616.0" width="98.0" height="10.0" rx="5" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1.2"/>
+<text x="2478.0" y="3646.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1F2A44" text-anchor="start">QuickShift</text>
+<rect x="2478.0" y="3652.0" width="70.0" height="10.0" rx="5" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1.2"/>
+</g>
+<g id="Flow: Review pending">
+<polyline points="576.0,3580.0 794.0,3580.0" fill="none" stroke="#2F6BFF" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="794.0,3580.0 780.0,3573.0 780.0,3587.0" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1" stroke-linejoin="round"/>
+<rect x="632.2" y="3544.0" width="105.6" height="22.0" rx="11" fill="#FFFFFF" stroke="#2F6BFF" stroke-width="1.2"/>
+<text x="685.0" y="3559.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#2F6BFF" text-anchor="middle">Review pending</text>
+</g>
+<g id="Flow: Manage users">
+<polyline points="1266.0,3580.0 1484.0,3580.0" fill="none" stroke="#2F6BFF" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="1484.0,3580.0 1470.0,3573.0 1470.0,3587.0" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1" stroke-linejoin="round"/>
+<rect x="1328.6" y="3544.0" width="92.8" height="22.0" rx="11" fill="#FFFFFF" stroke="#2F6BFF" stroke-width="1.2"/>
+<text x="1375.0" y="3559.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#2F6BFF" text-anchor="middle">Manage users</text>
+</g>
+<g id="Flow: Reports">
+<polyline points="1956.0,3580.0 2174.0,3580.0" fill="none" stroke="#2F6BFF" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="2174.0,3580.0 2160.0,3573.0 2160.0,3587.0" fill="#2F6BFF" stroke="#2F6BFF" stroke-width="1" stroke-linejoin="round"/>
+<rect x="2034.6" y="3544.0" width="60.8" height="22.0" rx="11" fill="#FFFFFF" stroke="#2F6BFF" stroke-width="1.2"/>
+<text x="2065.0" y="3559.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#2F6BFF" text-anchor="middle">Reports</text>
+</g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTozZDJiNGNmZS1kY2Q5LTQ1MGUtYjk0NS0xMDA1ZDA2ODY5ZDgAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaAQgbKNQ5AH1xVZxjt+N6rQAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDowYmNiMjhiMy0yNDY4LTQ2N2YtODVkOC02NTQ3OGRhZDYxOGJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoh3qk6w6VRUZIX4IM031Q+AAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggLHpuOkx1Na9RUXTHBiNCTyitcG2+jM/LSOyZJS/oczykZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaFbZVLt+bG1ABeLHVYi0AO8AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRKAAAAAAAAAAAAAGRoYXNoWCDr0plf8xe06NwFO6d/ddNpfkz11wDy6k6WrP84h85ZnWRuYW1lbmp1bWJmIG1hbmlmZXN0amV4Y2x1c2lvbnOBomVzdGFydBoAAhimZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjNkMmI0Y2ZlLWRjZDktNDUwZS1iOTQ1LTEwMDVkMDY4NjlkOC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjI3YTJiZmM1LWFkZjEtNDYwNS1hOTEyLTNlYjVlMTBhYmYyY3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAsem46THU1r1FRdMcGI0JPKK1wbb6Mz8tI7JklL+hzPKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggTSekLvp7zYxdlKEhBcKoTx/AMvT78dP/VpPy/E8Q/CSiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggq5LesuJIEGa8kikwnc8Gx6/a++EcCvlv4mD2bZ2w/gV0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQH54hoe9z6PY9orxNn+FNSreeLJmRB4lFKjNxDVxcDnAYowuo/uXE72LviyoV+XuWTETnOR3a5G7VQ+sWX/b3aU=</c2pa:manifest></metadata></svg>

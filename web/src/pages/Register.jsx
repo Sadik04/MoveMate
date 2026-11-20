@@ -1,0 +1,89 @@
+import { useState } from 'react';
+import { register } from '../api.js';
+import AuthLayout from './AuthLayout.jsx';
+
+const ROLES = [
+  ['customer', 'Customer', 'Book and track moves'],
+  ['agency_staff', 'Moving agency', 'Receive requests, manage fleet'],
+  ['driver', 'Driver / packer', 'Get jobs and update status'],
+];
+
+const EMPTY = { fullName: '', email: '', phone: '', password: '', role: 'customer', agencyName: '', licenseNo: '' };
+
+export default function Register({ onAuthenticated, onShowLogin }) {
+  const [form, setForm] = useState(EMPTY);
+  const [error, setError] = useState('');
+  const [fields, setFields] = useState({});
+  const [busy, setBusy] = useState(false);
+
+  const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setError('');
+    setFields({});
+    setBusy(true);
+    const body = { ...form };
+    if (!body.phone) delete body.phone;
+    if (body.role !== 'agency_staff') delete body.agencyName;
+    if (body.role !== 'driver') delete body.licenseNo;
+    try {
+      onAuthenticated(await register(body));
+    } catch (err) {
+      setError(err.message);
+      setFields(err.fields);
+      setBusy(false);
+    }
+  }
+
+  const field = (key, label, props = {}) => (
+    <label className="field">
+      <span>{label}</span>
+      <input value={form[key]} onChange={set(key)} aria-invalid={Boolean(fields[key])} {...props} />
+      {fields[key] && <small className="field-error">{fields[key]}</small>}
+    </label>
+  );
+
+  return (
+    <AuthLayout>
+      <form className="auth-card" onSubmit={handleSubmit} noValidate>
+        <h1>Create your account</h1>
+        <p className="muted">Choose how you will use MoveMate.</p>
+
+        {error && <div className="alert" role="alert">{error}</div>}
+
+        <div className="role-grid" role="radiogroup" aria-label="Account type">
+          {ROLES.map(([value, label, hint]) => (
+            <button
+              key={value}
+              type="button"
+              role="radio"
+              aria-checked={form.role === value}
+              className={`role-option${form.role === value ? ' selected' : ''}`}
+              onClick={() => setForm((f) => ({ ...f, role: value }))}
+            >
+              <strong>{label}</strong>
+              <small>{hint}</small>
+            </button>
+          ))}
+        </div>
+
+        {field('fullName', 'Full name', { autoComplete: 'name', placeholder: 'Rahim Uddin' })}
+        <div className="two-col">
+          {field('email', 'Email', { type: 'email', autoComplete: 'email', placeholder: 'you@example.com' })}
+          {field('phone', 'Phone (optional)', { type: 'tel', autoComplete: 'tel', placeholder: '017XXXXXXXX' })}
+        </div>
+        {form.role === 'agency_staff' && field('agencyName', 'Agency name', { placeholder: 'Shifty Movers Ltd.' })}
+        {form.role === 'driver' && field('licenseNo', 'Driving licence number', { placeholder: 'DHA-DL-2026-0001' })}
+        {field('password', 'Password', { type: 'password', autoComplete: 'new-password', placeholder: 'At least 8 characters, letters and numbers' })}
+
+        <button type="submit" className="btn btn-primary btn-block" disabled={busy}>
+          {busy ? 'Creating account…' : 'Create account'}
+        </button>
+        <p className="switch">
+          Already have an account? <button type="button" className="link-btn" onClick={onShowLogin}>Log in</button>
+        </p>
+      </form>
+    </AuthLayout>
+  );
+}

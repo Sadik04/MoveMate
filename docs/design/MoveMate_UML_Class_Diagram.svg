@@ -1,0 +1,495 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2900" height="2330" viewBox="0 0 2900 2330" xmlns:c2pa="http://c2pa.org/manifest">
+<rect id="Background" x="0" y="0" width="2900" height="2330" fill="#FFFFFF"/>
+<g id="Class: User">
+<rect id="User frame" x="560.0" y="60.0" width="340.0" height="275.0" rx="0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="2"/>
+<rect id="User header" x="560.0" y="60.0" width="340.0" height="62.0" rx="0" fill="#FFF1D6" stroke="#1F2A44" stroke-width="2"/>
+<text x="730.0" y="82.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#475069" text-anchor="middle">«abstract»</text>
+<text x="730.0" y="104.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#1F2A44" text-anchor="middle" font-style="italic">User</text>
+<text x="572.0" y="145.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- userId: UUID</text>
+<text x="572.0" y="166.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- name: String</text>
+<text x="572.0" y="187.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- email: String</text>
+<text x="572.0" y="208.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- phone: String</text>
+<text x="572.0" y="229.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- passwordHash: String</text>
+<text x="572.0" y="250.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start"># role: Role</text>
+<line x1="560.0" y1="260.0" x2="900.0" y2="260.0" stroke="#1F2A44" stroke-width="2"/>
+<text x="572.0" y="283.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ login(email, password): AuthToken</text>
+<text x="572.0" y="304.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ logout(): void</text>
+<text x="572.0" y="325.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ updateProfile(data): void</text>
+</g>
+<g id="Class: Review">
+<rect id="Review frame" x="60.0" y="60.0" width="340.0" height="152.0" rx="0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="2"/>
+<rect id="Review header" x="60.0" y="60.0" width="340.0" height="44.0" rx="0" fill="#DCE7FF" stroke="#1F2A44" stroke-width="2"/>
+<text x="230.0" y="88.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#1F2A44" text-anchor="middle">Review</text>
+<text x="72.0" y="127.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- rating: int</text>
+<text x="72.0" y="148.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- comment: String</text>
+<text x="72.0" y="169.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- createdAt: DateTime</text>
+<line x1="60.0" y1="179.0" x2="400.0" y2="179.0" stroke="#1F2A44" stroke-width="2"/>
+<text x="72.0" y="202.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ submit(): void</text>
+</g>
+<g id="Class: Customer">
+<rect id="Customer frame" x="60.0" y="430.0" width="340.0" height="173.0" rx="0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="2"/>
+<rect id="Customer header" x="60.0" y="430.0" width="340.0" height="44.0" rx="0" fill="#DCE7FF" stroke="#1F2A44" stroke-width="2"/>
+<text x="230.0" y="458.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#1F2A44" text-anchor="middle">Customer</text>
+<text x="72.0" y="497.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- savedAddresses: Address[]</text>
+<line x1="60.0" y1="507.0" x2="400.0" y2="507.0" stroke="#1F2A44" stroke-width="2"/>
+<text x="72.0" y="530.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ requestEstimate(d): Estimate</text>
+<text x="72.0" y="551.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ createBooking(est): Booking</text>
+<text x="72.0" y="572.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ trackBooking(id): TrackingSession</text>
+<text x="72.0" y="593.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ rateAgency(id, stars): Review</text>
+</g>
+<g id="Class: Admin">
+<rect id="Admin frame" x="450.0" y="430.0" width="340.0" height="173.0" rx="0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="2"/>
+<rect id="Admin header" x="450.0" y="430.0" width="340.0" height="44.0" rx="0" fill="#DCE7FF" stroke="#1F2A44" stroke-width="2"/>
+<text x="620.0" y="458.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#1F2A44" text-anchor="middle">Admin</text>
+<text x="462.0" y="497.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- adminLevel: int</text>
+<line x1="450.0" y1="507.0" x2="790.0" y2="507.0" stroke="#1F2A44" stroke-width="2"/>
+<text x="462.0" y="530.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ verifyAgency(id): void</text>
+<text x="462.0" y="551.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ verifyDriver(id): void</text>
+<text x="462.0" y="572.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ suspendUser(id): void</text>
+<text x="462.0" y="593.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ generateReport(range): Report</text>
+</g>
+<g id="Class: Driver">
+<rect id="Driver frame" x="840.0" y="430.0" width="340.0" height="194.0" rx="0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="2"/>
+<rect id="Driver header" x="840.0" y="430.0" width="340.0" height="44.0" rx="0" fill="#DCE7FF" stroke="#1F2A44" stroke-width="2"/>
+<text x="1010.0" y="458.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#1F2A44" text-anchor="middle">Driver</text>
+<text x="852.0" y="497.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- licenseNo: String</text>
+<text x="852.0" y="518.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- isAvailable: boolean</text>
+<text x="852.0" y="539.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- currentLocation: GeoPoint</text>
+<line x1="840.0" y1="549.0" x2="1180.0" y2="549.0" stroke="#1F2A44" stroke-width="2"/>
+<text x="852.0" y="572.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ acceptDispatch(bookingId): void</text>
+<text x="852.0" y="593.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ updateStatus(status): void</text>
+<text x="852.0" y="614.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ shareLocation(p: GeoPoint): void</text>
+</g>
+<g id="Class: AgencyStaff">
+<rect id="AgencyStaff frame" x="1230.0" y="430.0" width="340.0" height="173.0" rx="0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="2"/>
+<rect id="AgencyStaff header" x="1230.0" y="430.0" width="340.0" height="44.0" rx="0" fill="#DCE7FF" stroke="#1F2A44" stroke-width="2"/>
+<text x="1400.0" y="458.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#1F2A44" text-anchor="middle">AgencyStaff</text>
+<text x="1242.0" y="497.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- designation: String</text>
+<line x1="1230.0" y1="507.0" x2="1570.0" y2="507.0" stroke="#1F2A44" stroke-width="2"/>
+<text x="1242.0" y="530.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ viewRequests(): Booking[]</text>
+<text x="1242.0" y="551.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ acceptRequest(id): void</text>
+<text x="1242.0" y="572.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ rejectRequest(id, reason): void</text>
+<text x="1242.0" y="593.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ assignVehicle(bId, vId, dId): void</text>
+</g>
+<g id="Class: Agency">
+<rect id="Agency frame" x="1660.0" y="430.0" width="340.0" height="215.0" rx="0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="2"/>
+<rect id="Agency header" x="1660.0" y="430.0" width="340.0" height="44.0" rx="0" fill="#DCE7FF" stroke="#1F2A44" stroke-width="2"/>
+<text x="1830.0" y="458.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#1F2A44" text-anchor="middle">Agency</text>
+<text x="1672.0" y="497.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- agencyId: UUID</text>
+<text x="1672.0" y="518.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- name: String</text>
+<text x="1672.0" y="539.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- serviceAreas: String[]</text>
+<text x="1672.0" y="560.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- rating: float</text>
+<text x="1672.0" y="581.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- isVerified: boolean</text>
+<line x1="1660.0" y1="591.0" x2="2000.0" y2="591.0" stroke="#1F2A44" stroke-width="2"/>
+<text x="1672.0" y="614.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ updateFleetAvailability(): void</text>
+<text x="1672.0" y="635.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ getAvailableVehicles(): Vehicle[]</text>
+</g>
+<g id="Class: Vehicle">
+<rect id="Vehicle frame" x="2100.0" y="430.0" width="340.0" height="215.0" rx="0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="2"/>
+<rect id="Vehicle header" x="2100.0" y="430.0" width="340.0" height="44.0" rx="0" fill="#DCE7FF" stroke="#1F2A44" stroke-width="2"/>
+<text x="2270.0" y="458.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#1F2A44" text-anchor="middle">Vehicle</text>
+<text x="2112.0" y="497.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- vehicleId: UUID</text>
+<text x="2112.0" y="518.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- plateNo: String</text>
+<text x="2112.0" y="539.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- type: VehicleType</text>
+<text x="2112.0" y="560.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- capacityM3: float</text>
+<text x="2112.0" y="581.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- status: VehicleStatus</text>
+<line x1="2100.0" y1="591.0" x2="2440.0" y2="591.0" stroke="#1F2A44" stroke-width="2"/>
+<text x="2112.0" y="614.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ updateStatus(s): void</text>
+<text x="2112.0" y="635.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ getLocation(): GeoPoint</text>
+</g>
+<g id="Class: Booking">
+<rect id="Booking frame" x="840.0" y="900.0" width="380.0" height="278.0" rx="0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="2"/>
+<rect id="Booking header" x="840.0" y="900.0" width="380.0" height="44.0" rx="0" fill="#DCE7FF" stroke="#1F2A44" stroke-width="2"/>
+<text x="1030.0" y="928.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#1F2A44" text-anchor="middle">Booking</text>
+<text x="852.0" y="967.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- bookingId: UUID</text>
+<text x="852.0" y="988.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- pickup: Address</text>
+<text x="852.0" y="1009.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- dropoff: Address</text>
+<text x="852.0" y="1030.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- moveDate: DateTime</text>
+<text x="852.0" y="1051.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- status: BookingStatus</text>
+<text x="852.0" y="1072.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- totalPrice: Money</text>
+<line x1="840.0" y1="1082.0" x2="1220.0" y2="1082.0" stroke="#1F2A44" stroke-width="2"/>
+<text x="852.0" y="1105.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ confirm(): void</text>
+<text x="852.0" y="1126.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ cancel(reason): void</text>
+<text x="852.0" y="1147.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ updateStatus(s): void</text>
+<text x="852.0" y="1168.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ getInvoice(): Invoice</text>
+</g>
+<g id="Class: MoveDetails">
+<rect id="MoveDetails frame" x="440.0" y="940.0" width="320.0" height="173.0" rx="0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="2"/>
+<rect id="MoveDetails header" x="440.0" y="940.0" width="320.0" height="44.0" rx="0" fill="#DCE7FF" stroke="#1F2A44" stroke-width="2"/>
+<text x="600.0" y="968.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#1F2A44" text-anchor="middle">MoveDetails</text>
+<text x="452.0" y="1007.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- homeType: HomeType</text>
+<text x="452.0" y="1028.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- floor: int</text>
+<text x="452.0" y="1049.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- hasLift: boolean</text>
+<text x="452.0" y="1070.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- heavyItems: String[]</text>
+<line x1="440.0" y1="1080.0" x2="760.0" y2="1080.0" stroke="#1F2A44" stroke-width="2"/>
+<text x="452.0" y="1103.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ estimateLoadM3(): float</text>
+</g>
+<g id="Class: Estimate">
+<rect id="Estimate frame" x="440.0" y="1340.0" width="320.0" height="173.0" rx="0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="2"/>
+<rect id="Estimate header" x="440.0" y="1340.0" width="320.0" height="44.0" rx="0" fill="#DCE7FF" stroke="#1F2A44" stroke-width="2"/>
+<text x="600.0" y="1368.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#1F2A44" text-anchor="middle">Estimate</text>
+<text x="452.0" y="1407.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- priceMin: Money</text>
+<text x="452.0" y="1428.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- priceMax: Money</text>
+<text x="452.0" y="1449.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- vehicleType: VehicleType</text>
+<text x="452.0" y="1470.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- crewSize: int</text>
+<line x1="440.0" y1="1480.0" x2="760.0" y2="1480.0" stroke="#1F2A44" stroke-width="2"/>
+<text x="452.0" y="1503.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ isValid(): boolean</text>
+</g>
+<g id="Class: Payment">
+<rect id="Payment frame" x="840.0" y="1340.0" width="380.0" height="194.0" rx="0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="2"/>
+<rect id="Payment header" x="840.0" y="1340.0" width="380.0" height="44.0" rx="0" fill="#DCE7FF" stroke="#1F2A44" stroke-width="2"/>
+<text x="1030.0" y="1368.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#1F2A44" text-anchor="middle">Payment</text>
+<text x="852.0" y="1407.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- paymentId: UUID</text>
+<text x="852.0" y="1428.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- amount: Money</text>
+<text x="852.0" y="1449.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- method: PayMethod</text>
+<text x="852.0" y="1470.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- status: PayStatus</text>
+<line x1="840.0" y1="1480.0" x2="1220.0" y2="1480.0" stroke="#1F2A44" stroke-width="2"/>
+<text x="852.0" y="1503.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ process(): boolean</text>
+<text x="852.0" y="1524.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ refund(): void</text>
+</g>
+<g id="Class: Invoice">
+<rect id="Invoice frame" x="1260.0" y="1340.0" width="320.0" height="152.0" rx="0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="2"/>
+<rect id="Invoice header" x="1260.0" y="1340.0" width="320.0" height="44.0" rx="0" fill="#DCE7FF" stroke="#1F2A44" stroke-width="2"/>
+<text x="1420.0" y="1368.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#1F2A44" text-anchor="middle">Invoice</text>
+<text x="1272.0" y="1407.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- invoiceNo: String</text>
+<text x="1272.0" y="1428.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- lineItems: LineItem[]</text>
+<text x="1272.0" y="1449.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- total: Money</text>
+<line x1="1260.0" y1="1459.0" x2="1580.0" y2="1459.0" stroke="#1F2A44" stroke-width="2"/>
+<text x="1272.0" y="1482.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ generatePDF(): File</text>
+</g>
+<g id="Class: TrackingSession">
+<rect id="TrackingSession frame" x="1640.0" y="1340.0" width="320.0" height="173.0" rx="0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="2"/>
+<rect id="TrackingSession header" x="1640.0" y="1340.0" width="320.0" height="44.0" rx="0" fill="#DCE7FF" stroke="#1F2A44" stroke-width="2"/>
+<text x="1800.0" y="1368.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#1F2A44" text-anchor="middle">TrackingSession</text>
+<text x="1652.0" y="1407.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- lastLocation: GeoPoint</text>
+<text x="1652.0" y="1428.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- eta: DateTime</text>
+<text x="1652.0" y="1449.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- updatedAt: DateTime</text>
+<line x1="1640.0" y1="1459.0" x2="1960.0" y2="1459.0" stroke="#1F2A44" stroke-width="2"/>
+<text x="1652.0" y="1482.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ updateLocation(p): void</text>
+<text x="1652.0" y="1503.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ computeETA(): DateTime</text>
+</g>
+<g id="Class: MatchingService">
+<rect id="MatchingService frame" x="2100.0" y="1110.0" width="340.0" height="116.0" rx="0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="2"/>
+<rect id="MatchingService header" x="2100.0" y="1110.0" width="340.0" height="62.0" rx="0" fill="#FFE9E3" stroke="#1F2A44" stroke-width="2"/>
+<text x="2270.0" y="1132.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#475069" text-anchor="middle">«service»</text>
+<text x="2270.0" y="1154.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#1F2A44" text-anchor="middle">MatchingService</text>
+<text x="2112.0" y="1195.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ recommendAgencies(b): Agency[]</text>
+<text x="2112.0" y="1216.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ allocateNearestVehicle(b): Vehicle</text>
+</g>
+<g id="Class: PricingEngine">
+<rect id="PricingEngine frame" x="40.0" y="1720.0" width="350.0" height="95.0" rx="0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="2"/>
+<rect id="PricingEngine header" x="40.0" y="1720.0" width="350.0" height="62.0" rx="0" fill="#FFE9E3" stroke="#1F2A44" stroke-width="2"/>
+<text x="215.0" y="1742.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#475069" text-anchor="middle">«service»</text>
+<text x="215.0" y="1764.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#1F2A44" text-anchor="middle">PricingEngine</text>
+<text x="52.0" y="1805.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ calculatePrice(load, km): PriceRange</text>
+</g>
+<g id="Class: EstimationService">
+<rect id="EstimationService frame" x="440.0" y="1720.0" width="320.0" height="116.0" rx="0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="2"/>
+<rect id="EstimationService header" x="440.0" y="1720.0" width="320.0" height="62.0" rx="0" fill="#FFE9E3" stroke="#1F2A44" stroke-width="2"/>
+<text x="600.0" y="1742.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#475069" text-anchor="middle">«service»</text>
+<text x="600.0" y="1764.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#1F2A44" text-anchor="middle">EstimationService</text>
+<text x="452.0" y="1805.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ estimate(details, route): Estimate</text>
+<text x="452.0" y="1826.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ recommendVehicle(load): VehicleType</text>
+</g>
+<g id="Class: Notification">
+<rect id="Notification frame" x="1640.0" y="1720.0" width="320.0" height="152.0" rx="0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="2"/>
+<rect id="Notification header" x="1640.0" y="1720.0" width="320.0" height="44.0" rx="0" fill="#DCE7FF" stroke="#1F2A44" stroke-width="2"/>
+<text x="1800.0" y="1748.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#1F2A44" text-anchor="middle">Notification</text>
+<text x="1652.0" y="1787.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- message: String</text>
+<text x="1652.0" y="1808.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- channel: Channel</text>
+<text x="1652.0" y="1829.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">- isRead: boolean</text>
+<line x1="1640.0" y1="1839.0" x2="1960.0" y2="1839.0" stroke="#1F2A44" stroke-width="2"/>
+<text x="1652.0" y="1862.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ send(): void</text>
+</g>
+<g id="Class: IRoutingService">
+<rect id="IRoutingService frame" x="2100.0" y="1320.0" width="340.0" height="116.0" rx="0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="2"/>
+<rect id="IRoutingService header" x="2100.0" y="1320.0" width="340.0" height="62.0" rx="0" fill="#E3F6EC" stroke="#1F2A44" stroke-width="2"/>
+<text x="2270.0" y="1342.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#475069" text-anchor="middle">«interface»</text>
+<text x="2270.0" y="1364.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#1F2A44" text-anchor="middle" font-style="italic">IRoutingService</text>
+<text x="2112.0" y="1405.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ getRoute(a, b): Route</text>
+<text x="2112.0" y="1426.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ getETA(a, b): DateTime</text>
+</g>
+<g id="Class: INotificationService">
+<rect id="INotificationService frame" x="2100.0" y="1720.0" width="340.0" height="95.0" rx="0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="2"/>
+<rect id="INotificationService header" x="2100.0" y="1720.0" width="340.0" height="62.0" rx="0" fill="#E3F6EC" stroke="#1F2A44" stroke-width="2"/>
+<text x="2270.0" y="1742.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#475069" text-anchor="middle">«interface»</text>
+<text x="2270.0" y="1764.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#1F2A44" text-anchor="middle" font-style="italic">INotificationService</text>
+<text x="2112.0" y="1805.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ push(userId, msg): void</text>
+</g>
+<g id="Class: IPaymentGateway">
+<rect id="IPaymentGateway frame" x="2100.0" y="2020.0" width="340.0" height="116.0" rx="0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="2"/>
+<rect id="IPaymentGateway header" x="2100.0" y="2020.0" width="340.0" height="62.0" rx="0" fill="#E3F6EC" stroke="#1F2A44" stroke-width="2"/>
+<text x="2270.0" y="2042.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#475069" text-anchor="middle">«interface»</text>
+<text x="2270.0" y="2064.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#1F2A44" text-anchor="middle" font-style="italic">IPaymentGateway</text>
+<text x="2112.0" y="2105.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ charge(amount, method): TxnId</text>
+<text x="2112.0" y="2126.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ refund(txnId): void</text>
+</g>
+<g id="Class: GoogleMapsAdapter">
+<rect id="GoogleMapsAdapter frame" x="2540.0" y="1320.0" width="300.0" height="98.0" rx="0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="2"/>
+<rect id="GoogleMapsAdapter header" x="2540.0" y="1320.0" width="300.0" height="44.0" rx="0" fill="#DCE7FF" stroke="#1F2A44" stroke-width="2"/>
+<text x="2690.0" y="1348.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#1F2A44" text-anchor="middle">GoogleMapsAdapter</text>
+<text x="2552.0" y="1387.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ getRoute(a, b): Route</text>
+<text x="2552.0" y="1408.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ getETA(a, b): DateTime</text>
+</g>
+<g id="Class: FCMAdapter">
+<rect id="FCMAdapter frame" x="2540.0" y="1720.0" width="300.0" height="77.0" rx="0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="2"/>
+<rect id="FCMAdapter header" x="2540.0" y="1720.0" width="300.0" height="44.0" rx="0" fill="#DCE7FF" stroke="#1F2A44" stroke-width="2"/>
+<text x="2690.0" y="1748.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#1F2A44" text-anchor="middle">FCMAdapter</text>
+<text x="2552.0" y="1787.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ push(userId, msg): void</text>
+</g>
+<g id="Class: BkashGatewayAdapter">
+<rect id="BkashGatewayAdapter frame" x="2540.0" y="2020.0" width="300.0" height="98.0" rx="0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="2"/>
+<rect id="BkashGatewayAdapter header" x="2540.0" y="2020.0" width="300.0" height="44.0" rx="0" fill="#DCE7FF" stroke="#1F2A44" stroke-width="2"/>
+<text x="2690.0" y="2048.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#1F2A44" text-anchor="middle">BkashGatewayAdapter</text>
+<text x="2552.0" y="2087.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ charge(amount, method): TxnId</text>
+<text x="2552.0" y="2108.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">+ refund(txnId): void</text>
+</g>
+<g id="Class: BookingStatus">
+<rect id="BookingStatus frame" x="60.0" y="2020.0" width="330.0" height="221.0" rx="0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="2"/>
+<rect id="BookingStatus header" x="60.0" y="2020.0" width="330.0" height="62.0" rx="0" fill="#F1E8FF" stroke="#1F2A44" stroke-width="2"/>
+<text x="225.0" y="2042.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#475069" text-anchor="middle">«enumeration»</text>
+<text x="225.0" y="2064.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#1F2A44" text-anchor="middle">BookingStatus</text>
+<text x="72.0" y="2105.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">PENDING</text>
+<text x="72.0" y="2126.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">CONFIRMED</text>
+<text x="72.0" y="2147.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">DISPATCHED</text>
+<text x="72.0" y="2168.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">ARRIVED_AT_PICKUP</text>
+<text x="72.0" y="2189.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">IN_TRANSIT</text>
+<text x="72.0" y="2210.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">COMPLETED</text>
+<text x="72.0" y="2231.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">CANCELLED</text>
+<line x1="60.0" y1="2241.0" x2="390.0" y2="2241.0" stroke="#1F2A44" stroke-width="2"/>
+</g>
+<g id="Class: VehicleType">
+<rect id="VehicleType frame" x="440.0" y="2020.0" width="280.0" height="158.0" rx="0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="2"/>
+<rect id="VehicleType header" x="440.0" y="2020.0" width="280.0" height="62.0" rx="0" fill="#F1E8FF" stroke="#1F2A44" stroke-width="2"/>
+<text x="580.0" y="2042.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#475069" text-anchor="middle">«enumeration»</text>
+<text x="580.0" y="2064.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#1F2A44" text-anchor="middle">VehicleType</text>
+<text x="452.0" y="2105.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">PICKUP</text>
+<text x="452.0" y="2126.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">MINI_TRUCK</text>
+<text x="452.0" y="2147.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">MEDIUM_TRUCK</text>
+<text x="452.0" y="2168.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">LARGE_TRUCK</text>
+<line x1="440.0" y1="2178.0" x2="720.0" y2="2178.0" stroke="#1F2A44" stroke-width="2"/>
+</g>
+<g id="Class: HomeType">
+<rect id="HomeType frame" x="740.0" y="2020.0" width="240.0" height="179.0" rx="0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="2"/>
+<rect id="HomeType header" x="740.0" y="2020.0" width="240.0" height="62.0" rx="0" fill="#F1E8FF" stroke="#1F2A44" stroke-width="2"/>
+<text x="860.0" y="2042.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#475069" text-anchor="middle">«enumeration»</text>
+<text x="860.0" y="2064.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#1F2A44" text-anchor="middle">HomeType</text>
+<text x="752.0" y="2105.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">STUDIO</text>
+<text x="752.0" y="2126.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">ONE_BHK</text>
+<text x="752.0" y="2147.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">TWO_BHK</text>
+<text x="752.0" y="2168.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">THREE_BHK_PLUS</text>
+<text x="752.0" y="2189.0" font-family="JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="400" fill="#1F2A44" text-anchor="start">OFFICE</text>
+<line x1="740.0" y1="2199.0" x2="980.0" y2="2199.0" stroke="#1F2A44" stroke-width="2"/>
+</g>
+<g id="Rel: Inheritance (Generalization) to User">
+<polyline points="730.0,355.0 730.0,385.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="730.0,335.0 718.0,355.0 742.0,355.0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<line x1="230.0" y1="385.0" x2="1400.0" y2="385.0" stroke="#1F2A44" stroke-width="2"/>
+<line x1="230.0" y1="385.0" x2="230.0" y2="430.0" stroke="#1F2A44" stroke-width="2"/>
+<line x1="620.0" y1="385.0" x2="620.0" y2="430.0" stroke="#1F2A44" stroke-width="2"/>
+<line x1="1010.0" y1="385.0" x2="1010.0" y2="430.0" stroke="#1F2A44" stroke-width="2"/>
+<line x1="1400.0" y1="385.0" x2="1400.0" y2="430.0" stroke="#1F2A44" stroke-width="2"/>
+<rect x="739.0" y="365.0" width="35.1" height="18.0" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<text x="742.0" y="377.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#2B4C9B" text-anchor="start">is-a</text>
+</g>
+<g id="Rel: Customer writes Review">
+<polyline points="120.0,430.0 120.0,212.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="113.0,226.0 120.0,212.0 127.0,226.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<text x="128.0" y="422.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#C2410C" text-anchor="start">1</text>
+<text x="128.0" y="234.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#C2410C" text-anchor="start">0..*</text>
+<rect x="115.2" y="318.0" width="49.7" height="18.0" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<text x="140.0" y="330.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#2B4C9B" text-anchor="middle">writes</text>
+</g>
+<g id="Rel: Review is about Agency">
+<polyline points="300.0,60.0 300.0,30.0 1910.0,30.0 1910.0,430.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1917.0,416.0 1910.0,430.0 1903.0,416.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<text x="308.0" y="52.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#C2410C" text-anchor="start">0..*</text>
+<text x="1918.0" y="422.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#C2410C" text-anchor="start">1</text>
+<rect x="1278.8" y="14.0" width="42.4" height="18.0" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<text x="1300.0" y="26.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#2B4C9B" text-anchor="middle">rates</text>
+</g>
+<g id="Rel: AgencyStaff works for Agency">
+<polyline points="1570.0,490.0 1660.0,490.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<text x="1576.0" y="482.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#C2410C" text-anchor="start">1..*</text>
+<text x="1644.0" y="482.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#C2410C" text-anchor="start">1</text>
+<rect x="1579.2" y="510.0" width="71.5" height="18.0" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<text x="1615.0" y="522.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#2B4C9B" text-anchor="middle">works for</text>
+</g>
+<g id="Rel: Agency owns Vehicles (aggregation)">
+<polygon points="2000.0,490.0 2013.0,481.0 2026.0,490.0 2013.0,499.0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="2026.0,490.0 2100.0,490.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<text x="2008.0" y="480.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#C2410C" text-anchor="start">1</text>
+<text x="2066.0" y="482.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#C2410C" text-anchor="start">0..*</text>
+<rect x="2032.4" y="510.0" width="35.1" height="18.0" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<text x="2050.0" y="522.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#2B4C9B" text-anchor="middle">owns</text>
+</g>
+<g id="Rel: Agency employs Drivers (aggregation)">
+<polygon points="1720.0,645.0 1729.0,658.0 1720.0,671.0 1711.0,658.0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1720.0,671.0 1720.0,720.0 1120.0,720.0 1120.0,624.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<text x="1730.0" y="685.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#C2410C" text-anchor="start">0..1</text>
+<text x="1130.0" y="646.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#C2410C" text-anchor="start">0..*</text>
+<rect x="1391.5" y="704.0" width="57.0" height="18.0" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<text x="1420.0" y="716.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#2B4C9B" text-anchor="middle">employs</text>
+</g>
+<g id="Rel: Customer places Booking">
+<polyline points="230.0,603.0 230.0,850.0 900.0,850.0 900.0,900.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="907.0,886.0 900.0,900.0 893.0,886.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<text x="238.0" y="625.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#C2410C" text-anchor="start">1</text>
+<text x="908.0" y="892.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#C2410C" text-anchor="start">0..*</text>
+<rect x="535.2" y="834.0" width="49.7" height="18.0" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<text x="560.0" y="846.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#2B4C9B" text-anchor="middle">places</text>
+</g>
+<g id="Rel: Driver drives Booking">
+<polyline points="1010.0,624.0 1010.0,900.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<text x="1018.0" y="646.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#C2410C" text-anchor="start">0..1</text>
+<text x="1018.0" y="892.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#C2410C" text-anchor="start">0..*</text>
+<rect x="985.2" y="778.0" width="49.7" height="18.0" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<text x="1010.0" y="790.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#2B4C9B" text-anchor="middle">drives</text>
+</g>
+<g id="Rel: Agency handles Booking">
+<polyline points="1880.0,645.0 1880.0,940.0 1220.0,940.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<text x="1888.0" y="667.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#C2410C" text-anchor="start">1</text>
+<text x="1230.0" y="932.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#C2410C" text-anchor="start">0..*</text>
+<rect x="1531.5" y="924.0" width="57.0" height="18.0" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<text x="1560.0" y="936.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#2B4C9B" text-anchor="middle">handles</text>
+</g>
+<g id="Rel: Vehicle assigned to Booking">
+<polyline points="2270.0,645.0 2270.0,1000.0 1220.0,1000.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<text x="2278.0" y="667.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#C2410C" text-anchor="start">0..1</text>
+<text x="1230.0" y="992.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#C2410C" text-anchor="start">0..*</text>
+<rect x="1577.0" y="984.0" width="86.1" height="18.0" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<text x="1620.0" y="996.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#2B4C9B" text-anchor="middle">assigned to</text>
+</g>
+<g id="Rel: Booking contains MoveDetails (composition)">
+<polygon points="840.0,1000.0 827.0,1009.0 814.0,1000.0 827.0,991.0" fill="#1F2A44" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="814.0,1000.0 760.0,1000.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<text x="806.0" y="1022.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#C2410C" text-anchor="start">1</text>
+<text x="768.0" y="1022.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#C2410C" text-anchor="start">1</text>
+</g>
+<g id="Rel: Booking based on Estimate">
+<polyline points="880.0,1178.0 880.0,1280.0 600.0,1280.0 600.0,1340.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="607.0,1326.0 600.0,1340.0 593.0,1326.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<text x="888.0" y="1200.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#C2410C" text-anchor="start">0..1</text>
+<text x="608.0" y="1332.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#C2410C" text-anchor="start">1</text>
+<rect x="687.9" y="1264.0" width="64.2" height="18.0" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<text x="720.0" y="1276.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#2B4C9B" text-anchor="middle">based on</text>
+</g>
+<g id="Rel: Booking has Payments">
+<polyline points="1030.0,1178.0 1030.0,1340.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<text x="1038.0" y="1200.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#C2410C" text-anchor="start">1</text>
+<text x="1038.0" y="1332.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#C2410C" text-anchor="start">0..*</text>
+<rect x="1001.5" y="1300.0" width="57.0" height="18.0" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<text x="1030.0" y="1312.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#2B4C9B" text-anchor="middle">paid by</text>
+</g>
+<g id="Rel: Booking generates Invoice (composition)">
+<polygon points="1180.0,1178.0 1189.0,1191.0 1180.0,1204.0 1171.0,1191.0" fill="#1F2A44" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1180.0,1204.0 1180.0,1290.0 1420.0,1290.0 1420.0,1340.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<text x="1190.0" y="1218.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#C2410C" text-anchor="start">1</text>
+<text x="1428.0" y="1332.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#C2410C" text-anchor="start">0..1</text>
+</g>
+<g id="Rel: Booking has TrackingSession (composition)">
+<polygon points="1220.0,1070.0 1233.0,1061.0 1246.0,1070.0 1233.0,1079.0" fill="#1F2A44" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1246.0,1070.0 1800.0,1070.0 1800.0,1340.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<text x="1250.0" y="1092.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#C2410C" text-anchor="start">1</text>
+<text x="1808.0" y="1332.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#C2410C" text-anchor="start">0..1</text>
+</g>
+<g id="Rel: MatchingService uses IRoutingService">
+<polyline points="2270.0,1226.0 2270.0,1320.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<polyline points="2277.0,1306.0 2270.0,1320.0 2263.0,1306.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<rect x="2288.8" y="1278.0" width="42.4" height="18.0" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<text x="2310.0" y="1290.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#2B4C9B" text-anchor="middle">«use»</text>
+</g>
+<g id="Rel: MatchingService queries Vehicle">
+<polyline points="2390.0,1110.0 2390.0,645.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<polyline points="2383.0,659.0 2390.0,645.0 2397.0,659.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<rect x="2368.8" y="868.0" width="42.4" height="18.0" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<text x="2390.0" y="880.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#2B4C9B" text-anchor="middle">«use»</text>
+</g>
+<g id="Rel: TrackingSession uses IRoutingService">
+<polyline points="1960.0,1390.0 2100.0,1390.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<polyline points="2086.0,1383.0 2100.0,1390.0 2086.0,1397.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<rect x="2008.8" y="1372.0" width="42.4" height="18.0" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<text x="2030.0" y="1384.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#2B4C9B" text-anchor="middle">«use»</text>
+</g>
+<g id="Rel: TrackingSession triggers Notification">
+<polyline points="1800.0,1513.0 1800.0,1720.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<polyline points="1807.0,1706.0 1800.0,1720.0 1793.0,1706.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<rect x="1760.6" y="1638.0" width="78.8" height="18.0" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<text x="1800.0" y="1650.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#2B4C9B" text-anchor="middle">«triggers»</text>
+</g>
+<g id="Rel: Notification uses INotificationService">
+<polyline points="1960.0,1760.0 2100.0,1760.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<polyline points="2086.0,1753.0 2100.0,1760.0 2086.0,1767.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<rect x="2008.8" y="1740.0" width="42.4" height="18.0" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<text x="2030.0" y="1752.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#2B4C9B" text-anchor="middle">«use»</text>
+</g>
+<g id="Rel: Payment uses IPaymentGateway">
+<polyline points="1030.0,1534.0 1030.0,2070.0 2100.0,2070.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<polyline points="2086.0,2063.0 2100.0,2070.0 2086.0,2077.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<rect x="1578.8" y="2054.0" width="42.4" height="18.0" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<text x="1600.0" y="2066.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#2B4C9B" text-anchor="middle">«use»</text>
+</g>
+<g id="Rel: EstimationService creates Estimate">
+<polyline points="600.0,1720.0 600.0,1513.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<polyline points="593.0,1527.0 600.0,1513.0 607.0,1527.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<rect x="567.9" y="1618.0" width="64.2" height="18.0" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<text x="600.0" y="1630.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#2B4C9B" text-anchor="middle">«create»</text>
+</g>
+<g id="Rel: EstimationService uses PricingEngine">
+<polyline points="440.0,1780.0 390.0,1780.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<polyline points="404.0,1787.0 390.0,1780.0 404.0,1773.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<rect x="393.8" y="1798.0" width="42.4" height="18.0" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<text x="415.0" y="1810.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#2B4C9B" text-anchor="middle">«use»</text>
+</g>
+<g id="Rel: GoogleMapsAdapter implements IRoutingService">
+<polygon points="2440.0,1390.0 2460.0,1402.0 2460.0,1378.0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="2540.0,1390.0 2460.0,1390.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<rect x="2442.6" y="1358.0" width="78.8" height="18.0" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<text x="2482.0" y="1370.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#2B4C9B" text-anchor="middle">implements</text>
+</g>
+<g id="Rel: FCMAdapter implements INotificationService">
+<polygon points="2440.0,1790.0 2460.0,1802.0 2460.0,1778.0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="2540.0,1790.0 2460.0,1790.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<rect x="2442.6" y="1758.0" width="78.8" height="18.0" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<text x="2482.0" y="1770.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#2B4C9B" text-anchor="middle">implements</text>
+</g>
+<g id="Rel: BkashGatewayAdapter implements IPaymentGateway">
+<polygon points="2440.0,2090.0 2460.0,2102.0 2460.0,2078.0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="2540.0,2090.0 2460.0,2090.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<rect x="2442.6" y="2058.0" width="78.8" height="18.0" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<text x="2482.0" y="2070.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#2B4C9B" text-anchor="middle">implements</text>
+</g>
+<g id="Title">
+<text x="1240.0" y="1690.0" font-family="Inter, Arial, sans-serif" font-size="1" font-weight="400" fill="#1F2A44" text-anchor="start"></text>
+</g>
+<g id="Legend">
+<rect x="1070.0" y="1560.0" width="540.0" height="350.0" rx="10" fill="#F8FAFF" stroke="#1F2A44" stroke-width="1.5"/>
+<text x="1090.0" y="1594.0" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#1F2A44" text-anchor="start">Legend — UML relationship notation</text>
+<line x1="1094.0" y1="1630.0" x2="1220.0" y2="1630.0" stroke="#1F2A44" stroke-width="2"/>
+<polyline points="1206.0,1623.0 1220.0,1630.0 1206.0,1637.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<text x="1240.0" y="1635.0" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#1F2A44" text-anchor="start">Association (with navigation)</text>
+<line x1="1094.0" y1="1662.0" x2="1200.0" y2="1662.0" stroke="#1F2A44" stroke-width="2"/>
+<polygon points="1220.0,1662.0 1200.0,1650.0 1200.0,1674.0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<text x="1240.0" y="1667.0" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#1F2A44" text-anchor="start">Inheritance / Generalization</text>
+<polygon points="1094.0,1694.0 1107.0,1685.0 1120.0,1694.0 1107.0,1703.0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<line x1="1120.0" y1="1694.0" x2="1220.0" y2="1694.0" stroke="#1F2A44" stroke-width="2"/>
+<text x="1240.0" y="1699.0" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#1F2A44" text-anchor="start">Aggregation (shared part)</text>
+<polygon points="1094.0,1726.0 1107.0,1717.0 1120.0,1726.0 1107.0,1735.0" fill="#1F2A44" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<line x1="1120.0" y1="1726.0" x2="1220.0" y2="1726.0" stroke="#1F2A44" stroke-width="2"/>
+<text x="1240.0" y="1731.0" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#1F2A44" text-anchor="start">Composition (owned part)</text>
+<line x1="1094.0" y1="1758.0" x2="1220.0" y2="1758.0" stroke="#1F2A44" stroke-width="2" stroke-dasharray="8 6"/>
+<polyline points="1206.0,1751.0 1220.0,1758.0 1206.0,1765.0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<text x="1240.0" y="1763.0" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#1F2A44" text-anchor="start">Dependency («use»)</text>
+<line x1="1094.0" y1="1790.0" x2="1200.0" y2="1790.0" stroke="#1F2A44" stroke-width="2" stroke-dasharray="8 6"/>
+<polygon points="1220.0,1790.0 1200.0,1778.0 1200.0,1802.0" fill="#FFFFFF" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+<text x="1240.0" y="1795.0" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#1F2A44" text-anchor="start">Realization (implements interface)</text>
+<line x1="1090.0" y1="1822.0" x2="1590.0" y2="1822.0" stroke="#C9D3EA" stroke-width="1"/>
+<text x="1094.0" y="1848.0" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#475069" text-anchor="start">Visibility:  + public   - private   # protected</text>
+<text x="1094.0" y="1872.0" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#C2410C" text-anchor="start">Multiplicity (orange):  1   0..1   0..*   1..*</text>
+<text x="1094.0" y="1896.0" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#475069" text-anchor="start">Italic class name = abstract class / interface</text>
+</g>
+<g id="Diagram title">
+<text x="1240.0" y="2290.0" font-family="Inter, Arial, sans-serif" font-size="1" font-weight="400" fill="#1F2A44" text-anchor="start"></text>
+<text x="60.0" y="2300.0" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#1F2A44" text-anchor="start">MoveMate — UML Class Diagram (Sprint 1 design baseline)</text>
+</g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo0YmQyZWY4ZS03NmU0LTQ0MDEtYmMyMy1hNmYxNTk1ODYyNGYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaBpfid0Ql5uYhrrrAUtLmJIAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDowNjFjNTg1YS1jNmNmLTQ3MDYtYjBiMy1hYmM0YmMzM2M0ZWZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo15xLOlJaudDTn1GSGH927QAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggKwW7RhoqrSXr1bgiHpwmP8PJOSWdALafkKlP4oAiEwukZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaB3GgFX4PGTG52GfrwGZ63YAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIBmb5rnXgpn0GPn5K5B2M5bGDoPs0vIxMCqGXV65obclZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GePlZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjRiZDJlZjhlLTc2ZTQtNDQwMS1iYzIzLWE2ZjE1OTU4NjI0Zi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjg0NjNmNWY5LTNlMDItNDBiMS04ZDQyLTRiMjU5ZDY2MDg0ZHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCArBbtGGiqtJevVuCIenCY/w8k5JZ0Atp+QqU/igCITC6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggfuFOx3dZruAg6hxjqkeFJr8gFLMbA2960mcJxDnWFgeiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg0L32ulacGOpKu5ECg+S/rkYTF7PVxlMP0+bDG6tMR+V0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQH2b+gzANUeXa6Pe87cLNyUo7Wlf6oXZPPwGZwmlHAJb2+t9IJuVX3fjznQRvr+9MSWc5MG4+YRB3TnmGJai9Wg=</c2pa:manifest></metadata></svg>

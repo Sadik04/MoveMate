@@ -1,0 +1,41 @@
+// Small fetch wrapper for the MoveMate API.
+// In development, Vite forwards /api/* to the Express server (see vite.config.js).
+
+export class ApiError extends Error {
+  constructor(status, body) {
+    super(body?.message || `Request failed (${status})`);
+    this.status = status;
+    this.fields = body?.fields || {};
+  }
+}
+
+export async function api(path, { method = 'GET', body, token } = {}) {
+  let res;
+  try {
+    res = await fetch(path, {
+      method,
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+  } catch {
+    throw new ApiError(0, { message: 'Cannot reach the MoveMate server. Is it running on port 5000?' });
+  }
+  let data = null;
+  try {
+    data = await res.json();
+  } catch {
+    data = null;
+  }
+  if (!res.ok) throw new ApiError(res.status, data);
+  return data;
+}
+
+export const login = (identifier, password) =>
+  api('/api/auth/login', { method: 'POST', body: { identifier, password } });
+
+export const register = (form) => api('/api/auth/register', { method: 'POST', body: form });
+
+export const getMe = (token) => api('/api/auth/me', { token });
