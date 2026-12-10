@@ -67,6 +67,10 @@ CREATE TABLE IF NOT EXISTS agencies (
   verification_status verification_status NOT NULL DEFAULT 'pending',
   rating              numeric(2,1) NOT NULL DEFAULT 0 CHECK (rating BETWEEN 0 AND 5),
   rating_count        integer      NOT NULL DEFAULT 0 CHECK (rating_count >= 0),
+  base_area           varchar(40),                       -- where the agency's trucks start (Sprint 2)
+  base_lat            numeric(9,6),
+  base_lng            numeric(9,6),
+  price_factor        numeric(3,2) NOT NULL DEFAULT 1.00 CHECK (price_factor BETWEEN 0.5 AND 2),
   created_at          timestamptz  NOT NULL DEFAULT now(),
   updated_at          timestamptz  NOT NULL DEFAULT now()
 );
@@ -108,17 +112,27 @@ CREATE INDEX IF NOT EXISTS idx_vehicles_agency_status ON vehicles (agency_id, st
 CREATE TABLE IF NOT EXISTS estimates (
   id                uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   customer_id       uuid REFERENCES users (id) ON DELETE SET NULL,   -- NULL = guest
+  pickup_area       varchar(40),
   pickup_address    text NOT NULL,
+  dropoff_area      varchar(40),
   dropoff_address   text NOT NULL,
   distance_km       numeric(6,2),
+  duration_min      integer,
+  distance_source   varchar(20),                                     -- 'google' or 'estimated'
   home_type         home_type NOT NULL,
-  floor             smallint NOT NULL DEFAULT 0,
-  has_lift          boolean  NOT NULL DEFAULT false,
-  heavy_items       text[]   NOT NULL DEFAULT '{}',
+  pickup_floor      smallint NOT NULL DEFAULT 0,
+  pickup_has_lift   boolean  NOT NULL DEFAULT false,
+  dropoff_floor     smallint NOT NULL DEFAULT 0,
+  dropoff_has_lift  boolean  NOT NULL DEFAULT false,
+  heavy_items       text[]   NOT NULL DEFAULT '{}',                  -- item ids, repeated per quantity
+  load_m3           numeric(5,1),
   vehicle_type      vehicle_type,
+  vehicle_count     smallint NOT NULL DEFAULT 1,
   crew_size         smallint CHECK (crew_size > 0),
   price_min         numeric(10,2),
   price_max         numeric(10,2),
+  breakdown         jsonb    NOT NULL DEFAULT '[]',
+  reason            text[]   NOT NULL DEFAULT '{}',
   created_at        timestamptz NOT NULL DEFAULT now(),
   CHECK (price_min IS NULL OR price_max IS NULL OR price_min <= price_max)
 );
@@ -219,3 +233,36 @@ DROP TRIGGER IF EXISTS trg_agencies_updated ON agencies;
 CREATE TRIGGER trg_agencies_updated BEFORE UPDATE ON agencies FOR EACH ROW EXECUTE FUNCTION set_updated_at();
 DROP TRIGGER IF EXISTS trg_bookings_updated ON bookings;
 CREATE TRIGGER trg_bookings_updated BEFORE UPDATE ON bookings FOR EACH ROW EXECUTE FUNCTION set_updated_at();
+
+-- =====================================================================
+-- Sprint 2 upgrade: brings a database created in Sprint 1 up to date.
+-- (On a new database these columns already exist, so nothing happens.)
+-- =====================================================================
+ALTER TABLE agencies
+  ADD COLUMN IF NOT EXISTS base_area    varchar(40),
+  ADD COLUMN IF NOT EXISTS base_lat     numeric(9,6),
+  ADD COLUMN IF NOT EXISTS base_lng     numeric(9,6),
+  ADD COLUMN IF NOT EXISTS price_factor numeric(3,2) NOT NULL DEFAULT 1.00;
+
+DO $$ BEGIN
+  IF EXISTS (SELECT 1 FROM information_schema.columns
+              WHERE table_schema = current_schema() AND table_name = 'estimates' AND column_name = 'floor') THEN
+    ALTER TABLE estimates RENAME COLUMN floor TO pickup_floor;
+    ALTER TABLE estimates RENAME COLUMN has_lift TO pickup_has_lift;
+  END IF;
+END $$;
+
+ALTER TABLE estimates
+  ADD COLUMN IF NOT EXISTS pickup_area      varchar(40),
+  ADD COLUMN IF NOT EXISTS dropoff_area     varchar(40),
+  ADD COLUMN IF NOT EXISTS duration_min     integer,
+  ADD COLUMN IF NOT EXISTS distance_source  varchar(20),
+  ADD COLUMN IF NOT EXISTS dropoff_floor    smallint NOT NULL DEFAULT 0,
+  ADD COLUMN IF NOT EXISTS dropoff_has_lift boolean  NOT NULL DEFAULT false,
+  ADD COLUMN IF NOT EXISTS load_m3          numeric(5,1),
+  ADD COLUMN IF NOT EXISTS vehicle_count    smallint NOT NULL DEFAULT 1,
+  ADD COLUMN IF NOT EXISTS breakdown        jsonb    NOT NULL DEFAULT '[]',
+  ADD COLUMN IF NOT EXISTS reason           text[]   NOT NULL DEFAULT '{}';
+
+CREATE INDEX IF NOT EXISTS idx_agencies_verified ON agencies (verification_status);
+CREATE INDEX IF NOT EXISTS idx_bookings_vehicle_date ON bookings (vehicle_id, move_date);

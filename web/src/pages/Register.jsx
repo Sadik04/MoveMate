@@ -10,7 +10,7 @@ const ROLES = [
 
 const EMPTY = { fullName: '', email: '', phone: '', password: '', role: 'customer', agencyName: '', licenseNo: '' };
 
-export default function Register({ onAuthenticated, onShowLogin }) {
+export default function Register({ onAuthenticated, onShowLogin, notice }) {
   const [form, setForm] = useState(EMPTY);
   const [error, setError] = useState('');
   const [fields, setFields] = useState({});
@@ -50,6 +50,7 @@ export default function Register({ onAuthenticated, onShowLogin }) {
         <h1>Create your account</h1>
         <p className="muted">Choose how you will use MoveMate.</p>
 
+        {notice && <div className="notice" role="status">{notice}</div>}
         {error && <div className="alert" role="alert">{error}</div>}
 
         <div className="role-grid" role="radiogroup" aria-label="Account type">

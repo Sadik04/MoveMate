@@ -4,14 +4,21 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { getMe } from './src/api';
 import { clearSession, loadSession, saveSession } from './src/storage';
+import { newFlow } from './src/flow';
 import WelcomeScreen from './src/screens/WelcomeScreen';
 import LoginScreen from './src/screens/LoginScreen';
 import RegisterScreen from './src/screens/RegisterScreen';
 import HomeScreen from './src/screens/HomeScreen';
+import MoveDetailsScreen from './src/screens/MoveDetailsScreen';
+import EstimateScreen from './src/screens/EstimateScreen';
+import AgenciesScreen from './src/screens/AgenciesScreen';
 
+// Screens: loading | welcome | login | register | home | details (C4) | estimate (C5) | agencies (C6)
 export default function App() {
-  const [screen, setScreen] = useState('loading'); // loading | welcome | login | register | home
+  const [screen, setScreen] = useState('loading');
   const [session, setSession] = useState(null);
+  const [flow, setFlow] = useState(newFlow);   // estimate flow, kept while a guest logs in
+  const [notice, setNotice] = useState('');
 
   // On start, restore a saved login and check it is still valid.
   useEffect(() => {
@@ -25,9 +32,13 @@ export default function App() {
         await saveSession(next);
         setScreen('home');
       } catch (err) {
-        if (err.status === 401 || err.status === 403) await clearSession();
-        setScreen(err.status === 0 && saved ? 'home' : 'welcome');
-        if (err.status === 0) setSession(saved); // offline: keep the saved session
+        if (err.status === 0) {
+          setSession(saved); // offline: keep the saved session
+          setScreen('home');
+        } else {
+          await clearSession();
+          setScreen('welcome');
+        }
       }
     })();
   }, []);
@@ -36,21 +47,65 @@ export default function App() {
     const next = { token, user };
     await saveSession(next);
     setSession(next);
-    setScreen('home');
-  }, []);
+    setNotice('');
+    // Came from "Select" on a mover? Go back to the saved list.
+    setScreen(flow.selected ? 'agencies' : 'home');
+  }, [flow.selected]);
 
   const logout = useCallback(async () => {
     await clearSession();
     setSession(null);
+    setFlow(newFlow());
     setScreen('welcome');
   }, []);
 
+  const startEstimate = () => {
+    setFlow(newFlow());
+    setScreen('details');
+  };
+
+  // Booking needs an account: guests are asked to log in only now (PB-02).
+  const selectAgency = (agency) => {
+    setFlow((f) => ({ ...f, selected: agency }));
+    if (!session) {
+      setNotice(`Log in or create an account to book ${agency.name}. Your estimate is saved.`);
+      setScreen('login');
+    }
+  };
+
+  const home = session ? 'home' : 'welcome';
   let content;
-  if (screen === 'loading') content = <ActivityIndicator size="large" color="#2F6BFF" style={{ marginTop: 120 }} />;
-  else if (screen === 'welcome') content = <WelcomeScreen onLogin={() => setScreen('login')} onRegister={() => setScreen('register')} />;
-  else if (screen === 'login') content = <LoginScreen onBack={() => setScreen('welcome')} onAuthenticated={handleAuthenticated} onRegister={() => setScreen('register')} />;
-  else if (screen === 'register') content = <RegisterScreen onBack={() => setScreen('welcome')} onAuthenticated={handleAuthenticated} onLogin={() => setScreen('login')} />;
-  else content = <HomeScreen session={session} onLogout={logout} />;
+  switch (screen) {
+    case 'loading':
+      content = <ActivityIndicator size="large" color="#2F6BFF" style={{ marginTop: 120 }} />;
+      break;
+    case 'welcome':
+      content = <WelcomeScreen onLogin={() => setScreen('login')} onRegister={() => setScreen('register')} onEstimate={startEstimate} />;
+      break;
+    case 'login':
+      content = (
+        <LoginScreen notice={notice} onAuthenticated={handleAuthenticated} onRegister={() => setScreen('register')}
+          onBack={() => setScreen(flow.selected ? 'agencies' : 'welcome')} />
+      );
+      break;
+    case 'register':
+      content = (
+        <RegisterScreen notice={notice} onAuthenticated={handleAuthenticated} onLogin={() => setScreen('login')}
+          onBack={() => setScreen(flow.selected ? 'agencies' : 'welcome')} />
+      );
+      break;
+    case 'details':
+      content = <MoveDetailsScreen flow={flow} setFlow={setFlow} session={session} onBack={() => setScreen(home)} onEstimated={() => setScreen('estimate')} />;
+      break;
+    case 'estimate':
+      content = <EstimateScreen flow={flow} setFlow={setFlow} onBack={() => setScreen('details')} onFindMovers={() => setScreen('agencies')} />;
+      break;
+    case 'agencies':
+      content = <AgenciesScreen flow={flow} setFlow={setFlow} session={session} onBack={() => setScreen('estimate')} onSelect={selectAgency} />;
+      break;
+    default:
+      content = <HomeScreen session={session} onLogout={logout} onStartEstimate={startEstimate} />;
+  }
 
   return (
     <SafeAreaProvider>

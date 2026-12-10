@@ -2,14 +2,40 @@
 
 CSE327.4 Software Engineering project.
 
-This repo is the **Sprint 1 (Week 1) increment: Foundation & Design**. Scrum Master for this sprint: Maisha Zafri.
+This repo holds the work up to **Sprint 2 (Week 2): Instant Estimate & Matching**.
+
+| Sprint | Week | Scrum Master | What it added |
+|---|---|---|---|
+| 1 | Week 1 | Maisha Zafri | PostgreSQL database, secure login, role-based access, web + mobile login |
+| 2 | Week 2 | Ahmed As Sadik | Guest instant estimate & pricing (PB-02), vehicle & crew recommendation (PB-03), smart agency matching with "Best Match" (PB-04). Details: [`docs/SPRINT2.md`](docs/SPRINT2.md) |
+
+**Already ran Sprint 1?** See [section 0](#0-upgrading-from-sprint-1).
 
 | Folder | What it is | Tech |
 |---|---|---|
-| `server/` | REST API: register, login, role-based access, plus the PostgreSQL schema | Node.js, Express, PostgreSQL, bcrypt, JWT |
-| `web/` | Web dashboard (Agency & Super Admin): login, sign-up, role home pages | React + Vite |
-| `mobile/` | Mobile app (Customer & Driver): welcome, login, sign-up, role home | React Native (Expo) |
-| `docs/` | Database ERD, plus the Figma-ready UI / use case / UML class diagrams | Mermaid, SVG |
+| `server/` | REST API: login, role-based access, instant estimate, agency matching, plus the PostgreSQL schema | Node.js, Express, PostgreSQL, bcrypt, JWT |
+| `web/` | Web app: guest instant estimate (C4–C6), login, sign-up, role dashboards | React + Vite |
+| `mobile/` | Mobile app (Customer & Driver): welcome, instant estimate (C4–C6), login, sign-up, role home | React Native (Expo) |
+| `docs/` | Database ERD, Sprint 2 rules and demo script, plus the Figma-ready UI / use case / UML class diagrams | Mermaid, SVG |
+
+---
+
+## 0. Upgrading from Sprint 1
+
+You **don't** need to reinstall anything: Sprint 2 adds no new packages. These steps are for macOS. On Windows, copy the new folders over the old ones in File Explorer, but keep your `.env` files.
+
+1. Unzip `MoveMate_Sprint2.zip` in **Downloads**. You get a folder called `movemate-sprint2`.
+2. Copy the new files over your project. This keeps your `.env`, `node_modules` and git history:
+   ```bash
+   rsync -av --exclude node_modules --exclude .env --exclude .git ~/Downloads/movemate-sprint2/ ~/Downloads/movemate/
+   ```
+3. Upgrade the database. This adds the new columns and the demo agencies, and keeps your users:
+   ```bash
+   cd ~/Downloads/movemate/server
+   npm run db:setup
+   npm test            # 32 tests should pass
+   ```
+4. Start everything as before: `npm run dev` in `server/` and `web/`, and `npx expo start` in `mobile/`.
 
 ---
 
@@ -61,13 +87,13 @@ The default `.env` values already match this.
 cd server
 copy .env.example .env      # Windows (use: cp .env.example .env on macOS/Linux)
 npm install
-npm run db:setup            # creates database + 13 tables + demo accounts
+npm run db:setup            # creates database + 13 tables + demo accounts + 8 demo agencies
 npm run dev                 # starts http://localhost:5000
 ```
 
 Open http://localhost:5000/api/health. You should see `{"status":"ok","database":"connected"}`.
 
-To run the automated tests (14 tests), open a **second** terminal:
+To run the automated tests (32 tests), open a **second** terminal:
 
 ```bash
 cd server
@@ -83,7 +109,7 @@ npm test
 | Customer | customer@movemate.com | Customer@1234 | Mobile or web |
 | Driver | driver@movemate.com | Driver@1234 | Mobile or web |
 
-The demo data also includes a verified agency, "Shifty Movers Ltd.", with 3 trucks.
+The demo data also includes **8 moving agencies** with trucks around Dhaka. Two of them are there on purpose to show the matching rules: one is not verified, and one only has a truck in maintenance. See [`docs/SPRINT2.md`](docs/SPRINT2.md).
 
 ---
 
@@ -100,9 +126,13 @@ npm run dev
 Then:
 
 1. Open http://localhost:5173.
-2. Click a demo-account chip (Admin, Agency, Customer or Driver).
-3. Press **Log in**. Each role opens its own home page.
-4. Press **Run check**. Your own role shows **200 Allowed** and every other role shows **403 Forbidden**.
+2. **Guest estimate (Sprint 2):**
+   1. Click **Get an instant estimate**. No login is needed.
+   2. Fill in the move, then click **Calculate estimate** and **Find movers**.
+   3. Pressing **Select** asks you to log in. After login you come back to your saved choice.
+3. Click a demo-account chip (Admin, Agency, Customer or Driver).
+4. Press **Log in**. Each role opens its own home page.
+5. Press **Run check**. Your own role shows **200 Allowed** and every other role shows **403 Forbidden**.
 
 ---
 
@@ -143,6 +173,10 @@ Base URL: `http://localhost:5000`. Protected routes need the header `Authorizati
 | GET | `/api/driver/jobs` | driver | Assigned jobs (D1) |
 | GET | `/api/admin/overview` | admin | Users by role, pending verifications (S1) |
 | GET | `/api/admin/users?role=` | admin | List users (S3) |
+| GET | `/api/catalog` | anyone | Areas, home sizes and heavy items for the form |
+| POST | `/api/estimates` | anyone (guest or logged in) | Instant estimate. Body: `pickupArea, pickupAddress?, pickupFloor, pickupHasLift, dropoffArea, dropoffAddress?, dropoffFloor, dropoffHasLift, homeType, heavyItems: { fridge: 1 }`. Returns the price range, breakdown, vehicle, crew and reason. |
+| GET | `/api/estimates/:id` | anyone | A saved estimate |
+| GET | `/api/estimates/:id/agencies?date=YYYY-MM-DD&sort=best` | anyone | Verified agencies with a free truck that day, ranked. `sort` can be `best`, `price`, `rating` or `distance`. |
 
 ### Error codes
 
@@ -152,11 +186,16 @@ Base URL: `http://localhost:5000`. Protected routes need the header `Authorizati
 | `401` | Not logged in, or the token is invalid or expired |
 | `403` | Wrong role, or the account is suspended |
 | `409` | The email, phone or licence is already registered |
-| `429` | Too many login attempts |
+| `404` | Estimate not found |
+| `429` | Too many login or estimate attempts |
 
 ---
 
-## 7. Sprint 1 acceptance criteria and where they are met
+## 7. Acceptance criteria and where they are met
+
+Sprint 2 (PB-02, PB-03, PB-04): see the table in [`docs/SPRINT2.md`](docs/SPRINT2.md).
+
+### Sprint 1
 
 | Backlog item | Acceptance criterion | Where |
 |---|---|---|
@@ -226,4 +265,4 @@ Then protect `main`:
   - Ahmed As Sadik (backend + API)
   - Syed Mohammad Zubaer Abdullah (frontend & UI/UX)
 
-**Next: Sprint 2 (Week 2).** Instant estimate & matching: PB-02, PB-03 and PB-04.
+**Next: Sprint 3 (Week 3).** Booking, payment & requests: PB-05, PB-06 and PB-07. Scrum Master: Syed Mohammad Zubaer Abdullah.

@@ -10,7 +10,7 @@
     "dev": "node --watch src/server.js",
     "db:setup": "node scripts/setupDb.js",
     "db:reset": "node scripts/setupDb.js --reset",
-    "test": "node --test tests/api.test.js"
+    "test": "node --test tests/api.test.js tests/estimate.test.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",

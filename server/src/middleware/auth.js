@@ -51,4 +51,24 @@ function authorize(...allowedRoles) {
   };
 }
 
-module.exports = { authenticate, authorize };
+/**
+ * Like authenticate, but never blocks: guests continue without req.user.
+ * Used by the guest estimate (PB-02), which saves the customer id when logged in.
+ */
+async function optionalAuthenticate(req, res, next) {
+  const [scheme, token] = (req.get('authorization') || '').split(' ');
+  if (scheme !== 'Bearer' || !token) return next();
+  try {
+    const payload = verifyToken(token);
+    const { rows } = await db.query(
+      'SELECT id, full_name, email, phone, role, is_active, created_at FROM users WHERE id = $1',
+      [payload.sub],
+    );
+    if (rows[0] && rows[0].is_active) req.user = rows[0];
+  } catch {
+    /* invalid or expired token: treat as a guest */
+  }
+  return next();
+}
+
+module.exports = { authenticate, authorize, optionalAuthenticate };

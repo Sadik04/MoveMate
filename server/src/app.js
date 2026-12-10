@@ -4,6 +4,7 @@ const config = require('./config');
 const db = require('./db');
 const authRoutes = require('./routes/auth');
 const roleRoutes = require('./routes/roles');
+const estimateRoutes = require('./routes/estimates');
 
 const app = express();
 
@@ -28,6 +29,7 @@ app.get('/api/health', async (req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api', roleRoutes);
+app.use('/api', estimateRoutes);
 
 // 404 for unknown routes
 app.use((req, res) => {

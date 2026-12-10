@@ -46,6 +46,10 @@ erDiagram
     text_array service_areas
     verification_status verification_status
     numeric rating
+    varchar base_area "Sprint 2"
+    numeric base_lat
+    numeric base_lng
+    numeric price_factor "Sprint 2"
   }
   agency_staff {
     uuid user_id PK,FK
@@ -71,9 +75,20 @@ erDiagram
   estimates {
     uuid id PK
     uuid customer_id FK "NULL for guests"
+    varchar pickup_area
+    varchar dropoff_area
+    numeric distance_km
     home_type home_type
+    smallint pickup_floor
+    smallint dropoff_floor
+    text_array heavy_items
+    numeric load_m3
+    vehicle_type vehicle_type
+    smallint vehicle_count
+    smallint crew_size
     numeric price_min
     numeric price_max
+    jsonb breakdown
   }
   bookings {
     uuid id PK
@@ -134,12 +149,20 @@ erDiagram
 | Driver | `users` + `drivers` | licence, availability, live location |
 | Agency ◇— Vehicle | `agencies`, `vehicles` | aggregation: vehicles belong to an agency |
 | Booking ◆— MoveDetails | `bookings`, `move_details` | composition: `ON DELETE CASCADE` |
-| Estimate | `estimates` | guests allowed (`customer_id` NULL) |
+| Estimate | `estimates` | Guests allowed (`customer_id` NULL). Stores the inputs, route, load, vehicle, crew, price range and breakdown (Sprint 2). |
 | Payment, Invoice | `payments`, `invoices` | one invoice per booking |
 | TrackingSession | `tracking_sessions` | one per booking |
 | Review | `reviews` | one review per booking (`UNIQUE booking_id`) |
 | Notification | `notifications` | indexed by user + unread |
 | BookingStatus, VehicleType, HomeType | PostgreSQL `ENUM` types | |
+
+## Sprint 2 changes
+
+`npm run db:setup` upgrades a Sprint 1 database in place. No data is lost.
+
+- **`agencies`:** new columns `base_area`, `base_lat`, `base_lng` (where the trucks start) and `price_factor` (how expensive the agency is compared with the estimate).
+- **`estimates`:** `floor` / `has_lift` are renamed to `pickup_floor` / `pickup_has_lift`. New columns hold the drop-off floor and lift, the areas, the route, the load, the vehicle count, the breakdown and the reason.
+- **New indexes:** verified agencies, and bookings by vehicle and date (used to check whether a truck is free).
 
 ## Commands
 

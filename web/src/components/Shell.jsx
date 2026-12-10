@@ -1,10 +1,11 @@
 // Dashboard layout: dark sidebar + top bar (matches wireframes A1–A5 and S1–S4).
 
+// Items with a `view` are clickable; the others show the sprint they arrive in.
 const NAV = {
-  admin: [['Overview', 'S1'], ['Verification', 'Sprint 6'], ['Users', 'Sprint 6'], ['Reports', 'Sprint 6']],
-  agency_staff: [['Dashboard', 'A1'], ['Requests', 'Sprint 3'], ['Assign', 'Sprint 4'], ['Fleet & Crew', 'Sprint 4'], ['Profile', 'Sprint 4']],
-  customer: [['Home', 'C3'], ['Bookings', 'Sprint 3'], ['Track', 'Sprint 5']],
-  driver: [['My jobs', 'D1'], ['Navigation', 'Sprint 5'], ['Status', 'Sprint 5']],
+  admin: [{ label: 'Overview', view: 'home' }, { label: 'Verification', tag: 'Sprint 6' }, { label: 'Users', tag: 'Sprint 6' }, { label: 'Reports', tag: 'Sprint 6' }],
+  agency_staff: [{ label: 'Dashboard', view: 'home' }, { label: 'Requests', tag: 'Sprint 3' }, { label: 'Assign', tag: 'Sprint 4' }, { label: 'Fleet & Crew', tag: 'Sprint 4' }, { label: 'Profile', tag: 'Sprint 4' }],
+  customer: [{ label: 'Home', view: 'home' }, { label: 'New estimate', view: 'estimate' }, { label: 'Bookings', tag: 'Sprint 3' }, { label: 'Track', tag: 'Sprint 5' }],
+  driver: [{ label: 'My jobs', view: 'home' }, { label: 'Navigation', tag: 'Sprint 5' }, { label: 'Status', tag: 'Sprint 5' }],
 };
 
 export const ROLE_LABEL = {
@@ -14,7 +15,7 @@ export const ROLE_LABEL = {
   driver: 'Driver',
 };
 
-export default function Shell({ user, onLogout, children }) {
+export default function Shell({ user, onLogout, activeView = 'home', onNavigate, children }) {
   const items = NAV[user.role] || [];
   const initials = user.fullName.split(' ').map((p) => p[0]).slice(0, 2).join('').toUpperCase();
 
@@ -25,14 +26,19 @@ export default function Shell({ user, onLogout, children }) {
           <img src="/logo.png" alt="MoveMate" />
         </div>
         <nav>
-          {items.map(([label, tag], i) => (
-            <div key={label} className={`nav-item${i === 0 ? ' active' : ''}`} aria-current={i === 0 ? 'page' : undefined}>
-              <span>{label}</span>
-              {i !== 0 && <small>{tag}</small>}
-            </div>
-          ))}
+          {items.map((item) => {
+            const active = item.view === activeView;
+            return item.view ? (
+              <button key={item.label} type="button" className={`nav-item${active ? ' active' : ''}`}
+                aria-current={active ? 'page' : undefined} onClick={() => onNavigate?.(item.view)}>
+                <span>{item.label}</span>
+              </button>
+            ) : (
+              <div key={item.label} className="nav-item disabled"><span>{item.label}</span><small>{item.tag}</small></div>
+            );
+          })}
         </nav>
-        <div className="sidebar-foot">Sprint 1 build</div>
+        <div className="sidebar-foot">Sprint 2 build</div>
       </aside>
 
       <div className="main">

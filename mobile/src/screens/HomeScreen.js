@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { api } from '../api';
 import { API_URL } from '../config';
 import { Button, ErrorBox } from '../components/ui';
@@ -11,7 +11,7 @@ const ENDPOINT = {
   driver: '/api/driver/jobs',
 };
 
-export default function HomeScreen({ session, onLogout }) {
+export default function HomeScreen({ session, onLogout, onStartEstimate }) {
   const { user, token } = session;
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
@@ -37,7 +37,7 @@ export default function HomeScreen({ session, onLogout }) {
       </View>
       <ErrorBox message={error} />
 
-      {user.role === 'customer' && <CustomerHome data={data} />}
+      {user.role === 'customer' && <CustomerHome data={data} onStartEstimate={onStartEstimate} />}
       {user.role === 'driver' && <DriverHome data={data} />}
       {(user.role === 'agency_staff' || user.role === 'admin') && (
         <View style={styles.card}>
@@ -56,12 +56,15 @@ export default function HomeScreen({ session, onLogout }) {
 const ROLE_LABEL = { customer: 'Customer', driver: 'Driver', agency_staff: 'Agency Staff', admin: 'Super Admin' };
 
 // Screen C3 - Customer home
-function CustomerHome({ data }) {
+function CustomerHome({ data, onStartEstimate }) {
   return (
     <>
       <View style={styles.hero}>
         <Text style={styles.heroTitle}>Plan a new move</Text>
-        <Text style={styles.heroText}>Instant estimates arrive in Sprint 2.</Text>
+        <Text style={styles.heroText}>Get a price in under 5 seconds.</Text>
+        <Pressable onPress={onStartEstimate} style={styles.heroBtn} accessibilityRole="button">
+          <Text style={styles.heroBtnText}>Start estimate</Text>
+        </Pressable>
       </View>
       <View style={styles.stats}>
         <Stat label="Active bookings" value={data ? data.activeBookings : null} />
@@ -109,6 +112,8 @@ const styles = StyleSheet.create({
   hero: { backgroundColor: colors.blue, borderRadius: 16, padding: 18, marginBottom: 16 },
   heroTitle: { color: '#fff', fontSize: 18, fontWeight: '800' },
   heroText: { color: '#DCE6FF', fontSize: 13, marginTop: 4 },
+  heroBtn: { backgroundColor: '#fff', borderRadius: 10, alignSelf: 'flex-start', paddingHorizontal: 16, paddingVertical: 9, marginTop: 12 },
+  heroBtnText: { color: colors.blue, fontWeight: '800' },
   stats: { flexDirection: 'row', gap: 12, marginBottom: 6 },
   stat: { flex: 1, backgroundColor: colors.light, borderRadius: 14, padding: 14 },
   statLabel: { fontSize: 12, color: colors.muted, fontWeight: '600' },
