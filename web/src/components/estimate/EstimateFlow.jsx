@@ -4,14 +4,17 @@ import { taka, prettyDate } from '../../format.js';
 import MoveDetails from './MoveDetails.jsx';
 import EstimateResult from './EstimateResult.jsx';
 import AgencyList from './AgencyList.jsx';
+import BookingForm from '../booking/BookingForm.jsx';
+import PaymentPanel from '../booking/PaymentPanel.jsx';
+import StageBadge from '../booking/StageBadge.jsx';
 
-const STEPS = [['details', 'Move details'], ['result', 'Estimate'], ['agencies', 'Movers']];
+const STEPS = [['details', 'Move details'], ['result', 'Estimate'], ['agencies', 'Movers'], ['book', 'Book'], ['pay', 'Pay']];
 
 /**
  * Guest-friendly estimate flow: C4 move details -> C5 estimate -> C6 movers.
  * The flow state lives in App, so it survives logging in when the user presses Select.
  */
-export default function EstimateFlow({ flow, setFlow, session, onSelectAgency, onExit }) {
+export default function EstimateFlow({ flow, setFlow, session, onSelectAgency, onExit, onViewBookings }) {
   const [catalog, setCatalog] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -71,21 +74,9 @@ export default function EstimateFlow({ flow, setFlow, session, onSelectAgency, o
         {onExit && <li className="steps-exit"><button type="button" className="link-btn" onClick={onExit}>Close</button></li>}
       </ol>
 
-      {flow.selected && (
-        <div className="booking-note" role="status">
-          <div>
-            <strong>Selected: {flow.selected.name} · {taka(flow.selected.price)} · {prettyDate(flow.moveDate)}</strong>
-            <p>
-              {!session && 'Log in to book.'}
-              {session && session.user.role === 'customer' &&
-                `Logged in as ${session.user.fullName}. Your estimate and choice are saved; the booking form (C7) and payment arrive in Sprint 3.`}
-              {session && session.user.role !== 'customer' && 'Only customer accounts can book a move.'}
-            </p>
-          </div>
-          <button type="button" className="btn btn-ghost" onClick={() => update({ selected: null })}>Choose another</button>
-        </div>
+      {flow.step === 'book' && session && session.user.role !== 'customer' && (
+        <div className="alert">Only customer accounts can book a move. Log in with a customer account.</div>
       )}
-
       {flow.step === 'details' && (
         <MoveDetails catalog={catalog} details={flow.details} setDetails={(fn) => setFlow((f) => ({ ...f, details: fn(f.details) }))}
           onSubmit={calculate} busy={busy} error={error} fields={fields} />
@@ -101,6 +92,33 @@ export default function EstimateFlow({ flow, setFlow, session, onSelectAgency, o
         <AgencyList result={flow.agencies} sort={flow.sort} loading={flow.agenciesLoading}
           onSort={(sort) => update({ sort })} onBack={() => update({ step: 'result' })}
           onSelect={onSelectAgency} selectedId={flow.selected?.id} />
+      )}
+      {flow.step === 'book' && flow.selected && session?.user.role === 'customer' && (
+        <BookingForm flow={flow} session={session}
+          onBack={() => update({ step: 'agencies', selected: null })}
+          onBooked={(booking) => update({ booking, step: 'pay' })} />
+      )}
+      {flow.step === 'pay' && flow.booking && (
+        <PaymentPanel booking={flow.booking} token={session.token}
+          onLater={onViewBookings}
+          onPaid={(booking) => update({ booking, step: 'done' })} />
+      )}
+      {flow.step === 'done' && flow.booking && (
+        <section className="card estimate-card done-card">
+          <div className="done-icon" aria-hidden="true">✓</div>
+          <h2>Booking {flow.booking.bookingNo} confirmed</h2>
+          <p className="muted">
+            {flow.booking.agency.name} · {prettyDate(flow.booking.moveDate)} at {flow.booking.moveTime}
+          </p>
+          <StageBadge stage={flow.booking.stage} />
+          <p>
+            {flow.booking.paymentOption === 'cash_on_delivery'
+              ? `You will pay ${taka(flow.booking.totalPrice)} in cash on moving day.`
+              : `Advance of ${taka(flow.booking.payment.amount)} paid (transaction ${flow.booking.payment.transactionId}).`}
+            {' '}The mover will now accept your request; you’ll see the update in My bookings.
+          </p>
+          <button type="button" className="btn btn-primary" onClick={onViewBookings}>View my bookings</button>
+        </section>
       )}
     </div>
   );

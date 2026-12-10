@@ -4,7 +4,7 @@ import AccessCheck from '../components/AccessCheck.jsx';
 
 const VERIFY_LABEL = { verified: 'Verified', pending: 'Pending verification', rejected: 'Rejected' };
 
-export default function AgencyHome({ token }) {
+export default function AgencyHome({ token, onNavigate }) {
   const { data, error } = useApi('/api/agency/dashboard', token);
 
   return (
@@ -27,9 +27,16 @@ export default function AgencyHome({ token }) {
         <Stat label="Free trucks" value={data ? data.vehicles.available : '…'} tone="green" />
         <Stat label="Total vehicles" value={data ? data.vehicles.total : '…'} tone="purple" />
       </div>
+      <section className="card plan-card">
+        <div>
+          <h3>{data && data.requests.pending > 0 ? `${data.requests.pending} request(s) waiting for you` : 'Booking requests'}</h3>
+          <p>Accept or reject new bookings from customers (screen A2).</p>
+        </div>
+        <button type="button" className="btn btn-light" onClick={() => onNavigate('requests')}>Open requests</button>
+      </section>
       <section className="card info">
         <h3>Coming next</h3>
-        <p className="muted">Incoming requests (A2) arrive in Sprint 3; vehicle assignment and fleet management (A3–A5) in Sprint 4.</p>
+        <p className="muted">Vehicle &amp; driver assignment and fleet management (A3–A5) arrive in Sprint 4.</p>
       </section>
       <AccessCheck token={token} />
     </>

@@ -30,14 +30,9 @@ export default function AgenciesScreen({ flow, setFlow, session, onBack, onSelec
       <BackHeader title="Recommended movers" onBack={onBack} />
       <Text style={styles.sub}>{prettyDate(flow.moveDate)} · verified agencies only</Text>
 
-      {flow.selected && (
+      {flow.selected && session && session.user.role !== 'customer' && (
         <View style={styles.selected}>
-          <Text style={styles.selectedTitle}>Selected: {flow.selected.name} · {taka(flow.selected.price)}</Text>
-          <Text style={styles.selectedText}>
-            {session?.user.role === 'customer'
-              ? `Logged in as ${session.user.fullName}. Booking confirmation and payment arrive in Sprint 3.`
-              : 'Only customer accounts can book a move.'}
-          </Text>
+          <Text style={styles.selectedTitle}>Only customer accounts can book a move.</Text>
         </View>
       )}
 

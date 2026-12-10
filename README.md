@@ -2,14 +2,15 @@
 
 CSE327.4 Software Engineering project.
 
-This repo holds the work up to **Sprint 2 (Week 2): Instant Estimate & Matching**.
+This repo holds the work up to **Sprint 3 (Week 3): Booking, Payment & Requests**.
 
 | Sprint | Week | Scrum Master | What it added |
 |---|---|---|---|
 | 1 | Week 1 | Maisha Zafri | PostgreSQL database, secure login, role-based access, web + mobile login |
 | 2 | Week 2 | Ahmed As Sadik | Guest instant estimate & pricing (PB-02), vehicle & crew recommendation (PB-03), smart agency matching with "Best Match" (PB-04). Details: [`docs/SPRINT2.md`](docs/SPRINT2.md) |
+| 3 | Week 3 | Syed Mohammad Zubaer Abdullah | Booking form & My Bookings (PB-05), sandbox advance payment with bKash / Nagad / card / cash on delivery (PB-06), agency incoming requests with live refresh, accept / reject (PB-07). Details: [`docs/SPRINT3.md`](docs/SPRINT3.md) |
 
-**Already ran Sprint 1?** See [section 0](#0-upgrading-from-sprint-1).
+**Already ran an earlier sprint?** See [section 0](#0-upgrading-from-an-earlier-sprint).
 
 | Folder | What it is | Tech |
 |---|---|---|
@@ -20,20 +21,20 @@ This repo holds the work up to **Sprint 2 (Week 2): Instant Estimate & Matching*
 
 ---
 
-## 0. Upgrading from Sprint 1
+## 0. Upgrading from an earlier sprint
 
-You **don't** need to reinstall anything: Sprint 2 adds no new packages. These steps are for macOS. On Windows, copy the new folders over the old ones in File Explorer, but keep your `.env` files.
+You **don't** need to reinstall anything: Sprints 2 and 3 add no new packages. These steps are for macOS. On Windows, copy the new folders over the old ones in File Explorer, but keep your `.env` files.
 
-1. Unzip `MoveMate_Sprint2.zip` in **Downloads**. You get a folder called `movemate-sprint2`.
+1. Unzip `MoveMate_Sprint3.zip` in **Downloads**. You get a folder called `movemate-sprint3`.
 2. Copy the new files over your project. This keeps your `.env`, `node_modules` and git history:
    ```bash
-   rsync -av --exclude node_modules --exclude .env --exclude .git ~/Downloads/movemate-sprint2/ ~/Downloads/movemate/
+   rsync -av --exclude node_modules --exclude .env --exclude .git ~/Downloads/movemate-sprint3/ ~/Downloads/movemate/
    ```
-3. Upgrade the database. This adds the new columns and the demo agencies, and keeps your users:
+3. Upgrade the database. This adds the new columns and the demo agencies, and keeps your users and data:
    ```bash
    cd ~/Downloads/movemate/server
    npm run db:setup
-   npm test            # 32 tests should pass
+   npm test            # 45 tests should pass
    ```
 4. Start everything as before: `npm run dev` in `server/` and `web/`, and `npx expo start` in `mobile/`.
 
@@ -93,7 +94,7 @@ npm run dev                 # starts http://localhost:5000
 
 Open http://localhost:5000/api/health. You should see `{"status":"ok","database":"connected"}`.
 
-To run the automated tests (32 tests), open a **second** terminal:
+To run the automated tests (45 tests), open a **second** terminal:
 
 ```bash
 cd server
@@ -177,6 +178,15 @@ Base URL: `http://localhost:5000`. Protected routes need the header `Authorizati
 | POST | `/api/estimates` | anyone (guest or logged in) | Instant estimate. Body: `pickupArea, pickupAddress?, pickupFloor, pickupHasLift, dropoffArea, dropoffAddress?, dropoffFloor, dropoffHasLift, homeType, heavyItems: { fridge: 1 }`. Returns the price range, breakdown, vehicle, crew and reason. |
 | GET | `/api/estimates/:id` | anyone | A saved estimate |
 | GET | `/api/estimates/:id/agencies?date=YYYY-MM-DD&sort=best` | anyone | Verified agencies with a free truck that day, ranked. `sort` can be `best`, `price`, `rating` or `distance`. |
+| POST | `/api/bookings` | customer | Book a move. Body: `estimateId, agencyId, moveDate, moveTime, pickupAddress, dropoffAddress, contactPhone, notes?`. The price is set by the server. |
+| GET | `/api/bookings` | customer | My Bookings |
+| GET | `/api/bookings/:id` | the customer, that agency's staff, or admin | One booking |
+| POST | `/api/bookings/:id/pay` | customer | Pay the advance. Body: `method` (`bkash`, `nagad`, `card` or `cash_on_delivery`) plus `walletNumber, pin` or `cardNumber, expiry, cvc`. Sandbox only. |
+| GET | `/api/agency/requests?view=new` | agency_staff | Incoming requests. `view` can be `new`, `accepted`, `declined` or `all`. |
+| POST | `/api/agency/requests/:id/accept` | agency_staff | Accept a request |
+| POST | `/api/agency/requests/:id/reject` | agency_staff | Reject a request. Body: `reason` (required). |
+| GET | `/api/notifications` | logged in | Latest 30 notifications + unread count |
+| POST | `/api/notifications/read-all` | logged in | Mark all as read |
 
 ### Error codes
 
@@ -186,14 +196,16 @@ Base URL: `http://localhost:5000`. Protected routes need the header `Authorizati
 | `401` | Not logged in, or the token is invalid or expired |
 | `403` | Wrong role, or the account is suspended |
 | `409` | The email, phone or licence is already registered |
-| `404` | Estimate not found |
+| `402` | Payment declined (the booking stays saved) |
+| `404` | Estimate or booking not found |
 | `429` | Too many login or estimate attempts |
 
 ---
 
 ## 7. Acceptance criteria and where they are met
 
-Sprint 2 (PB-02, PB-03, PB-04): see the table in [`docs/SPRINT2.md`](docs/SPRINT2.md).
+Sprint 2 (PB-02, PB-03, PB-04): see [`docs/SPRINT2.md`](docs/SPRINT2.md).
+Sprint 3 (PB-05, PB-06, PB-07): see [`docs/SPRINT3.md`](docs/SPRINT3.md).
 
 ### Sprint 1
 
@@ -265,4 +277,4 @@ Then protect `main`:
   - Ahmed As Sadik (backend + API)
   - Syed Mohammad Zubaer Abdullah (frontend & UI/UX)
 
-**Next: Sprint 3 (Week 3).** Booking, payment & requests: PB-05, PB-06 and PB-07. Scrum Master: Syed Mohammad Zubaer Abdullah.
+**Next: Sprint 4 (Week 4).** Agency fleet & dispatch: PB-08 (agency profile & fleet availability) and PB-09 (nearest vehicle allocation). Scrum Master: Maisha Zafri.

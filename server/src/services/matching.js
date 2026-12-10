@@ -45,7 +45,13 @@ async function recommendAgencies(estimate, moveDate, sort = 'best') {
                    WHERE b.vehicle_id = v.id
                      AND b.move_date::date = $2::date
                      AND b.status NOT IN ('cancelled', 'completed'))
-            ) AS free_vehicles
+            ) AS free_vehicles,
+            -- Bookings accepted for that day that have no truck assigned yet (Sprint 3) still use up a truck.
+            (SELECT count(*) FROM bookings b2
+              WHERE b2.agency_id = a.id AND b2.vehicle_id IS NULL
+                AND b2.move_date::date = $2::date
+                AND b2.status NOT IN ('cancelled', 'completed')
+                AND b2.agency_response <> 'rejected') AS unassigned_bookings
        FROM agencies a
        LEFT JOIN vehicles v ON v.agency_id = a.id
       WHERE a.verification_status = 'verified' AND a.base_lat IS NOT NULL
@@ -64,7 +70,7 @@ async function recommendAgencies(estimate, moveDate, sort = 'best') {
       excluded.outOfArea += 1;
       continue;
     }
-    const freeVehicles = Number(r.free_vehicles) || 0;
+    const freeVehicles = (Number(r.free_vehicles) || 0) - (Number(r.unassigned_bookings) || 0);
     if (freeVehicles < estimate.vehicleCount) {
       excluded.noFreeVehicle += 1;
       continue;

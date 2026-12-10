@@ -28,4 +28,14 @@ export const newFlow = () => ({
   moveDate: dhakaDate(1),
   sort: 'best',
   selected: null,
+  booking: null,
 });
+
+export const STAGE = {
+  awaiting_payment: ['Awaiting payment', '#B45309', '#FEF3C7'],
+  awaiting_agency: ['Confirmed · waiting for agency', '#1E3A8A', '#E8EFFF'],
+  accepted: ['Accepted by agency', '#166534', '#DCFCE7'],
+  declined: ['Declined by agency', '#991B1B', '#FEE2E2'],
+  cancelled: ['Cancelled', '#991B1B', '#FEE2E2'],
+};
+export const PAYMENT_LABEL = { bkash: 'bKash', nagad: 'Nagad', card: 'Card', cash_on_delivery: 'Cash on delivery' };

@@ -49,3 +49,11 @@ export const getCatalog = () => api('/api/catalog');
 export const createEstimate = (details, token) => api('/api/estimates', { method: 'POST', body: details, token });
 export const getAgencies = (estimateId, date, sort = 'best') =>
   api(`/api/estimates/${estimateId}/agencies?date=${encodeURIComponent(date)}&sort=${sort}`);
+
+// ---- Sprint 3: bookings, payments, notifications ----
+export const getTimeSlots = () => api('/api/bookings/time-slots');
+export const createBooking = (body, token) => api('/api/bookings', { method: 'POST', body, token });
+export const getMyBookings = (token) => api('/api/bookings', { token });
+export const payBooking = (id, body, token) => api(`/api/bookings/${id}/pay`, { method: 'POST', body, token });
+export const getNotifications = (token) => api('/api/notifications', { token });
+export const readAllNotifications = (token) => api('/api/notifications/read-all', { method: 'POST', token });

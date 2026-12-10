@@ -46,8 +46,8 @@ router.get('/agency/dashboard', only('agency_staff'), async (req, res) => {
       [agencyId],
     ),
     db.query(
-      `SELECT count(*) FILTER (WHERE status = 'pending') AS pending,
-              count(*) FILTER (WHERE status IN ('confirmed', 'dispatched', 'arrived_at_pickup', 'in_transit')) AS active
+      `SELECT count(*) FILTER (WHERE agency_response = 'awaiting' AND status IN ('pending', 'confirmed')) AS pending,
+              count(*) FILTER (WHERE agency_response = 'accepted' AND status NOT IN ('cancelled', 'completed')) AS active
          FROM bookings WHERE agency_id = $1`,
       [agencyId],
     ),

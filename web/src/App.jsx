@@ -7,6 +7,8 @@ import AgencyHome from './pages/AgencyHome.jsx';
 import CustomerHome from './pages/CustomerHome.jsx';
 import DriverHome from './pages/DriverHome.jsx';
 import EstimateFlow from './components/estimate/EstimateFlow.jsx';
+import MyBookings from './pages/MyBookings.jsx';
+import AgencyRequests from './pages/AgencyRequests.jsx';
 import { newFlow } from './components/estimate/newFlow.js';
 import { getMe } from './api.js';
 import { loadSession, saveSession, clearSession } from './session.js';
@@ -22,7 +24,7 @@ const HOME_BY_ROLE = {
 export default function App() {
   const [session, setSession] = useState(loadSession);
   const [profile, setProfile] = useState(null);
-  const [view, setView] = useState('login'); // guests: login | register | estimate. Logged in: home | estimate
+  const [view, setView] = useState('login'); // guests: login | register | estimate. Logged in: home | estimate | bookings | requests
   const [flow, setFlow] = useState(newFlow);  // estimate flow state, kept while the user logs in
   const [notice, setNotice] = useState('');
   const [checking, setChecking] = useState(Boolean(session));
@@ -74,7 +76,7 @@ export default function App() {
 
   // Booking needs an account: guests are asked to log in only at this point (PB-02).
   function selectAgency(agency) {
-    setFlow((f) => ({ ...f, selected: agency }));
+    setFlow((f) => ({ ...f, selected: agency, step: 'book' }));
     if (!session) {
       setNotice(`Log in or create an account to book ${agency.name}. Your estimate is saved.`);
       setView('login');
@@ -111,14 +113,19 @@ export default function App() {
   }
 
   const Home = HOME_BY_ROLE[session.user.role] || CustomerHome;
-  const activeView = view === 'estimate' ? 'estimate' : 'home';
+  const VIEWS = ['estimate', 'bookings', 'requests'];
+  const activeView = VIEWS.includes(view) ? view : 'home';
+  const navigate = (v) => (v === 'estimate' ? startEstimate() : setView(v));
   return (
-    <Shell user={session.user} onLogout={logout} activeView={activeView}
-      onNavigate={(v) => (v === 'estimate' ? startEstimate() : setView('home'))}>
-      {activeView === 'estimate' ? (
-        <EstimateFlow flow={flow} setFlow={setFlow} session={session} onSelectAgency={selectAgency} onExit={() => setView('home')} />
-      ) : (
-        <Home token={session.token} user={session.user} profile={profile} onStartEstimate={startEstimate} />
+    <Shell user={session.user} onLogout={logout} activeView={activeView} onNavigate={navigate}>
+      {activeView === 'estimate' && (
+        <EstimateFlow flow={flow} setFlow={setFlow} session={session} onSelectAgency={selectAgency}
+          onExit={() => setView('home')} onViewBookings={() => setView('bookings')} />
+      )}
+      {activeView === 'bookings' && <MyBookings token={session.token} onStartEstimate={startEstimate} />}
+      {activeView === 'requests' && <AgencyRequests token={session.token} />}
+      {activeView === 'home' && (
+        <Home token={session.token} user={session.user} profile={profile} onStartEstimate={startEstimate} onNavigate={navigate} />
       )}
     </Shell>
   );
