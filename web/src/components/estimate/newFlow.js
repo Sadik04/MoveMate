@@ -10,4 +10,5 @@ export const newFlow = () => ({
   agencies: null,
   agenciesLoading: false,
   selected: null,
+  booking: null,
 });

@@ -6,6 +6,7 @@ export class ApiError extends Error {
     super(body?.message || `Request failed (${status})`);
     this.status = status;
     this.fields = body?.fields || {};
+    this.body = body;
   }
 }
 
@@ -45,3 +46,14 @@ export const getCatalog = () => api('/api/catalog');
 export const createEstimate = (details, token) => api('/api/estimates', { method: 'POST', body: details, token });
 export const getAgencies = (estimateId, date, sort = 'best') =>
   api(`/api/estimates/${estimateId}/agencies?date=${encodeURIComponent(date)}&sort=${sort}`);
+
+// ---- Sprint 3: bookings, payments, agency requests, notifications ----
+export const getTimeSlots = () => api('/api/bookings/time-slots');
+export const createBooking = (body, token) => api('/api/bookings', { method: 'POST', body, token });
+export const getMyBookings = (token) => api('/api/bookings', { token });
+export const payBooking = (id, body, token) => api(`/api/bookings/${id}/pay`, { method: 'POST', body, token });
+export const getRequests = (view, token) => api(`/api/agency/requests?view=${view}`, { token });
+export const acceptRequest = (id, token) => api(`/api/agency/requests/${id}/accept`, { method: 'POST', token });
+export const rejectRequest = (id, reason, token) => api(`/api/agency/requests/${id}/reject`, { method: 'POST', body: { reason }, token });
+export const getNotifications = (token) => api('/api/notifications', { token });
+export const readAllNotifications = (token) => api('/api/notifications/read-all', { method: 'POST', token });

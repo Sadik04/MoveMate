@@ -2,7 +2,7 @@ import useApi from '../components/useApi.js';
 import Stat from '../components/Stat.jsx';
 import AccessCheck from '../components/AccessCheck.jsx';
 
-export default function CustomerHome({ token, onStartEstimate }) {
+export default function CustomerHome({ token, onStartEstimate, onNavigate }) {
   const { data, error } = useApi('/api/customer/home', token);
   return (
     <>
@@ -15,6 +15,7 @@ export default function CustomerHome({ token, onStartEstimate }) {
         <Stat label="Active bookings" value={data ? data.activeBookings : '…'} />
         <Stat label="All bookings" value={data ? data.totalBookings : '…'} tone="green" />
       </div>
+      <button type="button" className="btn btn-secondary fit" onClick={() => onNavigate('bookings')}>View my bookings</button>
       <section className="card plan-card">
         <div>
           <h3>Plan a new move</h3>

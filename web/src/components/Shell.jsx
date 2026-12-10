@@ -3,8 +3,8 @@
 // Items with a `view` are clickable; the others show the sprint they arrive in.
 const NAV = {
   admin: [{ label: 'Overview', view: 'home' }, { label: 'Verification', tag: 'Sprint 6' }, { label: 'Users', tag: 'Sprint 6' }, { label: 'Reports', tag: 'Sprint 6' }],
-  agency_staff: [{ label: 'Dashboard', view: 'home' }, { label: 'Requests', tag: 'Sprint 3' }, { label: 'Assign', tag: 'Sprint 4' }, { label: 'Fleet & Crew', tag: 'Sprint 4' }, { label: 'Profile', tag: 'Sprint 4' }],
-  customer: [{ label: 'Home', view: 'home' }, { label: 'New estimate', view: 'estimate' }, { label: 'Bookings', tag: 'Sprint 3' }, { label: 'Track', tag: 'Sprint 5' }],
+  agency_staff: [{ label: 'Dashboard', view: 'home' }, { label: 'Requests', view: 'requests' }, { label: 'Assign', tag: 'Sprint 4' }, { label: 'Fleet & Crew', tag: 'Sprint 4' }, { label: 'Profile', tag: 'Sprint 4' }],
+  customer: [{ label: 'Home', view: 'home' }, { label: 'New estimate', view: 'estimate' }, { label: 'My bookings', view: 'bookings' }, { label: 'Track', tag: 'Sprint 5' }],
   driver: [{ label: 'My jobs', view: 'home' }, { label: 'Navigation', tag: 'Sprint 5' }, { label: 'Status', tag: 'Sprint 5' }],
 };
 
@@ -38,7 +38,7 @@ export default function Shell({ user, onLogout, activeView = 'home', onNavigate,
             );
           })}
         </nav>
-        <div className="sidebar-foot">Sprint 2 build</div>
+        <div className="sidebar-foot">Sprint 3 build</div>
       </aside>
 
       <div className="main">

@@ -11,7 +11,7 @@ const ENDPOINT = {
   driver: '/api/driver/jobs',
 };
 
-export default function HomeScreen({ session, onLogout, onStartEstimate }) {
+export default function HomeScreen({ session, onLogout, onStartEstimate, onMyBookings }) {
   const { user, token } = session;
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
@@ -37,7 +37,7 @@ export default function HomeScreen({ session, onLogout, onStartEstimate }) {
       </View>
       <ErrorBox message={error} />
 
-      {user.role === 'customer' && <CustomerHome data={data} onStartEstimate={onStartEstimate} />}
+      {user.role === 'customer' && <CustomerHome data={data} onStartEstimate={onStartEstimate} onMyBookings={onMyBookings} />}
       {user.role === 'driver' && <DriverHome data={data} />}
       {(user.role === 'agency_staff' || user.role === 'admin') && (
         <View style={styles.card}>
@@ -56,7 +56,7 @@ export default function HomeScreen({ session, onLogout, onStartEstimate }) {
 const ROLE_LABEL = { customer: 'Customer', driver: 'Driver', agency_staff: 'Agency Staff', admin: 'Super Admin' };
 
 // Screen C3 - Customer home
-function CustomerHome({ data, onStartEstimate }) {
+function CustomerHome({ data, onStartEstimate, onMyBookings }) {
   return (
     <>
       <View style={styles.hero}>
@@ -70,6 +70,7 @@ function CustomerHome({ data, onStartEstimate }) {
         <Stat label="Active bookings" value={data ? data.activeBookings : null} />
         <Stat label="All bookings" value={data ? data.totalBookings : null} />
       </View>
+      <Button title="My bookings" variant="outline" onPress={onMyBookings} />
     </>
   );
 }

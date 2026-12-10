@@ -164,6 +164,18 @@ erDiagram
 - **`estimates`:** `floor` / `has_lift` are renamed to `pickup_floor` / `pickup_has_lift`. New columns hold the drop-off floor and lift, the areas, the route, the load, the vehicle count, the breakdown and the reason.
 - **New indexes:** verified agencies, and bookings by vehicle and date (used to check whether a truck is free).
 
+## Sprint 3 changes
+
+- **`bookings`:** new columns:
+  - `booking_no`: shown as MM-1001, MM-1002…
+  - `agency_response`: awaiting, accepted or rejected
+  - `responded_at`
+  - `advance_amount`
+  - `payment_option`: online or cash on delivery
+  - `notes`
+- **`payments`:** `card_last4` and `failure_reason`. Each payment attempt is one row, so failed attempts are kept.
+- **`notifications`:** `booking_id` links each update to its booking.
+
 ## Commands
 
 | Command (run in `server/`) | What it does |

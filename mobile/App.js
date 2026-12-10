@@ -12,13 +12,19 @@ import HomeScreen from './src/screens/HomeScreen';
 import MoveDetailsScreen from './src/screens/MoveDetailsScreen';
 import EstimateScreen from './src/screens/EstimateScreen';
 import AgenciesScreen from './src/screens/AgenciesScreen';
+import BookingScreen from './src/screens/BookingScreen';
+import PaymentScreen from './src/screens/PaymentScreen';
+import MyBookingsScreen from './src/screens/MyBookingsScreen';
 
 // Screens: loading | welcome | login | register | home | details (C4) | estimate (C5) | agencies (C6)
+//          | book (C7) | pay (C8) | bookings (My Bookings)
 export default function App() {
   const [screen, setScreen] = useState('loading');
   const [session, setSession] = useState(null);
   const [flow, setFlow] = useState(newFlow);   // estimate flow, kept while a guest logs in
   const [notice, setNotice] = useState('');
+  const [payTarget, setPayTarget] = useState(null); // booking being paid
+  const [banner, setBanner] = useState('');
 
   // On start, restore a saved login and check it is still valid.
   useEffect(() => {
@@ -48,8 +54,9 @@ export default function App() {
     await saveSession(next);
     setSession(next);
     setNotice('');
-    // Came from "Select" on a mover? Go back to the saved list.
-    setScreen(flow.selected ? 'agencies' : 'home');
+    // Came from "Select" on a mover? Continue to the booking form.
+    if (flow.selected) setScreen(user.role === 'customer' ? 'book' : 'agencies');
+    else setScreen('home');
   }, [flow.selected]);
 
   const logout = useCallback(async () => {
@@ -70,7 +77,14 @@ export default function App() {
     if (!session) {
       setNotice(`Log in or create an account to book ${agency.name}. Your estimate is saved.`);
       setScreen('login');
+    } else if (session.user.role === 'customer') {
+      setScreen('book');
     }
+  };
+
+  const openBookings = (message = '') => {
+    setBanner(message);
+    setScreen('bookings');
   };
 
   const home = session ? 'home' : 'welcome';
@@ -103,8 +117,28 @@ export default function App() {
     case 'agencies':
       content = <AgenciesScreen flow={flow} setFlow={setFlow} session={session} onBack={() => setScreen('estimate')} onSelect={selectAgency} />;
       break;
+    case 'book':
+      content = (
+        <BookingScreen flow={flow} setFlow={setFlow} session={session} onBack={() => setScreen('agencies')}
+          onBooked={() => setScreen('pay')} />
+      );
+      break;
+    case 'pay': {
+      const booking = payTarget || flow.booking;
+      content = (
+        <PaymentScreen booking={booking} session={session} onBack={() => openBookings()}
+          onPaid={(updated) => { setPayTarget(null); openBookings(`Booking ${updated.bookingNo} confirmed. Waiting for ${updated.agency.name} to accept.`); }} />
+      );
+      break;
+    }
+    case 'bookings':
+      content = (
+        <MyBookingsScreen session={session} banner={banner} onBack={() => setScreen('home')}
+          onPay={(b) => { setPayTarget(b); setScreen('pay'); }} onNewEstimate={startEstimate} />
+      );
+      break;
     default:
-      content = <HomeScreen session={session} onLogout={logout} onStartEstimate={startEstimate} />;
+      content = <HomeScreen session={session} onLogout={logout} onStartEstimate={startEstimate} onMyBookings={() => openBookings()} />;
   }
 
   return (
