@@ -71,6 +71,12 @@ export default function MyBookingsScreen({ session, banner, onBack, onPay, onNew
                   : b.paymentOption === 'cash_on_delivery' ? 'Cash on delivery' : 'Not paid'}
             </Text>
             {b.stage === 'declined' && <Text style={styles.declined}>Declined: {b.rejectReason}</Text>}
+            {b.assignment && (
+              <View style={styles.assigned}>
+                <Text style={styles.assignedText}>Truck {b.assignment.vehicle.plateNo} ({b.assignment.vehicle.label})</Text>
+                {b.assignment.driver && <Text style={styles.assignedText}>Driver {b.assignment.driver.name} · {b.assignment.driver.phone}</Text>}
+              </View>
+            )}
             {b.stage === 'awaiting_payment' && <Button title={`Pay ${taka(b.advanceAmount)} advance`} onPress={() => onPay(b)} />}
           </View>
         );
@@ -99,4 +105,6 @@ const styles = StyleSheet.create({
   badge: { alignSelf: 'flex-start', fontSize: 11.5, fontWeight: '800', paddingHorizontal: 10, paddingVertical: 3, borderRadius: 999, overflow: 'hidden', marginTop: 6 },
   meta: { color: colors.muted, fontSize: 13, marginTop: 5 },
   declined: { color: colors.red, fontSize: 13, marginTop: 6, fontWeight: '600' },
+  assigned: { backgroundColor: '#ECFDF3', borderRadius: 10, padding: 10, marginTop: 8 },
+  assignedText: { color: '#166534', fontSize: 13, fontWeight: '600' },
 });

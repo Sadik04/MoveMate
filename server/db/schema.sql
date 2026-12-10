@@ -289,3 +289,37 @@ ALTER TABLE payments
 
 ALTER TABLE notifications
   ADD COLUMN IF NOT EXISTS booking_id uuid REFERENCES bookings (id) ON DELETE CASCADE;
+
+-- =====================================================================
+-- Sprint 4 upgrade: agency profile & documents, fleet GPS, vehicle assignment.
+-- Safe on new and existing databases.
+-- =====================================================================
+ALTER TABLE agencies
+  ADD COLUMN IF NOT EXISTS crew_available smallint NOT NULL DEFAULT 6 CHECK (crew_available BETWEEN 0 AND 200);
+
+ALTER TABLE vehicles
+  ADD COLUMN IF NOT EXISTS current_lat         numeric(9,6),
+  ADD COLUMN IF NOT EXISTS current_lng         numeric(9,6),
+  ADD COLUMN IF NOT EXISTS location_updated_at timestamptz,
+  ADD COLUMN IF NOT EXISTS updated_at          timestamptz NOT NULL DEFAULT now();
+
+ALTER TABLE bookings
+  ADD COLUMN IF NOT EXISTS assigned_at timestamptz;
+
+-- Trade licence and other verification documents (stored in the database so
+-- the app works the same on a laptop, Docker or Supabase).
+CREATE TABLE IF NOT EXISTS agency_documents (
+  id           uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  agency_id    uuid NOT NULL REFERENCES agencies (id) ON DELETE CASCADE,
+  doc_type     varchar(30) NOT NULL DEFAULT 'trade_licence',
+  file_name    varchar(200) NOT NULL,
+  mime_type    varchar(60)  NOT NULL,
+  size_bytes   integer      NOT NULL CHECK (size_bytes > 0),
+  data         bytea        NOT NULL,
+  uploaded_by  uuid REFERENCES users (id) ON DELETE SET NULL,
+  uploaded_at  timestamptz  NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_agency_documents_agency ON agency_documents (agency_id, uploaded_at DESC);
+
+DROP TRIGGER IF EXISTS trg_vehicles_updated ON vehicles;
+CREATE TRIGGER trg_vehicles_updated BEFORE UPDATE ON vehicles FOR EACH ROW EXECUTE FUNCTION set_updated_at();

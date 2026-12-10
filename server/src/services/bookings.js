@@ -10,14 +10,18 @@ const BOOKING_SELECT = `
          u.full_name AS customer_name,
          e.pickup_area, e.dropoff_area, e.home_type, e.load_m3, e.vehicle_type, e.vehicle_count, e.crew_size,
          p.id AS payment_id, p.status AS payment_status, p.method AS payment_method, p.amount AS payment_amount,
-         p.transaction_id AS payment_txn, p.card_last4, p.failure_reason, p.paid_at
+         p.transaction_id AS payment_txn, p.card_last4, p.failure_reason, p.paid_at,
+         av.plate_no AS assigned_plate, av.type AS assigned_type, av.capacity_m3 AS assigned_capacity,
+         du.full_name AS driver_name, du.phone AS driver_phone
     FROM bookings b
     JOIN agencies a ON a.id = b.agency_id
     JOIN users u ON u.id = b.customer_id
     LEFT JOIN estimates e ON e.id = b.estimate_id
     LEFT JOIN LATERAL (
       SELECT * FROM payments WHERE booking_id = b.id ORDER BY created_at DESC LIMIT 1
-    ) p ON true`;
+    ) p ON true
+    LEFT JOIN vehicles av ON av.id = b.vehicle_id
+    LEFT JOIN users du ON du.id = b.driver_id`;
 
 /** One word the apps use to show where the booking is. */
 function stageOf(row) {
@@ -55,6 +59,12 @@ function toBooking(row) {
       transactionId: row.payment_txn, cardLast4: row.card_last4, failureReason: row.failure_reason, paidAt: row.paid_at,
     } : null,
     notes: row.notes,
+    // Sprint 4: truck and driver assigned by the agency (screen A3)
+    assignment: row.vehicle_id ? {
+      vehicle: { id: row.vehicle_id, plateNo: row.assigned_plate, type: row.assigned_type, label: VEHICLE_LABELS[row.assigned_type], capacityM3: Number(row.assigned_capacity) },
+      driver: row.driver_id ? { id: row.driver_id, name: row.driver_name, phone: row.driver_phone } : null,
+      assignedAt: row.assigned_at,
+    } : null,
     createdAt: row.created_at,
     respondedAt: row.responded_at,
   };

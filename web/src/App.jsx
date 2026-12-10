@@ -9,6 +9,9 @@ import DriverHome from './pages/DriverHome.jsx';
 import EstimateFlow from './components/estimate/EstimateFlow.jsx';
 import MyBookings from './pages/MyBookings.jsx';
 import AgencyRequests from './pages/AgencyRequests.jsx';
+import AgencyAssign from './pages/AgencyAssign.jsx';
+import AgencyFleet from './pages/AgencyFleet.jsx';
+import AgencyProfile from './pages/AgencyProfile.jsx';
 import { newFlow } from './components/estimate/newFlow.js';
 import { getMe } from './api.js';
 import { loadSession, saveSession, clearSession } from './session.js';
@@ -24,7 +27,7 @@ const HOME_BY_ROLE = {
 export default function App() {
   const [session, setSession] = useState(loadSession);
   const [profile, setProfile] = useState(null);
-  const [view, setView] = useState('login'); // guests: login | register | estimate. Logged in: home | estimate | bookings | requests
+  const [view, setView] = useState('login'); // guests: login | register | estimate. Logged in: home | estimate | bookings | requests | assign | fleet | profile
   const [flow, setFlow] = useState(newFlow);  // estimate flow state, kept while the user logs in
   const [notice, setNotice] = useState('');
   const [checking, setChecking] = useState(Boolean(session));
@@ -113,7 +116,7 @@ export default function App() {
   }
 
   const Home = HOME_BY_ROLE[session.user.role] || CustomerHome;
-  const VIEWS = ['estimate', 'bookings', 'requests'];
+  const VIEWS = ['estimate', 'bookings', 'requests', 'assign', 'fleet', 'profile'];
   const activeView = VIEWS.includes(view) ? view : 'home';
   const navigate = (v) => (v === 'estimate' ? startEstimate() : setView(v));
   return (
@@ -124,6 +127,9 @@ export default function App() {
       )}
       {activeView === 'bookings' && <MyBookings token={session.token} onStartEstimate={startEstimate} />}
       {activeView === 'requests' && <AgencyRequests token={session.token} />}
+      {activeView === 'assign' && <AgencyAssign token={session.token} />}
+      {activeView === 'fleet' && <AgencyFleet token={session.token} />}
+      {activeView === 'profile' && <AgencyProfile token={session.token} />}
       {activeView === 'home' && (
         <Home token={session.token} user={session.user} profile={profile} onStartEstimate={startEstimate} onNavigate={navigate} />
       )}

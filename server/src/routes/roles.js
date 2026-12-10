@@ -4,6 +4,7 @@
 const express = require('express');
 const db = require('../db');
 const { authenticate, authorize } = require('../middleware/auth');
+const { BOOKING_SELECT, toBooking } = require('../services/bookings');
 
 const router = express.Router();
 
@@ -61,20 +62,29 @@ router.get('/agency/dashboard', only('agency_staff'), async (req, res) => {
   });
 });
 
-/** GET /api/driver/jobs */
+/** GET /api/driver/jobs  (screen D1) - jobs assigned to this driver */
 router.get('/driver/jobs', only('driver'), async (req, res) => {
   const { rows } = await db.query(
-    `SELECT id, pickup_address, dropoff_address, move_date, status
-       FROM bookings
-      WHERE driver_id = $1 AND status NOT IN ('completed', 'cancelled')
-      ORDER BY move_date
+    `${BOOKING_SELECT}
+      WHERE b.driver_id = $1 AND b.status NOT IN ('completed', 'cancelled')
+      ORDER BY b.move_date
       LIMIT 20`,
     [req.user.id],
   );
   res.json({
     screen: 'D1 Assigned Jobs',
-    jobs: rows.map((r) => ({
-      id: r.id, pickup: r.pickup_address, dropoff: r.dropoff_address, moveDate: r.move_date, status: r.status,
+    jobs: rows.map(toBooking).map((j) => ({
+      id: j.id,
+      bookingNo: j.bookingNo,
+      pickup: j.pickup.address,
+      dropoff: j.dropoff.address,
+      moveDate: j.moveDate,
+      moveTime: j.moveTime,
+      status: j.status,
+      loadM3: j.loadM3,
+      crewSize: j.crewSize,
+      vehiclePlate: j.assignment?.vehicle.plateNo,
+      customer: j.customer,
     })),
   });
 });

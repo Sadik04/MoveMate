@@ -8,6 +8,8 @@ const estimateRoutes = require('./routes/estimates');
 const bookingRoutes = require('./routes/bookings');
 const agencyRequestRoutes = require('./routes/agencyRequests');
 const notificationRoutes = require('./routes/notifications');
+const agencyFleetRoutes = require('./routes/agencyFleet');
+const allocationRoutes = require('./routes/allocation');
 
 const app = express();
 
@@ -19,7 +21,10 @@ app.use(cors({
     return callback(null, false);
   },
 }));
-app.use(express.json({ limit: '100kb' }));
+// Documents (trade licence) may be up to 5 MB, sent as base64; every other request is small.
+const smallJson = express.json({ limit: '100kb' });
+const uploadJson = express.json({ limit: '8mb' });
+app.use((req, res, next) => (req.path === '/api/agency/documents' ? uploadJson : smallJson)(req, res, next));
 
 app.get('/api/health', async (req, res) => {
   try {
@@ -36,6 +41,8 @@ app.use('/api', estimateRoutes);
 app.use('/api', bookingRoutes);
 app.use('/api', agencyRequestRoutes);
 app.use('/api', notificationRoutes);
+app.use('/api', agencyFleetRoutes);
+app.use('/api', allocationRoutes);
 
 // 404 for unknown routes
 app.use((req, res) => {
@@ -45,6 +52,9 @@ app.use((req, res) => {
 // Central error handler
 // eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {
+  if (err.type === 'entity.too.large') {
+    return res.status(413).json({ error: 'Too Large', message: 'The request is too large.' });
+  }
   if (err.type === 'entity.parse.failed') {
     return res.status(400).json({ error: 'Bad Request', message: 'Request body must be valid JSON.' });
   }

@@ -57,3 +57,27 @@ export const acceptRequest = (id, token) => api(`/api/agency/requests/${id}/acce
 export const rejectRequest = (id, reason, token) => api(`/api/agency/requests/${id}/reject`, { method: 'POST', body: { reason }, token });
 export const getNotifications = (token) => api('/api/notifications', { token });
 export const readAllNotifications = (token) => api('/api/notifications/read-all', { method: 'POST', token });
+
+// ---- Sprint 4: agency profile, documents, fleet, allocation ----
+export const getAgencyProfile = (token) => api('/api/agency/profile', { token });
+export const updateAgencyProfile = (body, token) => api('/api/agency/profile', { method: 'PATCH', body, token });
+export const uploadDocument = (body, token) => api('/api/agency/documents', { method: 'POST', body, token });
+export const getFleet = (token) => api('/api/agency/fleet', { token });
+export const addVehicle = (body, token) => api('/api/agency/vehicles', { method: 'POST', body, token });
+export const setVehicleStatus = (id, status, token) => api(`/api/agency/vehicles/${id}`, { method: 'PATCH', body: { status }, token });
+export const setCrew = (crewAvailable, token) => api('/api/agency/crew', { method: 'PATCH', body: { crewAvailable }, token });
+export const getAllocation = (id, token) => api(`/api/agency/requests/${id}/allocation`, { token });
+export const assignVehicle = (id, body, token) => api(`/api/agency/requests/${id}/assign`, { method: 'POST', body, token });
+
+/** Opens an uploaded document in a new tab (the file needs the login token, so it is fetched first). */
+export async function openDocument(id, token) {
+  const win = window.open('', '_blank');
+  const res = await fetch(`/api/agency/documents/${id}/file`, { headers: { Authorization: `Bearer ${token}` } });
+  if (!res.ok) {
+    if (win) win.close();
+    throw new ApiError(res.status, { message: 'Could not open the document.' });
+  }
+  const url = URL.createObjectURL(await res.blob());
+  if (win) win.location.href = url;
+  else window.location.href = url;
+}

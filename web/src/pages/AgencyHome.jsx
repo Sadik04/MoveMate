@@ -34,10 +34,11 @@ export default function AgencyHome({ token, onNavigate }) {
         </div>
         <button type="button" className="btn btn-light" onClick={() => onNavigate('requests')}>Open requests</button>
       </section>
-      <section className="card info">
-        <h3>Coming next</h3>
-        <p className="muted">Vehicle &amp; driver assignment and fleet management (A3–A5) arrive in Sprint 4.</p>
-      </section>
+      <div className="quick-links">
+        <button type="button" className="card quick" onClick={() => onNavigate('assign')}><strong>Assign trucks</strong><span>Nearest truck & driver for accepted bookings (A3)</span></button>
+        <button type="button" className="card quick" onClick={() => onNavigate('fleet')}><strong>Fleet &amp; crew</strong><span>Add vehicles, set Available / On job / Maintenance (A4)</span></button>
+        <button type="button" className="card quick" onClick={() => onNavigate('profile')}><strong>Agency profile</strong><span>Details, service areas, trade licence (A5)</span></button>
+      </div>
       <AccessCheck token={token} />
     </>
   );

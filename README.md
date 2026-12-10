@@ -2,20 +2,21 @@
 
 CSE327.4 Software Engineering project.
 
-This repo holds the work up to **Sprint 3 (Week 3): Booking, Payment & Requests**.
+This repo holds the work up to **Sprint 4 (Week 4): Agency Fleet & Dispatch**.
 
 | Sprint | Week | Scrum Master | What it added |
 |---|---|---|---|
 | 1 | Week 1 | Maisha Zafri | PostgreSQL database, secure login, role-based access, web + mobile login |
 | 2 | Week 2 | Ahmed As Sadik | Guest instant estimate & pricing (PB-02), vehicle & crew recommendation (PB-03), smart agency matching with "Best Match" (PB-04). Details: [`docs/SPRINT2.md`](docs/SPRINT2.md) |
 | 3 | Week 3 | Syed Mohammad Zubaer Abdullah | Booking form & My Bookings (PB-05), sandbox advance payment with bKash / Nagad / card / cash on delivery (PB-06), agency incoming requests with live refresh, accept / reject (PB-07). Details: [`docs/SPRINT3.md`](docs/SPRINT3.md) |
+| 4 | Week 4 | Maisha Zafri | Agency profile, trade-licence upload & fleet availability (PB-08), nearest-vehicle allocation by distance/ETA with driver notification (PB-09). Details: [`docs/SPRINT4.md`](docs/SPRINT4.md) |
 
 **Already ran an earlier sprint?** See [section 0](#0-upgrading-from-an-earlier-sprint).
 
 | Folder | What it is | Tech |
 |---|---|---|
 | `server/` | REST API: login, role-based access, instant estimate, agency matching, plus the PostgreSQL schema | Node.js, Express, PostgreSQL, bcrypt, JWT |
-| `web/` | Web app: guest instant estimate (C4–C6), login, sign-up, role dashboards | React + Vite |
+| `web/` | Web app: estimate, booking & payment for customers; requests, assign (A3), fleet (A4) and profile (A5) for agencies; driver jobs | React + Vite |
 | `mobile/` | Mobile app (Customer & Driver): welcome, instant estimate (C4–C6), login, sign-up, role home | React Native (Expo) |
 | `docs/` | Database ERD, Sprint 2 rules and demo script, plus the Figma-ready UI / use case / UML class diagrams | Mermaid, SVG |
 
@@ -23,18 +24,24 @@ This repo holds the work up to **Sprint 3 (Week 3): Booking, Payment & Requests*
 
 ## 0. Upgrading from an earlier sprint
 
-You **don't** need to reinstall anything: Sprints 2 and 3 add no new packages. These steps are for macOS. On Windows, copy the new folders over the old ones in File Explorer, but keep your `.env` files.
+You **don't** need to reinstall anything: Sprints 2–4 add no new packages. Your `.env` files stay as they are.
 
-1. Unzip `MoveMate_Sprint3.zip` in **Downloads**. You get a folder called `movemate-sprint3`.
-2. Copy the new files over your project. This keeps your `.env`, `node_modules` and git history:
-   ```bash
-   rsync -av --exclude node_modules --exclude .env --exclude .git ~/Downloads/movemate-sprint3/ ~/Downloads/movemate/
+1. Unzip `MoveMate_Sprint4.zip` in **Downloads**. You get a folder called `movemate-sprint4`.
+2. Copy the new files over the project folder you already use (this keeps `.env`, `node_modules` and git history).
+
+   **Windows (PowerShell)** — change `movemate-sprint2` to the name of your project folder:
+   ```powershell
+   robocopy "$HOME\Downloads\movemate-sprint4" "$HOME\Downloads\movemate-sprint2" /E /XD node_modules .git /XF .env
    ```
-3. Upgrade the database. This adds the new columns and the demo agencies, and keeps your users and data:
+   **macOS:**
    ```bash
-   cd ~/Downloads/movemate/server
+   rsync -av --exclude node_modules --exclude .env --exclude .git ~/Downloads/movemate-sprint4/ ~/Downloads/movemate/
+   ```
+3. Upgrade the database. This adds the new columns and tables, the second demo driver and the truck GPS positions, and keeps your users and data:
+   ```bash
+   cd server
    npm run db:setup
-   npm test            # 45 tests should pass
+   npm test            # 60 tests should pass
    ```
 4. Start everything as before: `npm run dev` in `server/` and `web/`, and `npx expo start` in `mobile/`.
 
@@ -94,7 +101,7 @@ npm run dev                 # starts http://localhost:5000
 
 Open http://localhost:5000/api/health. You should see `{"status":"ok","database":"connected"}`.
 
-To run the automated tests (45 tests), open a **second** terminal:
+To run the automated tests (60 tests), open a **second** terminal:
 
 ```bash
 cd server
@@ -109,6 +116,7 @@ npm test
 | Agency Staff | agency@movemate.com | Agency@1234 | Web |
 | Customer | customer@movemate.com | Customer@1234 | Mobile or web |
 | Driver | driver@movemate.com | Driver@1234 | Mobile or web |
+| Driver 2 (Jamal Uddin, Shifty Movers) | driver2@movemate.com | Driver@1234 | Mobile or web |
 
 The demo data also includes **8 moving agencies** with trucks around Dhaka. Two of them are there on purpose to show the matching rules: one is not verified, and one only has a truck in maintenance. See [`docs/SPRINT2.md`](docs/SPRINT2.md).
 
@@ -185,6 +193,17 @@ Base URL: `http://localhost:5000`. Protected routes need the header `Authorizati
 | GET | `/api/agency/requests?view=new` | agency_staff | Incoming requests. `view` can be `new`, `accepted`, `declined` or `all`. |
 | POST | `/api/agency/requests/:id/accept` | agency_staff | Accept a request |
 | POST | `/api/agency/requests/:id/reject` | agency_staff | Reject a request. Body: `reason` (required). |
+| GET | `/api/agency/requests?view=to_assign` | agency_staff | Accepted, confirmed bookings that still need a truck |
+| GET | `/api/agency/profile` | agency_staff | Profile, verification status, documents, service-zone and area options (A5) |
+| PATCH | `/api/agency/profile` | agency_staff | Edit `name, phone, address, serviceAreas[], baseArea` |
+| POST | `/api/agency/documents` | agency_staff | Upload the trade licence. Body: `fileName, mimeType` (PDF/JPG/PNG), `dataBase64` (max 5 MB) |
+| GET | `/api/agency/documents/:id/file` | that agency's staff, admin | Download an uploaded document |
+| GET | `/api/agency/fleet` | agency_staff | Vehicles (with next job), drivers, crew count (A4) |
+| POST | `/api/agency/vehicles` | agency_staff | Add a vehicle. Body: `plateNo, type, capacityM3` |
+| PATCH | `/api/agency/vehicles/:id` | agency_staff | Body: `status` = `available`, `on_job` or `maintenance`. Matching uses it at once. |
+| PATCH | `/api/agency/crew` | agency_staff | Body: `crewAvailable` |
+| GET | `/api/agency/requests/:id/allocation` | agency_staff | Suitable trucks ranked by ETA/distance, plus drivers (A3) |
+| POST | `/api/agency/requests/:id/assign` | agency_staff | Body: `vehicleId, driverId`. Notifies the driver and the customer. |
 | GET | `/api/notifications` | logged in | Latest 30 notifications + unread count |
 | POST | `/api/notifications/read-all` | logged in | Mark all as read |
 
@@ -195,9 +214,10 @@ Base URL: `http://localhost:5000`. Protected routes need the header `Authorizati
 | `400` | A field is wrong. The `fields` object says which one. |
 | `401` | Not logged in, or the token is invalid or expired |
 | `403` | Wrong role, or the account is suspended |
-| `409` | The email, phone or licence is already registered |
+| `409` | Already registered (email, phone, licence, plate), or the truck/driver cannot take this job |
 | `402` | Payment declined (the booking stays saved) |
 | `404` | Estimate or booking not found |
+| `413` | Uploaded file is larger than 5 MB |
 | `429` | Too many login or estimate attempts |
 
 ---
@@ -206,6 +226,7 @@ Base URL: `http://localhost:5000`. Protected routes need the header `Authorizati
 
 Sprint 2 (PB-02, PB-03, PB-04): see [`docs/SPRINT2.md`](docs/SPRINT2.md).
 Sprint 3 (PB-05, PB-06, PB-07): see [`docs/SPRINT3.md`](docs/SPRINT3.md).
+Sprint 4 (PB-08, PB-09): see [`docs/SPRINT4.md`](docs/SPRINT4.md).
 
 ### Sprint 1
 
@@ -277,4 +298,4 @@ Then protect `main`:
   - Ahmed As Sadik (backend + API)
   - Syed Mohammad Zubaer Abdullah (frontend & UI/UX)
 
-**Next: Sprint 4 (Week 4).** Agency fleet & dispatch: PB-08 (agency profile & fleet availability) and PB-09 (nearest vehicle allocation). Scrum Master: Maisha Zafri.
+**Next: Sprint 5 (Week 5).** Driver & tracking: PB-10 (driver jobs & transit status), PB-11 (live GPS & ETA), PB-12 (real-time notifications). Scrum Master: Ahmed As Sadik.
