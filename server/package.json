@@ -10,7 +10,7 @@
     "dev": "node --watch src/server.js",
     "db:setup": "node scripts/setupDb.js",
     "db:reset": "node scripts/setupDb.js --reset",
-    "test": "node --test --test-concurrency=1 tests/api.test.js tests/estimate.test.js tests/booking.test.js"
+    "test": "node --test --test-concurrency=1 tests/api.test.js tests/estimate.test.js tests/booking.test.js tests/fleet.test.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",

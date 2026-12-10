@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
-import { api } from '../api';
+import { api, getNotifications } from '../api';
 import { API_URL } from '../config';
 import { Button, ErrorBox } from '../components/ui';
 import { colors } from '../theme';
@@ -16,12 +16,21 @@ export default function HomeScreen({ session, onLogout, onStartEstimate, onMyBoo
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
 
+  const [updates, setUpdates] = useState([]);
+
+  // Refreshes every 5 seconds, so a driver sees a newly assigned job (Sprint 4) without reloading.
   useEffect(() => {
     const path = ENDPOINT[user.role];
-    if (!path) return;
-    api(path, { token })
-      .then(setData)
-      .catch((err) => (err.status === 401 ? onLogout() : setError(err.message)));
+    if (!path) return undefined;
+    const load = () => {
+      api(path, { token })
+        .then(setData)
+        .catch((err) => (err.status === 401 ? onLogout() : setError(err.message)));
+      if (user.role === 'driver') getNotifications(token).then((n) => setUpdates(n.notifications.slice(0, 3))).catch(() => {});
+    };
+    load();
+    const timer = setInterval(load, 5000);
+    return () => clearInterval(timer);
   }, [user.role, token, onLogout]);
 
   const firstName = user.fullName.split(' ')[0];
@@ -38,7 +47,7 @@ export default function HomeScreen({ session, onLogout, onStartEstimate, onMyBoo
       <ErrorBox message={error} />
 
       {user.role === 'customer' && <CustomerHome data={data} onStartEstimate={onStartEstimate} onMyBookings={onMyBookings} />}
-      {user.role === 'driver' && <DriverHome data={data} />}
+      {user.role === 'driver' && <DriverHome data={data} updates={updates} />}
       {(user.role === 'agency_staff' || user.role === 'admin') && (
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Use the web dashboard</Text>
@@ -76,22 +85,36 @@ function CustomerHome({ data, onStartEstimate, onMyBookings }) {
 }
 
 // Screen D1 - Driver assigned jobs
-function DriverHome({ data }) {
+function DriverHome({ data, updates }) {
   if (!data) return <ActivityIndicator color={colors.blue} style={{ marginVertical: 24 }} />;
   return (
-    <View style={styles.card}>
-      <Text style={styles.cardTitle}>My jobs</Text>
-      {data.jobs.length === 0 ? (
-        <Text style={styles.cardText}>No jobs assigned yet. Agencies start assigning jobs in Sprint 4.</Text>
-      ) : (
-        data.jobs.map((j) => (
-          <View key={j.id} style={styles.job}>
-            <Text style={styles.jobRoute}>{j.pickup} → {j.dropoff}</Text>
-            <Text style={styles.cardText}>{new Date(j.moveDate).toLocaleString()} · {j.status}</Text>
-          </View>
-        ))
+    <>
+      {updates.length > 0 && (
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>Updates</Text>
+          {updates.map((n) => (
+            <View key={n.id} style={styles.job}>
+              <Text style={[styles.jobRoute, !n.isRead && { color: colors.blue }]}>{n.title}</Text>
+              <Text style={styles.cardText}>{n.message}</Text>
+            </View>
+          ))}
+        </View>
       )}
-    </View>
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>My jobs</Text>
+        {data.jobs.length === 0 ? (
+          <Text style={styles.cardText}>No jobs assigned yet. Your agency assigns jobs from its dashboard.</Text>
+        ) : (
+          data.jobs.map((j) => (
+            <View key={j.id} style={styles.job}>
+              <Text style={styles.jobRoute}>{j.bookingNo} · {j.moveDate} at {j.moveTime}</Text>
+              <Text style={styles.cardText}>{j.pickup} → {j.dropoff}</Text>
+              <Text style={styles.cardText}>Truck {j.vehiclePlate} · {j.crewSize} packers · Customer {j.customer.phone}</Text>
+            </View>
+          ))
+        )}
+      </View>
+    </>
   );
 }
 

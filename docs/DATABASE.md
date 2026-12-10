@@ -176,6 +176,14 @@ erDiagram
 - **`payments`:** `card_last4` and `failure_reason`. Each payment attempt is one row, so failed attempts are kept.
 - **`notifications`:** `booking_id` links each update to its booking.
 
+## Sprint 4 changes
+
+- **`agencies`:** `crew_available` (packers on hand, 0–200). `trade_licence_url` now points to the uploaded document.
+- **`agency_documents`** (new table): uploaded trade licences (`file_name`, `mime_type`, `size_bytes`, `data` bytea, `uploaded_by`, `uploaded_at`). PDF/JPG/PNG up to 5 MB. Uploading does not change the verification status; the admin verifies in Sprint 6.
+- **`vehicles`:** `current_lat`, `current_lng`, `location_updated_at` (last known truck position, used for nearest-vehicle ranking; drivers send live GPS in Sprint 5) and `updated_at`.
+- **`bookings`:** `assigned_at`. `vehicle_id` and `driver_id` are now filled in when the agency assigns a truck.
+- The database now has **14 tables**.
+
 ## Commands
 
 | Command (run in `server/`) | What it does |

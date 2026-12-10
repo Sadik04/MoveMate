@@ -5,6 +5,7 @@ const { authenticate, authorize } = require('../middleware/auth');
 const { refund } = require('../services/paymentGateway');
 const { findBooking, toBooking, BOOKING_SELECT, notify, taka } = require('../services/bookings');
 const { UUID_RE } = require('../utils/estimateValidation');
+const { myAgencyId } = require('../services/agency');
 
 const router = express.Router();
 const staffOnly = [authenticate, authorize('agency_staff')];
@@ -13,13 +14,11 @@ const VIEWS = {
   new: "b.agency_response = 'awaiting' AND b.status IN ('pending', 'confirmed')",
   accepted: "b.agency_response = 'accepted' AND b.status NOT IN ('cancelled')",
   declined: "b.agency_response = 'rejected'",
+  // Sprint 4: accepted, settled bookings that still need a truck and driver (screen A3)
+  to_assign: "b.agency_response = 'accepted' AND b.status = 'confirmed' AND b.vehicle_id IS NULL",
   all: 'true',
 };
 
-async function myAgencyId(userId) {
-  const { rows } = await db.query('SELECT agency_id FROM agency_staff WHERE user_id = $1', [userId]);
-  return rows[0]?.agency_id || null;
-}
 
 /** GET /api/agency/requests?view=new|accepted|declined|all */
 router.get('/agency/requests', staffOnly, async (req, res) => {
@@ -33,6 +32,7 @@ router.get('/agency/requests', staffOnly, async (req, res) => {
       `SELECT count(*) FILTER (WHERE ${VIEWS.new}) AS new,
               count(*) FILTER (WHERE ${VIEWS.accepted}) AS accepted,
               count(*) FILTER (WHERE ${VIEWS.declined}) AS declined,
+              count(*) FILTER (WHERE ${VIEWS.to_assign}) AS to_assign,
               count(*) AS "all"
          FROM bookings b WHERE b.agency_id = $1`,
       [agencyId],
@@ -41,7 +41,10 @@ router.get('/agency/requests', staffOnly, async (req, res) => {
   const c = counts.rows[0];
   res.json({
     view,
-    counts: { new: Number(c.new), accepted: Number(c.accepted), declined: Number(c.declined), all: Number(c.all) },
+    counts: {
+      new: Number(c.new), accepted: Number(c.accepted), declined: Number(c.declined),
+      to_assign: Number(c.to_assign), all: Number(c.all),
+    },
     requests: list.rows.map(toBooking),
     serverTime: new Date().toISOString(),
   });

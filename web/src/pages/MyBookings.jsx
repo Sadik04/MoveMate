@@ -99,7 +99,13 @@ export default function MyBookings({ token, onStartEstimate }) {
               </div>
             </div>
             {b.stage === 'declined' && <div className="alert">Declined: {b.rejectReason}</div>}
-            {b.stage === 'accepted' && <p className="ok-note">The mover accepted. A truck and driver are assigned before moving day (Sprint 4).</p>}
+            {b.stage === 'accepted' && !b.assignment && <p className="ok-note">The mover accepted. A truck and driver will be assigned before moving day.</p>}
+            {b.assignment && (
+              <div className="assigned">
+                <strong>Truck {b.assignment.vehicle.plateNo}</strong> ({b.assignment.vehicle.label})
+                {b.assignment.driver && <> · Driver <strong>{b.assignment.driver.name}</strong> · {b.assignment.driver.phone}</>}
+              </div>
+            )}
             {b.stage === 'awaiting_payment' && (
               <button type="button" className="btn btn-primary" onClick={() => setPaying(b)}>
                 Pay {taka(b.advanceAmount)} advance to confirm

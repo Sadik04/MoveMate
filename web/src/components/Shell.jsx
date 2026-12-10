@@ -3,7 +3,7 @@
 // Items with a `view` are clickable; the others show the sprint they arrive in.
 const NAV = {
   admin: [{ label: 'Overview', view: 'home' }, { label: 'Verification', tag: 'Sprint 6' }, { label: 'Users', tag: 'Sprint 6' }, { label: 'Reports', tag: 'Sprint 6' }],
-  agency_staff: [{ label: 'Dashboard', view: 'home' }, { label: 'Requests', view: 'requests' }, { label: 'Assign', tag: 'Sprint 4' }, { label: 'Fleet & Crew', tag: 'Sprint 4' }, { label: 'Profile', tag: 'Sprint 4' }],
+  agency_staff: [{ label: 'Dashboard', view: 'home' }, { label: 'Requests', view: 'requests' }, { label: 'Assign', view: 'assign' }, { label: 'Fleet & Crew', view: 'fleet' }, { label: 'Profile', view: 'profile' }],
   customer: [{ label: 'Home', view: 'home' }, { label: 'New estimate', view: 'estimate' }, { label: 'My bookings', view: 'bookings' }, { label: 'Track', tag: 'Sprint 5' }],
   driver: [{ label: 'My jobs', view: 'home' }, { label: 'Navigation', tag: 'Sprint 5' }, { label: 'Status', tag: 'Sprint 5' }],
 };
@@ -38,7 +38,7 @@ export default function Shell({ user, onLogout, activeView = 'home', onNavigate,
             );
           })}
         </nav>
-        <div className="sidebar-foot">Sprint 3 build</div>
+        <div className="sidebar-foot">Sprint 4 build</div>
       </aside>
 
       <div className="main">

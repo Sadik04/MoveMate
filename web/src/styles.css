@@ -315,3 +315,37 @@ button.nav-item:hover:not(.active) { background: #16295a; }
   .book-summary, .methods, .booking-facts { grid-template-columns: 1fr; }
   .booking-top { flex-direction: column; }
 }
+
+/* =====================  Sprint 4: assign, fleet, profile  ===================== */
+.alloc { border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: #fbfcff; display: grid; gap: 10px; }
+.alloc-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.alloc-list { display: grid; gap: 8px; }
+.alloc-list .method { width: 100%; }
+.alloc-main { flex: 1; min-width: 0; }
+.alloc-main strong { display: flex; gap: 8px; align-items: center; }
+.alloc-eta { text-align: right; }
+.alloc-eta strong { display: block; font: 800 16px Poppins, sans-serif; color: var(--blue); }
+.alloc-eta small { display: block; font-size: 11.5px; color: var(--muted); }
+.alloc .field { margin: 0; max-width: 420px; }
+.alloc .btn { justify-self: start; }
+.assigned { background: #ecfdf3; border: 1px solid #bbf7d0; border-radius: 10px; padding: 10px 12px; font-size: 13.5px; color: #166534; }
+
+.status-select { border-radius: 999px; padding: 5px 10px; font: 700 12px Inter, sans-serif; border: 1.5px solid transparent; cursor: pointer; }
+.status-select.ok { background: #dcfce7; color: #166534; }
+.status-select.warn { background: #fef3c7; color: #92400e; }
+.status-select.denied { background: #fee2e2; color: #991b1b; }
+.add-vehicle { display: grid; grid-template-columns: 1.4fr 1.2fr .8fr auto; gap: 12px; align-items: end; }
+.add-vehicle .btn { margin-bottom: 14px; }
+.crew-row { display: flex; gap: 12px; align-items: flex-end; }
+.crew-row .field { flex: 1; }
+.crew-row .btn { margin-bottom: 14px; }
+.upload-btn { display: inline-flex; align-items: center; cursor: pointer; white-space: nowrap; }
+.quick-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.quick { text-align: left; cursor: pointer; font-family: Inter, sans-serif; display: grid; gap: 4px; }
+.quick strong { font-size: 15px; color: var(--ink); }
+.quick span { font-size: 13px; color: var(--muted); }
+.quick:hover { border-color: var(--blue); }
+
+@media (max-width: 860px) {
+  .add-vehicle, .quick-links { grid-template-columns: 1fr; }
+}
