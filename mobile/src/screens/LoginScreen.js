@@ -10,7 +10,7 @@ const DEMO = [
 ];
 
 // Screen C2 - Log in (all roles; the home screen depends on the role)
-export default function LoginScreen({ onBack, onAuthenticated, onRegister }) {
+export default function LoginScreen({ onBack, onAuthenticated, onRegister, notice }) {
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -37,6 +37,7 @@ export default function LoginScreen({ onBack, onAuthenticated, onRegister }) {
       <Text style={styles.h1}>Welcome back</Text>
       <Text style={styles.sub}>Log in to book and track moves</Text>
 
+      {notice ? <View style={styles.notice}><Text style={styles.noticeText}>{notice}</Text></View> : null}
       <ErrorBox message={error} />
       <Field
         label="Email or phone"
@@ -83,6 +84,8 @@ export default function LoginScreen({ onBack, onAuthenticated, onRegister }) {
 
 const styles = StyleSheet.create({
   h1: { fontSize: 26, fontWeight: '800', color: colors.ink },
+  notice: { backgroundColor: '#EEF4FF', borderColor: '#C9D8FF', borderWidth: 1, borderRadius: 10, padding: 12, marginBottom: 14 },
+  noticeText: { color: '#1E3A8A', fontSize: 14 },
   sub: { fontSize: 14, color: colors.muted, marginTop: 4, marginBottom: 22 },
   forgot: { textAlign: 'right', color: colors.blue, fontWeight: '600', fontSize: 13, marginBottom: 6 },
   switch: { marginTop: 18, alignItems: 'center' },

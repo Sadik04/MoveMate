@@ -39,3 +39,9 @@ export const login = (identifier, password) =>
 export const register = (form) => api('/api/auth/register', { method: 'POST', body: form });
 
 export const getMe = (token) => api('/api/auth/me', { token });
+
+// ---- Sprint 2: estimate & matching ----
+export const getCatalog = () => api('/api/catalog');
+export const createEstimate = (details, token) => api('/api/estimates', { method: 'POST', body: details, token });
+export const getAgencies = (estimateId, date, sort = 'best') =>
+  api(`/api/estimates/${estimateId}/agencies?date=${encodeURIComponent(date)}&sort=${sort}`);

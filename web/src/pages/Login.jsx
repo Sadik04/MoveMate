@@ -9,7 +9,7 @@ const DEMO = [
   ['Driver', 'driver@movemate.com', 'Driver@1234'],
 ];
 
-export default function Login({ onAuthenticated, onShowRegister }) {
+export default function Login({ onAuthenticated, onShowRegister, notice, onShowEstimate, estimateLabel }) {
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -37,6 +37,7 @@ export default function Login({ onAuthenticated, onShowRegister }) {
         <h1>Welcome back</h1>
         <p className="muted">Log in to manage moves, requests and your fleet.</p>
 
+        {notice && <div className="notice" role="status">{notice}</div>}
         {error && <div className="alert" role="alert">{error}</div>}
 
         <label className="field">
@@ -74,6 +75,10 @@ export default function Login({ onAuthenticated, onShowRegister }) {
 
         <button type="submit" className="btn btn-primary btn-block" disabled={busy}>
           {busy ? 'Logging in…' : 'Log in'}
+        </button>
+
+        <button type="button" className="btn btn-orange btn-block" onClick={onShowEstimate}>
+          {estimateLabel} <span className="btn-sub">· no account needed</span>
         </button>
 
         <p className="switch">

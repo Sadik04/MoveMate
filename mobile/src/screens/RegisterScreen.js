@@ -10,7 +10,7 @@ const ROLES = [
   ['driver', 'Driver / packer', 'Get jobs, update status'],
 ];
 
-export default function RegisterScreen({ onBack, onAuthenticated, onLogin }) {
+export default function RegisterScreen({ onBack, onAuthenticated, onLogin, notice }) {
   const [form, setForm] = useState({ role: 'customer', fullName: '', email: '', phone: '', licenseNo: '', password: '' });
   const [error, setError] = useState('');
   const [fields, setFields] = useState({});
@@ -36,6 +36,7 @@ export default function RegisterScreen({ onBack, onAuthenticated, onLogin }) {
   return (
     <View>
       <BackHeader title="Create account" onBack={onBack} />
+      {notice ? <Text style={styles.notice}>{notice}</Text> : null}
       <ErrorBox message={error} />
 
       <Text style={styles.label}>I am a…</Text>
@@ -75,6 +76,7 @@ export default function RegisterScreen({ onBack, onAuthenticated, onLogin }) {
 
 const styles = StyleSheet.create({
   label: { fontSize: 13, fontWeight: '600', color: colors.muted, marginBottom: 8 },
+  notice: { backgroundColor: '#EEF4FF', color: '#1E3A8A', borderRadius: 10, padding: 12, marginBottom: 14, fontSize: 14, overflow: 'hidden' },
   roles: { flexDirection: 'row', gap: 10, marginBottom: 18 },
   role: { flex: 1, borderWidth: 1.5, borderColor: colors.line, borderRadius: 12, padding: 12 },
   roleSelected: { borderColor: colors.blue, backgroundColor: '#F2F6FF' },
