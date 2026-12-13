@@ -31,6 +31,27 @@ export default function AgencyHome({ token, onNavigate }) {
         </p>
       </div>
       {error && <div className="alert">{error.message}</div>}
+      {data?.readiness && !data.readiness.ready && (
+        <section className="card readiness" aria-label="Getting listed">
+          <div className="card-head">
+            <div>
+              <h3>Get listed for customers</h3>
+              <p className="muted small">Customers can only find and book you when all of these are done.</p>
+            </div>
+          </div>
+          <ul>
+            {data.readiness.steps.map((s) => (
+              <li key={s.key} className={s.done ? 'done' : ''}>
+                <span className="tick" aria-hidden="true">{s.done ? '✓' : '!'}</span>
+                <div><strong>{s.label}</strong>{!s.done && <small>{s.hint}</small>}</div>
+                {!s.done && s.key === 'baseArea' && <button type="button" className="link-btn" onClick={() => onNavigate('profile')}>Open Profile</button>}
+                {!s.done && (s.key === 'vehicles' || s.key === 'drivers') && <button type="button" className="link-btn" onClick={() => onNavigate('fleet')}>Open Fleet &amp; Crew</button>}
+                {!s.done && s.key === 'verified' && <button type="button" className="link-btn" onClick={() => onNavigate('profile')}>Upload licence</button>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <div className="stats">
         <Stat label="New requests" value={data ? data.requests.pending : '…'} />
         <Stat label="Active jobs" value={data ? data.requests.active : '…'} tone="orange" />

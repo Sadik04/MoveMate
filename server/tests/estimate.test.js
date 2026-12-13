@@ -42,13 +42,21 @@ async function estimate(overrides = {}, token) {
   return r;
 }
 
+// Fast Move Co. is the demo's unverified agency. An admin may have approved it on this
+// database, so the tests set it to pending themselves and restore it afterwards.
+const FAST_MOVE = '00000000-0000-4000-8000-000000000107';
+let fastMoveStatus;
+
 before(async () => {
   server = app.listen(0);
   await new Promise((resolve) => server.once('listening', resolve));
   base = `http://127.0.0.1:${server.address().port}`;
+  fastMoveStatus = (await db.query('SELECT verification_status FROM agencies WHERE id = $1', [FAST_MOVE])).rows[0]?.verification_status;
+  await db.query("UPDATE agencies SET verification_status = 'pending' WHERE id = $1", [FAST_MOVE]);
 });
 
 after(async () => {
+  if (fastMoveStatus) await db.query('UPDATE agencies SET verification_status = $2::verification_status WHERE id = $1', [FAST_MOVE, fastMoveStatus]);
   if (createdEstimates.length) {
     await db.query('DELETE FROM bookings WHERE estimate_id = ANY($1::uuid[])', [createdEstimates]);
     await db.query('DELETE FROM estimates WHERE id = ANY($1::uuid[])', [createdEstimates]);

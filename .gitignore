@@ -11,3 +11,6 @@ Thumbs.db
 # Firebase service-account keys (Sprint 5) - private, never commit
 firebase-service-account*.json
 *-firebase-adminsdk-*.json
+
+# Built web app (made by "npm run build" / Render)
+web/dist/

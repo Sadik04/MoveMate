@@ -1,5 +1,6 @@
 const express = require('express');
 const bcrypt = require('bcryptjs');
+const { areaById } = require('../data/catalog');
 const db = require('../db');
 const { authenticate } = require('../middleware/auth');
 const { rateLimit } = require('../middleware/rateLimit');
@@ -52,9 +53,11 @@ router.post('/register', authLimiter, async (req, res) => {
         await client.query('INSERT INTO drivers (user_id, license_no) VALUES ($1, $2)', [created.id, data.licenseNo]);
       }
       if (data.role === 'agency_staff') {
+        const area = data.baseArea ? areaById.get(data.baseArea) : null;
         const agency = await client.query(
-          'INSERT INTO agencies (name, phone) VALUES ($1, $2) RETURNING id',
-          [data.agencyName, data.phone],
+          `INSERT INTO agencies (name, phone, base_area, base_lat, base_lng, address)
+           VALUES ($1, $2, $3, $4, $5, $6) RETURNING id`,
+          [data.agencyName, data.phone, area?.id || null, area?.lat ?? null, area?.lng ?? null, area ? `${area.name}, Dhaka` : null],
         );
         await client.query(
           'INSERT INTO agency_staff (user_id, agency_id) VALUES ($1, $2)',

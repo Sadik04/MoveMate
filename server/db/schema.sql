@@ -375,3 +375,36 @@ ALTER TABLE tracking_sessions
   ADD COLUMN IF NOT EXISTS speed_kmh      numeric(5,1) CHECK (speed_kmh >= 0),
   ADD COLUMN IF NOT EXISTS accuracy_m     integer CHECK (accuracy_m >= 0),
   ADD COLUMN IF NOT EXISTS gps_source     varchar(10);    -- device | demo
+
+-- =====================================================================
+-- Sprint 6 upgrade: invoices & reviews, admin verification, users & reports.
+-- Safe on new and existing databases.
+-- =====================================================================
+-- Two decimals so one new review visibly moves the average (4.80 → 4.81).
+ALTER TABLE agencies ALTER COLUMN rating TYPE numeric(3,2);
+ALTER TABLE agencies
+  ADD COLUMN IF NOT EXISTS verification_note text,          -- reason shown when rejected
+  ADD COLUMN IF NOT EXISTS verified_at       timestamptz,
+  ADD COLUMN IF NOT EXISTS verified_by       uuid REFERENCES users (id) ON DELETE SET NULL;
+ALTER TABLE drivers
+  ADD COLUMN IF NOT EXISTS verification_note text,
+  ADD COLUMN IF NOT EXISTS verified_at       timestamptz,
+  ADD COLUMN IF NOT EXISTS verified_by       uuid REFERENCES users (id) ON DELETE SET NULL;
+ALTER TABLE users
+  ADD COLUMN IF NOT EXISTS suspended_reason text,
+  ADD COLUMN IF NOT EXISTS suspended_at     timestamptz;
+
+CREATE INDEX IF NOT EXISTS idx_reviews_agency ON reviews (agency_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_bookings_created ON bookings (created_at);
+
+-- Every admin decision is recorded (who, what, why, when).
+CREATE TABLE IF NOT EXISTS admin_actions (
+  id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  admin_id    uuid REFERENCES users (id) ON DELETE SET NULL,
+  action      varchar(30) NOT NULL,   -- approve_agency, reject_agency, approve_driver, reject_driver, suspend_user, reactivate_user
+  target_type varchar(10) NOT NULL CHECK (target_type IN ('agency', 'driver', 'user')),
+  target_id   uuid NOT NULL,
+  reason      text,
+  created_at  timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_admin_actions_target ON admin_actions (target_type, target_id);

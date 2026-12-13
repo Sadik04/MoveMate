@@ -16,7 +16,8 @@ const BOOKING_SELECT = `
          av.plate_no AS assigned_plate, av.type AS assigned_type, av.capacity_m3 AS assigned_capacity,
          du.full_name AS driver_name, du.phone AS driver_phone,
          inv.invoice_no, inv.total AS invoice_total, inv.advance_paid AS invoice_advance,
-         inv.balance_due AS invoice_balance, inv.issued_at AS invoice_issued_at
+         inv.balance_due AS invoice_balance, inv.issued_at AS invoice_issued_at,
+         rv.rating AS review_rating, rv.comment AS review_comment, rv.created_at AS review_at
     FROM bookings b
     JOIN agencies a ON a.id = b.agency_id
     JOIN users u ON u.id = b.customer_id
@@ -26,7 +27,8 @@ const BOOKING_SELECT = `
     ) p ON true
     LEFT JOIN vehicles av ON av.id = b.vehicle_id
     LEFT JOIN users du ON du.id = b.driver_id
-    LEFT JOIN invoices inv ON inv.booking_id = b.id`;
+    LEFT JOIN invoices inv ON inv.booking_id = b.id
+    LEFT JOIN reviews rv ON rv.booking_id = b.id`;
 
 // Sprint 5: the four transit steps the driver taps through (screen D4).
 const TRANSIT_STEPS = ['dispatched', 'arrived_at_pickup', 'in_transit', 'completed'];
@@ -98,6 +100,9 @@ function toBooking(row) {
       invoiceNo: row.invoice_no, total: Number(row.invoice_total), advancePaid: Number(row.invoice_advance),
       balanceDue: Number(row.invoice_balance), issuedAt: row.invoice_issued_at,
     } : null,
+    // Sprint 6: the customer's rating of the agency (one per booking)
+    review: row.review_rating ? { rating: row.review_rating, comment: row.review_comment, createdAt: row.review_at } : null,
+    canReview: row.status === 'completed' && !row.review_rating,
     createdAt: row.created_at,
     respondedAt: row.responded_at,
   };

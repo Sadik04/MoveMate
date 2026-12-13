@@ -458,3 +458,89 @@ button.nav-item:hover:not(.active) { background: #16295a; }
 .gps-facts span { font: 600 12px Inter, sans-serif; background: #f1f5f9; border-radius: 999px; padding: 3px 9px; color: #334155; }
 .warn-note { margin: 6px 0 0; font-size: 12.5px; color: #92400e; background: #fef3c7; border-radius: 8px; padding: 6px 8px; }
 .map-lines .route.road { stroke: var(--blue); stroke-width: 5; opacity: .9; stroke-linejoin: round; }
+
+/* =====================  Sprint 6: invoice & rating, admin  ===================== */
+.stars { display: inline-flex; gap: 2px; line-height: 1; color: #CBD5E1; }
+.stars .on { color: #F59E0B; }
+.stars.edit { align-items: center; gap: 4px; margin: 6px 0 12px; }
+.stars.edit button { background: none; border: 0; padding: 2px; font-size: inherit; line-height: 1; color: #CBD5E1; cursor: pointer; transition: transform .1s; }
+.stars.edit button.on { color: #F59E0B; }
+.stars.edit button:hover { transform: scale(1.12); }
+.stars.edit small { font-size: 13px; color: var(--muted, #64748b); margin-left: 6px; font-weight: 600; }
+.invoice-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); gap: 16px; align-items: start; }
+.invoice { display: grid; gap: 16px; }
+.inv-parties { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.inv-parties div, .inv-move div { display: grid; gap: 2px; }
+.inv-parties small { color: var(--muted, #64748b); }
+.inv-move { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; background: #F4F7FD; border-radius: 12px; padding: 12px 14px; }
+.inv-move span { font-size: 12px; color: var(--muted, #64748b); }
+.table .num, .table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.inv-totals { display: grid; gap: 6px; justify-self: end; min-width: 300px; }
+.inv-totals div { display: flex; justify-content: space-between; gap: 24px; font-variant-numeric: tabular-nums; }
+.inv-totals .paid { color: #166534; }
+.inv-totals .balance { background: #ECFDF3; color: #166534; border-radius: 10px; padding: 10px 12px; font-size: 17px; }
+.inv-totals .balance.due { background: #FFF7ED; color: #C2410C; }
+.review-card form { display: grid; }
+.review-card textarea { width: 100%; resize: vertical; font: inherit; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px; }
+.review-text { font-style: italic; color: #334155; }
+.review-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.review-list li { display: grid; grid-template-columns: auto auto 1fr; gap: 4px 10px; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+.review-list p { grid-column: 1 / -1; margin: 2px 0 0; color: #334155; }
+.invoice-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.invoice-row .ok-note { margin: 0; }
+
+.stat-link { background: none; border: 0; padding: 0; text-align: left; cursor: pointer; font: inherit; }
+.stat-link .stat { height: 100%; }
+.role-counts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.role-counts div { display: grid; gap: 2px; background: #F4F7FD; border-radius: 12px; padding: 12px; }
+.role-counts strong { font: 800 22px Poppins, sans-serif; color: var(--ink); }
+.role-counts span { font-size: 12.5px; color: var(--muted, #64748b); }
+.filters { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+.filters .field { margin: 0; }
+.filters .grow { flex: 1; min-width: 220px; }
+.docs { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.inline-form { display: inline-flex; gap: 6px; align-items: center; }
+.inline-form input { height: 34px; border: 1.5px solid var(--line); border-radius: 8px; padding: 0 8px; width: 150px; }
+.report-top { display: grid; grid-template-columns: 280px 1fr; gap: 16px; align-items: stretch; }
+.report-top .stats { grid-template-columns: repeat(3, 1fr); align-content: stretch; }
+.gauge-card { display: grid; justify-items: center; gap: 4px; }
+.gauge { width: 220px; }
+.gauge .track { fill: none; stroke: #E2E8F0; stroke-width: 16; stroke-linecap: round; }
+.gauge .value { fill: none; stroke: var(--green); stroke-width: 16; stroke-linecap: round; }
+.gauge-num { font: 800 30px Poppins, sans-serif; fill: var(--ink); }
+.barchart { position: relative; }
+.chart-toggle { display: block; margin: -4px 0 6px auto; }
+.chart-wrap { position: relative; }
+.chart-wrap svg { width: 100%; height: auto; display: block; }
+.chart-wrap .grid { stroke: #EEF1F6; stroke-width: 1; }
+.chart-wrap .baseline { stroke: #CBD5E1; stroke-width: 1; }
+.chart-wrap .axis, .gauge .axis { font: 500 11px Inter, sans-serif; fill: #64748B; }
+.chart-wrap .bar { fill: var(--blue); transition: opacity .15s; }
+.chart-wrap svg:hover .bar { opacity: .55; }
+.chart-wrap svg:hover .bar.on { opacity: 1; }
+.chart-tip { position: absolute; top: 0; transform: translate(-50%, -100%); background: #0F172A; color: #fff; border-radius: 8px; padding: 6px 9px; font-size: 12px; display: grid; gap: 1px; pointer-events: none; white-space: nowrap; }
+.chart-tip span { color: #CBD5E1; }
+.table.compact td, .table.compact th { padding: 6px 8px; }
+
+@media (max-width: 960px) {
+  .invoice-grid, .report-top { grid-template-columns: 1fr; }
+  .inv-move, .role-counts { grid-template-columns: 1fr 1fr; }
+}
+@media print {
+  .sidebar, .topbar, .review-card, .actions, .toast { display: none !important; }
+  .invoice-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== Agency onboarding: readiness checklist, add driver ===== */
+.readiness { border-color: #FBBF24; box-shadow: 0 0 0 3px rgba(251, 191, 36, .15); }
+.readiness ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.readiness li { display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: center; }
+.readiness li div { display: grid; }
+.readiness li small { color: var(--muted, #64748b); }
+.readiness .tick { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: #FEF3C7; color: #92400E; }
+.readiness li.done .tick { background: #DCFCE7; color: #166534; }
+.readiness li.done strong { color: #166534; }
+.driver-row { display: grid !important; grid-template-columns: 1fr auto; }
+.driver-row .status { grid-row: 1 / span 2; grid-column: 2; align-self: center; }
+.add-driver { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; display: grid; }
+.demo-more { display: block; margin-top: 8px; line-height: 1.5; } .demo-more code { font-size: 11.5px; }

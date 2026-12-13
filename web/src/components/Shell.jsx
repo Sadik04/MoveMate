@@ -5,7 +5,7 @@ import { useLive, useLiveRefresh } from './live/LiveContext.jsx';
 
 // Items with a `view` are clickable; the others show the sprint they arrive in.
 const NAV = {
-  admin: [{ label: 'Overview', view: 'home' }, { label: 'Verification', tag: 'Sprint 6' }, { label: 'Users', tag: 'Sprint 6' }, { label: 'Reports', tag: 'Sprint 6' }, { label: 'Notifications', view: 'notifications' }],
+  admin: [{ label: 'Overview', view: 'home' }, { label: 'Verification', view: 'verify' }, { label: 'Users', view: 'users' }, { label: 'Reports', view: 'reports' }, { label: 'Notifications', view: 'notifications' }],
   agency_staff: [{ label: 'Dashboard', view: 'home' }, { label: 'Requests', view: 'requests' }, { label: 'Assign', view: 'assign' }, { label: 'Fleet & Crew', view: 'fleet' }, { label: 'Profile', view: 'profile' }, { label: 'Notifications', view: 'notifications' }],
   customer: [{ label: 'Home', view: 'home' }, { label: 'New estimate', view: 'estimate' }, { label: 'My bookings', view: 'bookings' }, { label: 'Track', view: 'track' }, { label: 'Notifications', view: 'notifications' }],
   driver: [{ label: 'My jobs', view: 'home' }, { label: 'Active job', view: 'job' }, { label: 'Notifications', view: 'notifications' }],
@@ -57,7 +57,7 @@ export default function Shell({ user, token, onLogout, activeView = 'home', onNa
             );
           })}
         </nav>
-        <div className="sidebar-foot">Sprint 5 build</div>
+        <div className="sidebar-foot">Release 1.0 · Sprint 6</div>
       </aside>
 
       <div className="main">

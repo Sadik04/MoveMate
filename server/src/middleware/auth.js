@@ -22,6 +22,11 @@ async function authenticate(req, res, next) {
     return res.status(401).json({ error: 'Unauthorized', message });
   }
 
+  if (payload.purpose || payload.aud) {
+    // A download-link token is not a login.
+    return res.status(401).json({ error: 'Unauthorized', message: 'Invalid login token. Please log in again.' });
+  }
+
   const { rows } = await db.query(
     'SELECT id, full_name, email, phone, role, is_active, created_at FROM users WHERE id = $1',
     [payload.sub],

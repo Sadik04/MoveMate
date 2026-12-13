@@ -7,9 +7,10 @@ export default function AgencyList({ result, sort, onSort, loading, onBack, onSe
   const agencies = result?.agencies || [];
   const ex = result?.excluded;
   const hidden = ex ? [
-    ex.unverified && `${ex.unverified} unverified`,
+    ex.unverified && `${ex.unverified} not verified yet`,
+    ex.notReady && `${ex.notReady} still setting up (no base area or driver)`,
     ex.noFreeVehicle && `${ex.noFreeVehicle} without a suitable free truck`,
-    ex.outOfArea && `${ex.outOfArea} outside the service area`,
+    ex.outOfArea && `${ex.outOfArea} more than 25 km from your pickup`,
   ].filter(Boolean) : [];
 
   return (

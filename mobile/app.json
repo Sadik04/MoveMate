@@ -2,12 +2,27 @@
   "expo": {
     "name": "MoveMate",
     "slug": "movemate",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "ios": { "supportsTablet": true },
-    "android": { "package": "com.movemate.app" },
-    "web": { "favicon": "./assets/icon.png" }
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.movemate.app",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "MoveMate shares your location with the customer while you drive a move."
+      }
+    },
+    "android": {
+      "package": "com.movemate.app",
+      "versionCode": 1,
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/icon.png"
+    }
   }
 }

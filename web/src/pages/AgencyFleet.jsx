@@ -1,8 +1,73 @@
 import { useCallback, useEffect, useState } from 'react';
-import { addVehicle, getFleet, setCrew, setVehicleStatus } from '../api.js';
+import { addDriver, addVehicle, getFleet, setCrew, setVehicleStatus } from '../api.js';
 import { prettyDate } from '../format.js';
 
 // Screen A4 - Fleet & crew (PB-08). Status changes reach customer matching immediately.
+const DRIVER_STATUS = { verified: ['Verified', 'ok'], pending: ['Waiting for MoveMate', 'warn'], rejected: ['Rejected', 'denied'] };
+
+/** Add a driver: create their login, or link a driver who already signed up (by email). */
+function AddDriver({ token, onAdded }) {
+  const EMPTY = { fullName: '', email: '', phone: '', licenseNo: '', password: '' };
+  const [mode, setMode] = useState(null); // null | 'new' | 'existing'
+  const [form, setForm] = useState(EMPTY);
+  const [fields, setFields] = useState({});
+  const [error, setError] = useState('');
+  const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
+
+  async function submit(e) {
+    e.preventDefault();
+    setFields({});
+    setError('');
+    try {
+      const body = mode === 'existing' ? { email: form.email } : form;
+      const r = await addDriver(body, token);
+      onAdded(r.linked ? `${r.driver.name} joined your team.` : `${r.driver.name} was added. MoveMate will verify the licence before they can take jobs.`);
+      setForm(EMPTY);
+      setMode(null);
+    } catch (err) {
+      setFields(err.fields || {});
+      setError(err.message);
+    }
+  }
+
+  if (!mode) {
+    return (
+      <div className="actions">
+        <button type="button" className="btn btn-secondary" onClick={() => setMode('new')}>+ New driver</button>
+        <button type="button" className="link-btn" onClick={() => setMode('existing')}>Driver already has an account?</button>
+      </div>
+    );
+  }
+  const input = (k, label, props = {}) => (
+    <label className="field">
+      <span>{label}</span>
+      <input value={form[k]} onChange={set(k)} aria-invalid={Boolean(fields[k])} {...props} />
+      {fields[k] && <small className="field-error">{fields[k]}</small>}
+    </label>
+  );
+  return (
+    <form className="add-driver" onSubmit={submit} noValidate>
+      {error && <div className="alert">{error}</div>}
+      {mode === 'new' && input('fullName', 'Full name', { placeholder: 'Rafiq Islam' })}
+      {input('email', mode === 'existing' ? "Driver's account email" : 'Email (their login)', { type: 'email', placeholder: 'driver@example.com' })}
+      {mode === 'new' && (
+        <>
+          <div className="two-col">
+            {input('phone', 'Phone', { type: 'tel', placeholder: '018XXXXXXXX' })}
+            {input('licenseNo', 'Driving licence no.', { placeholder: 'DHA-DL-2026-0001' })}
+          </div>
+          {input('password', 'Temporary password', { type: 'text', placeholder: 'At least 8 characters, letters and numbers' })}
+          <p className="muted small">Give the driver their email and this password; they log in on the MoveMate app.</p>
+        </>
+      )}
+      <div className="actions">
+        <button type="submit" className="btn btn-primary">{mode === 'existing' ? 'Add to my team' : 'Add driver'}</button>
+        <button type="button" className="btn btn-ghost" onClick={() => setMode(null)}>Cancel</button>
+      </div>
+    </form>
+  );
+}
+
 const STATUS = { available: ['Available', 'ok'], on_job: ['On job', 'warn'], maintenance: ['Maintenance', 'denied'] };
 
 export default function AgencyFleet({ token }) {
@@ -133,10 +198,15 @@ export default function AgencyFleet({ token }) {
           <div className="card-head"><h3>Drivers</h3></div>
           <ul className="updates">
             {data.drivers.map((d) => (
-              <li key={d.id}><strong>{d.name}</strong><span>{d.licenseNo} · {d.phone}</span></li>
+              <li key={d.id} className="driver-row">
+                <strong>{d.name}</strong>
+                <span>{d.licenseNo}{d.phone ? ` · ${d.phone}` : ''}</span>
+                <span className={`status ${DRIVER_STATUS[d.verificationStatus][1]}`}>{DRIVER_STATUS[d.verificationStatus][0]}</span>
+              </li>
             ))}
-            {data.drivers.length === 0 && <li>No drivers linked yet.</li>}
+            {data.drivers.length === 0 && <li>No drivers yet. Add one below.</li>}
           </ul>
+          <AddDriver token={token} onAdded={(msg) => { flash(msg); load(); }} />
         </section>
       </div>
     </>

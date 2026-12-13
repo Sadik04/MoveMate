@@ -8,7 +8,7 @@ import Stepper from '../components/Stepper';
 import { useLiveRefresh } from '../live/LiveContext';
 
 // My Bookings + updates from the agency and driver, delivered live (Sprint 5).
-export default function MyBookingsScreen({ session, banner, onBack, onPay, onNewEstimate, onTrack }) {
+export default function MyBookingsScreen({ session, banner, onBack, onPay, onNewEstimate, onTrack, onInvoice }) {
   const [bookings, setBookings] = useState(null);
   const [notes, setNotes] = useState({ unread: 0, notifications: [] });
   const [error, setError] = useState('');
@@ -78,7 +78,10 @@ export default function MyBookingsScreen({ session, banner, onBack, onPay, onNew
             {b.transit && <Stepper status={b.status} />}
             {b.trackingActive && <Button title="Track live" onPress={() => onTrack(b)} />}
             {b.invoice && (
-              <Text style={styles.invoice}>Invoice {b.invoice.invoiceNo}: total {taka(b.invoice.total)} · paid {taka(b.invoice.advancePaid)} · balance {taka(b.invoice.balanceDue)}</Text>
+              <>
+                <Text style={styles.invoice}>Invoice {b.invoice.invoiceNo}: total {taka(b.invoice.total)} · balance {taka(b.invoice.balanceDue)}{b.review ? ` · rated ★${b.review.rating}` : ''}</Text>
+                <Button title={b.canReview ? 'Invoice & rate the mover' : 'View invoice'} variant={b.canReview ? 'primary' : 'outline'} onPress={() => onInvoice(b)} />
+              </>
             )}
             {b.stage === 'awaiting_payment' && <Button title={`Pay ${taka(b.advanceAmount)} advance`} onPress={() => onPay(b)} />}
           </View>

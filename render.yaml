@@ -1,0 +1,30 @@
+# Render Blueprint (Sprint 6, EN-03): deploys the API and the web dashboard as ONE web service.
+# The server also serves the built web app (web/dist), so the website and /api share one address.
+# Database: your Supabase PostgreSQL (DATABASE_URL). See docs/DEPLOYMENT.md.
+services:
+  - type: web
+    name: movemate
+    runtime: node
+    plan: free
+    region: singapore            # closest Render region to Dhaka
+    autoDeploy: true             # redeploys on every push to main
+    buildCommand: >-
+      cd web && npm install --include=dev && npm run build &&
+      cd ../server && npm install && npm run db:setup
+    startCommand: cd server && node src/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL         # Supabase → Connect → Session pooler URI (with your password)
+        sync: false
+      - key: DATABASE_SSL
+        value: "true"
+      - key: JWT_SECRET           # Render creates a long random secret
+        generateValue: true
+      - key: GOOGLE_MAPS_API_KEY      # optional: server key (Routes API)
+        sync: false
+      - key: GOOGLE_MAPS_BROWSER_KEY  # optional: browser key (Maps JavaScript API), allow https://<your-app>.onrender.com/*
+        sync: false

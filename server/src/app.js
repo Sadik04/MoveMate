@@ -1,3 +1,5 @@
+const path = require('path');
+const fs = require('fs');
 const express = require('express');
 const cors = require('cors');
 const config = require('./config');
@@ -12,10 +14,31 @@ const agencyFleetRoutes = require('./routes/agencyFleet');
 const allocationRoutes = require('./routes/allocation');
 const driverRoutes = require('./routes/driver');
 const mapsRoutes = require('./routes/maps');
+const invoiceRoutes = require('./routes/invoices');
+const adminRoutes = require('./routes/admin');
+const { rateLimit } = require('./middleware/rateLimit');
+const uptime = require('./services/uptime');
 
 const app = express();
 
 app.disable('x-powered-by');
+// Behind a hosting proxy (Render etc.) the real client IP is in X-Forwarded-For.
+if (config.isProduction) app.set('trust proxy', 1);
+
+// Sprint 6 hardening: safe browser defaults on every response (what the "helmet" package would add).
+app.use((req, res, next) => {
+  res.set({
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'DENY',
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
+    'Permissions-Policy': 'camera=(), microphone=(), geolocation=(self)',
+    'Cross-Origin-Opener-Policy': 'same-origin',
+  });
+  if (config.isProduction) res.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains'); // HTTPS only (NFR-03)
+  next();
+});
+// A generous limit per IP for the whole API, so one client cannot flood the server.
+app.use('/api', rateLimit({ windowMs: 60 * 1000, max: Number(process.env.API_RATE_LIMIT) || 600, keyFn: (req) => `api:${req.ip}` }));
 app.use(cors({
   origin(origin, callback) {
     // Mobile apps and tools like Postman send no Origin header.
@@ -47,6 +70,17 @@ app.use('/api', agencyFleetRoutes);
 app.use('/api', allocationRoutes);
 app.use('/api', driverRoutes);
 app.use('/api', mapsRoutes);
+app.use('/api', invoiceRoutes);
+app.use('/api', adminRoutes);
+
+// Sprint 6 deployment: serve the built web app (web/dist) from the same server, so one
+// service runs the whole site. Any non-API path returns index.html (single-page app).
+const webDist = path.resolve(__dirname, '../../web/dist');
+if (fs.existsSync(path.join(webDist, 'index.html'))) {
+  app.use(express.static(webDist, { maxAge: '1h', index: false }));
+  app.get(/^\/(?!api\/).*/, (req, res) => res.sendFile(path.join(webDist, 'index.html')));
+}
+uptime.start();
 
 // 404 for unknown routes
 app.use((req, res) => {

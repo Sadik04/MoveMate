@@ -93,3 +93,36 @@ export const setJobStatus = (id, status, token) => api(`/api/driver/jobs/${id}/s
 export const sendLocation = (id, position, token) => api(`/api/driver/jobs/${id}/location`, { method: 'POST', body: position, token });
 export const getTracking = (id, token) => api(`/api/bookings/${id}/tracking`, { token });
 export const readNotification = (id, token) => api(`/api/notifications/${id}/read`, { method: 'POST', token });
+
+// ---- Sprint 6: invoice & reviews, admin ----
+export const getInvoice = (id, token) => api(`/api/bookings/${id}/invoice`, { token });
+export const postReview = (id, body, token) => api(`/api/bookings/${id}/review`, { method: 'POST', body, token });
+export const getAgencyReviews = (id) => api(`/api/agencies/${id}/reviews`);
+export const getAdminOverview = (token) => api('/api/admin/overview', { token });
+export const getVerifications = (type, status, token) => api(`/api/admin/verifications?type=${type}&status=${status}`, { token });
+export const verify = (type, id, body, token) => api(`/api/admin/${type === 'driver' ? 'drivers' : 'agencies'}/${id}/verify`, { method: 'POST', body, token });
+export const searchUsers = ({ q = '', role = '', status = '' }, token) => api(`/api/admin/users?q=${encodeURIComponent(q)}&role=${role}&status=${status}`, { token });
+export const setUserActive = (id, active, reason, token) => api(`/api/admin/users/${id}`, { method: 'PATCH', body: { active, reason }, token });
+export const getReports = (from, to, token) => api(`/api/admin/reports?from=${from}&to=${to}`, { token });
+
+/** Downloads a file that needs the login token (invoice PDF, CSV report). */
+export async function downloadFile(path, token, fileName, { open = false } = {}) {
+  const win = open ? window.open('', '_blank') : null;
+  const res = await fetch(path, { headers: { Authorization: `Bearer ${token}` } });
+  if (!res.ok) {
+    if (win) win.close();
+    const body = await res.json().catch(() => ({}));
+    throw new ApiError(res.status, { message: body.message || 'The download failed.' });
+  }
+  const url = URL.createObjectURL(await res.blob());
+  if (win) { win.location.href = url; return; }
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = fileName;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+
+export const addDriver = (body, token) => api('/api/agency/drivers', { method: 'POST', body, token });

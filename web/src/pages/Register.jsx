@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { register } from '../api.js';
+import { useEffect, useState } from 'react';
+import { getCatalog, register } from '../api.js';
 import AuthLayout from './AuthLayout.jsx';
 
 const ROLES = [
@@ -8,13 +8,15 @@ const ROLES = [
   ['driver', 'Driver / packer', 'Get jobs and update status'],
 ];
 
-const EMPTY = { fullName: '', email: '', phone: '', password: '', role: 'customer', agencyName: '', licenseNo: '' };
+const EMPTY = { fullName: '', email: '', phone: '', password: '', role: 'customer', agencyName: '', baseArea: '', licenseNo: '' };
 
 export default function Register({ onAuthenticated, onShowLogin, notice }) {
   const [form, setForm] = useState(EMPTY);
   const [error, setError] = useState('');
   const [fields, setFields] = useState({});
   const [busy, setBusy] = useState(false);
+  const [areas, setAreas] = useState([]);
+  useEffect(() => { getCatalog().then((c) => setAreas(c.areas)).catch(() => {}); }, []);
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
@@ -26,6 +28,7 @@ export default function Register({ onAuthenticated, onShowLogin, notice }) {
     const body = { ...form };
     if (!body.phone) delete body.phone;
     if (body.role !== 'agency_staff') delete body.agencyName;
+    if (body.role !== 'agency_staff' || !body.baseArea) delete body.baseArea;
     if (body.role !== 'driver') delete body.licenseNo;
     try {
       onAuthenticated(await register(body));
@@ -75,6 +78,16 @@ export default function Register({ onAuthenticated, onShowLogin, notice }) {
           {field('phone', 'Phone (optional)', { type: 'tel', autoComplete: 'tel', placeholder: '017XXXXXXXX' })}
         </div>
         {form.role === 'agency_staff' && field('agencyName', 'Agency name', { placeholder: 'Shifty Movers Ltd.' })}
+        {form.role === 'agency_staff' && (
+          <label className="field">
+            <span>Where do your trucks start from?</span>
+            <select value={form.baseArea} onChange={(e) => setForm((f) => ({ ...f, baseArea: e.target.value }))} aria-invalid={Boolean(fields.baseArea)}>
+              <option value="">Choose your base area (you can also set it later)</option>
+              {areas.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
+            </select>
+            {fields.baseArea ? <small className="field-error">{fields.baseArea}</small> : <small className="muted">Customers are matched with agencies within 25 km of their pickup.</small>}
+          </label>
+        )}
         {form.role === 'driver' && field('licenseNo', 'Driving licence number', { placeholder: 'DHA-DL-2026-0001' })}
         {field('password', 'Password', { type: 'password', autoComplete: 'new-password', placeholder: 'At least 8 characters, letters and numbers' })}
 

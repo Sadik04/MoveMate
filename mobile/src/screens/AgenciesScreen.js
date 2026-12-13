@@ -23,7 +23,12 @@ export default function AgenciesScreen({ flow, setFlow, session, onBack, onSelec
   }, [flow.estimate.id, flow.moveDate, flow.sort]);
 
   const ex = result?.excluded;
-  const hidden = ex ? [ex.unverified && `${ex.unverified} unverified`, ex.noFreeVehicle && `${ex.noFreeVehicle} without a free truck`].filter(Boolean) : [];
+  const hidden = ex ? [
+    ex.unverified && `${ex.unverified} not verified yet`,
+    ex.notReady && `${ex.notReady} still setting up`,
+    ex.noFreeVehicle && `${ex.noFreeVehicle} without a suitable free truck`,
+    ex.outOfArea && `${ex.outOfArea} more than 25 km away`,
+  ].filter(Boolean) : [];
 
   return (
     <View>
