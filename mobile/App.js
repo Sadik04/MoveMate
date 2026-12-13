@@ -18,10 +18,11 @@ import MyBookingsScreen from './src/screens/MyBookingsScreen';
 import TrackingScreen from './src/screens/TrackingScreen';
 import NotificationsScreen from './src/screens/NotificationsScreen';
 import DriverJobScreen from './src/screens/DriverJobScreen';
+import InvoiceScreen from './src/screens/InvoiceScreen';
 import { LiveProvider, useLive } from './src/live/LiveContext';
 
 // Screens: loading | welcome | login | register | home | details (C4) | estimate (C5) | agencies (C6)
-//          | book (C7) | pay (C8) | bookings (My Bookings) | track (C9) | notifications (C11) | job (D2–D4)
+//          | book (C7) | pay (C8) | bookings (My Bookings) | track (C9) | invoice (C10) | notifications (C11) | job (D2–D4)
 export default function App() {
   const [screen, setScreen] = useState('loading');
   const [session, setSession] = useState(null);
@@ -141,11 +142,15 @@ export default function App() {
       content = (
         <MyBookingsScreen session={session} banner={banner} onBack={() => setScreen('home')}
           onPay={(b) => { setPayTarget(b); setScreen('pay'); }} onNewEstimate={startEstimate}
-          onTrack={(b) => navigate('track', { bookingId: b.id, back: 'bookings' })} />
+          onTrack={(b) => navigate('track', { bookingId: b.id, back: 'bookings' })}
+          onInvoice={(b) => navigate('invoice', { bookingId: b.id })} />
       );
       break;
     case 'track':
       content = <TrackingScreen session={session} bookingId={params.bookingId} onBack={() => setScreen(params.back || 'home')} />;
+      break;
+    case 'invoice':
+      content = <InvoiceScreen key={params.bookingId} session={session} bookingId={params.bookingId} onBack={() => setScreen('bookings')} />;
       break;
     case 'notifications':
       content = <NotificationsScreen session={session} onBack={() => setScreen('home')} />;

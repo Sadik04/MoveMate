@@ -69,3 +69,8 @@ export const sendLocation = (id, position, token) => api(`/api/driver/jobs/${id}
 export const getTracking = (id, token) => api(`/api/bookings/${id}/tracking`, { token });
 export const readNotification = (id, token) => api(`/api/notifications/${id}/read`, { method: 'POST', token });
 export const getCustomerHome = (token) => api('/api/customer/home', { token });
+
+// ---- Sprint 6: invoice & review ----
+export const getInvoice = (id, token) => api(`/api/bookings/${id}/invoice`, { token });
+export const getInvoiceLink = (id, token) => api(`/api/bookings/${id}/invoice/link`, { method: 'POST', token });
+export const postReview = (id, body, token) => api(`/api/bookings/${id}/review`, { method: 'POST', body, token });

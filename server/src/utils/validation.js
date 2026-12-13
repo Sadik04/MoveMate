@@ -45,6 +45,13 @@ function validateRegister(body = {}) {
   if (role === 'agency_staff') {
     data.agencyName = clean(body.agencyName);
     if (data.agencyName.length < 2 || data.agencyName.length > 120) errors.agencyName = 'Enter your agency name.';
+    // Optional at sign-up (can be set later in Profile): where the trucks start from.
+    if (body.baseArea) {
+      // eslint-disable-next-line global-require
+      const { areaById } = require('../data/catalog');
+      if (!areaById.get(String(body.baseArea))) errors.baseArea = 'Choose an area from the list.';
+      else data.baseArea = String(body.baseArea);
+    }
   }
 
   return { errors, data };

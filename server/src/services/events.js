@@ -46,4 +46,10 @@ function publish(userIds, type, data) {
 
 const connectedUsers = () => streams.size;
 
-module.exports = { open, publish, connectedUsers };
+/** Closes a user's live connections (e.g. when an admin suspends the account). */
+function disconnect(userId) {
+  for (const res of streams.get(userId) || []) res.end();
+  streams.delete(userId);
+}
+
+module.exports = { open, publish, connectedUsers, disconnect };

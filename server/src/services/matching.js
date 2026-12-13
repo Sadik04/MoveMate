@@ -51,20 +51,28 @@ async function recommendAgencies(estimate, moveDate, sort = 'best') {
               WHERE b2.agency_id = a.id AND b2.vehicle_id IS NULL
                 AND b2.move_date::date = $2::date
                 AND b2.status NOT IN ('cancelled', 'completed')
-                AND b2.agency_response <> 'rejected') AS unassigned_bookings
+                AND b2.agency_response <> 'rejected') AS unassigned_bookings,
+            -- An agency needs a verified, active driver to do the job.
+            (SELECT count(*) FROM drivers d JOIN users u ON u.id = d.user_id
+              WHERE d.agency_id = a.id AND d.verification_status = 'verified' AND u.is_active) AS drivers
        FROM agencies a
        LEFT JOIN vehicles v ON v.agency_id = a.id
-      WHERE a.verification_status = 'verified' AND a.base_lat IS NOT NULL
+      WHERE a.verification_status = 'verified'
       GROUP BY a.id`,
     [neededCapacity, moveDate],
   );
   const unverified = await db.query("SELECT count(*) AS n FROM agencies WHERE verification_status <> 'verified'");
 
-  const excluded = { unverified: Number(unverified.rows[0].n) || 0, noFreeVehicle: 0, outOfArea: 0 };
+  // notReady = verified but not set up yet (no base area or no verified driver), so it can't take jobs.
+  const excluded = { unverified: Number(unverified.rows[0].n) || 0, notReady: 0, noFreeVehicle: 0, outOfArea: 0 };
   const midPrice = (estimate.priceMin + estimate.priceMax) / 2;
   const candidates = [];
 
   for (const r of rows) {
+    if (r.base_lat === null || r.base_lat === undefined || !(Number(r.drivers) > 0)) {
+      excluded.notReady += 1;
+      continue;
+    }
     const base = { lat: Number(r.base_lat), lng: Number(r.base_lng) };
     if (haversineKm(base, estimate.pickup) > SERVICE_RADIUS_KM) {
       excluded.outOfArea += 1;

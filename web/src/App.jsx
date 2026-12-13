@@ -2,7 +2,11 @@ import { useEffect, useState } from 'react';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import Shell from './components/Shell.jsx';
-import AdminHome from './pages/AdminHome.jsx';
+import AdminHome from './pages/admin/AdminHome.jsx';
+import AdminVerification from './pages/admin/AdminVerification.jsx';
+import AdminUsers from './pages/admin/AdminUsers.jsx';
+import AdminReports from './pages/admin/AdminReports.jsx';
+import InvoicePage from './pages/InvoicePage.jsx';
 import AgencyHome from './pages/AgencyHome.jsx';
 import CustomerHome from './pages/CustomerHome.jsx';
 import DriverHome from './pages/DriverHome.jsx';
@@ -121,7 +125,7 @@ export default function App() {
   }
 
   const Home = HOME_BY_ROLE[session.user.role] || CustomerHome;
-  const VIEWS = ['estimate', 'bookings', 'requests', 'assign', 'fleet', 'profile', 'track', 'notifications', 'job'];
+  const VIEWS = ['estimate', 'bookings', 'requests', 'assign', 'fleet', 'profile', 'track', 'notifications', 'job', 'invoice', 'verify', 'users', 'reports'];
   const activeView = VIEWS.includes(view) ? view : 'home';
   const navigate = (v, p = {}) => {
     setParams(p);
@@ -140,6 +144,10 @@ export default function App() {
         <TrackPage key={params.bookingId || 'mine'} token={session.token} role={session.user.role} bookingId={params.bookingId} onNavigate={navigate} />
       )}
       {activeView === 'notifications' && <NotificationsPage token={session.token} />}
+      {activeView === 'invoice' && <InvoicePage key={params.bookingId} token={session.token} role={session.user.role} bookingId={params.bookingId} onNavigate={navigate} />}
+      {activeView === 'verify' && <AdminVerification token={session.token} />}
+      {activeView === 'users' && <AdminUsers token={session.token} me={session.user.id} />}
+      {activeView === 'reports' && <AdminReports token={session.token} />}
       {activeView === 'job' && <DriverJob key={params.jobId || 'active'} token={session.token} jobId={params.jobId} onNavigate={navigate} />}
       {activeView === 'requests' && <AgencyRequests token={session.token} />}
       {activeView === 'assign' && <AgencyAssign token={session.token} />}

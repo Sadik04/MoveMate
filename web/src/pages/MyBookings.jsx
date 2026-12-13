@@ -109,10 +109,15 @@ export default function MyBookings({ token, onStartEstimate, onNavigate }) {
               <button type="button" className="btn btn-primary fit" onClick={() => onNavigate('track', { bookingId: b.id })}>Track live</button>
             )}
             {b.invoice && (
-              <p className="ok-note">
-                Invoice {b.invoice.invoiceNo}: total {taka(b.invoice.total)} · paid {taka(b.invoice.advancePaid)} · balance {taka(b.invoice.balanceDue)}.
-                {' '}Download and rating come in Sprint 6.
-              </p>
+              <div className="invoice-row">
+                <p className="ok-note">
+                  Invoice {b.invoice.invoiceNo}: total {taka(b.invoice.total)} · paid {taka(b.invoice.advancePaid)} · balance {taka(b.invoice.balanceDue)}
+                  {b.review && <> · you rated ★ {b.review.rating}</>}
+                </p>
+                <button type="button" className={`btn ${b.canReview ? 'btn-primary' : 'btn-secondary'}`} onClick={() => onNavigate('invoice', { bookingId: b.id })}>
+                  {b.canReview ? 'Invoice & rate the mover' : 'View invoice'}
+                </button>
+              </div>
             )}
             {b.stage === 'awaiting_payment' && (
               <button type="button" className="btn btn-primary" onClick={() => setPaying(b)}>

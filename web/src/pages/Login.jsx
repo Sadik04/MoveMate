@@ -99,6 +99,9 @@ export default function Login({ onAuthenticated, onShowRegister, notice, onShowE
               </button>
             ))}
           </div>
+          <small className="muted demo-more">
+            Each agency has its own login: <code>bashundhara@movemate.com</code>, <code>gulshan@movemate.com</code>, <code>dhakapackers@movemate.com</code>, <code>quickshift@movemate.com</code>, <code>oldtown@movemate.com</code>, <code>savar@movemate.com</code>, <code>fastmove@movemate.com</code> (Agency@1234). Their drivers: <code>driver.&lt;name&gt;@movemate.com</code> (Driver@1234).
+          </small>
         </div>
       </form>
     </AuthLayout>

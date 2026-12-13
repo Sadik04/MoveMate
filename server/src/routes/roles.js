@@ -5,6 +5,7 @@ const express = require('express');
 const db = require('../db');
 const { authenticate, authorize } = require('../middleware/auth');
 const { BOOKING_SELECT, toBooking } = require('../services/bookings');
+const { agencyReadiness } = require('../services/agency');
 
 const router = express.Router();
 
@@ -84,49 +85,14 @@ router.get('/agency/dashboard', only('agency_staff'), async (req, res) => {
     requests: { pending: toInt(requests.rows[0].pending), active: toInt(requests.rows[0].active) },
     revenue: { total: Number(revenue.rows[0].total), thisMonth: Number(revenue.rows[0].month), completedJobs: toInt(revenue.rows[0].jobs) },
     liveJobs: live.rows.map(toBooking),
+    // Sprint 6: what is still missing before customers can find this agency
+    readiness: await agencyReadiness(agencyId),
     recent: recent.rows.map(toBooking),
   });
 });
 
 // GET /api/driver/jobs moved to routes/driver.js in Sprint 5.
 
-/** GET /api/admin/overview */
-router.get('/admin/overview', only('admin'), async (req, res) => {
-  const [roles, pending] = await Promise.all([
-    db.query('SELECT role, count(*) AS n FROM users GROUP BY role'),
-    db.query(
-      `SELECT (SELECT count(*) FROM agencies WHERE verification_status = 'pending') AS agencies,
-              (SELECT count(*) FROM drivers  WHERE verification_status = 'pending') AS drivers`,
-    ),
-  ]);
-  const usersByRole = { customer: 0, agency_staff: 0, driver: 0, admin: 0 };
-  for (const r of roles.rows) usersByRole[r.role] = toInt(r.n);
-
-  res.json({
-    screen: 'S1 Admin Overview',
-    usersByRole,
-    totalUsers: Object.values(usersByRole).reduce((a, b) => a + b, 0),
-    pendingVerification: { agencies: toInt(pending.rows[0].agencies), drivers: toInt(pending.rows[0].drivers) },
-  });
-});
-
-/** GET /api/admin/users?role=customer */
-router.get('/admin/users', only('admin'), async (req, res) => {
-  const role = ['customer', 'agency_staff', 'driver', 'admin'].includes(req.query.role) ? req.query.role : null;
-  const { rows } = await db.query(
-    `SELECT id, full_name, email, phone, role, is_active, created_at, last_login_at
-       FROM users
-      WHERE ($1::user_role IS NULL OR role = $1::user_role)
-      ORDER BY created_at DESC
-      LIMIT 100`,
-    [role],
-  );
-  res.json({
-    users: rows.map((u) => ({
-      id: u.id, fullName: u.full_name, email: u.email, phone: u.phone, role: u.role,
-      isActive: u.is_active, createdAt: u.created_at, lastLoginAt: u.last_login_at,
-    })),
-  });
-});
+// Admin routes (S1–S4) live in routes/admin.js since Sprint 6.
 
 module.exports = router;

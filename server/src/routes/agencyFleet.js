@@ -4,7 +4,9 @@ const db = require('../db');
 const { authenticate, authorize } = require('../middleware/auth');
 const { requireAgency } = require('../services/agency');
 const { AREAS, SERVICE_ZONES, VEHICLES, areaById } = require('../data/catalog');
-const { normalizePhone, hasErrors } = require('../utils/validation');
+const bcrypt = require('bcryptjs');
+const { normalizePhone, hasErrors, validateRegister } = require('../utils/validation');
+const { notify } = require('../services/bookings');
 const { UUID_RE } = require('../utils/estimateValidation');
 
 const router = express.Router();
@@ -198,6 +200,61 @@ router.get('/agency/fleet', staff, async (req, res) => {
     crewAvailable: agency.rows[0].crew_available,
     options: { types: VEHICLES.map(({ type, label, capacityM3 }) => ({ type, label, capacityM3 })), statuses: VEHICLE_STATUSES },
   });
+});
+
+/**
+ * POST /api/agency/drivers - add a driver to this agency.
+ * New driver: { fullName, email, phone, licenseNo, password } creates the login (pending verification).
+ * Driver who signed up on their own: { email } links them to this agency.
+ */
+router.post('/agency/drivers', staff, async (req, res) => {
+  const b = req.body || {};
+  const email = String(b.email || '').trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return res.status(400).json({ error: 'Validation failed', message: 'Enter the driver\'s email.', fields: { email: 'Enter a valid email.' } });
+  }
+  const existing = await db.query(
+    `SELECT u.id, u.full_name, u.role, d.agency_id, d.license_no, d.verification_status
+       FROM users u LEFT JOIN drivers d ON d.user_id = u.id WHERE u.email = $1`,
+    [email],
+  );
+  const admins = (await db.query("SELECT id FROM users WHERE role = 'admin' AND is_active")).rows.map((r) => r.id);
+  const agencyName = (await db.query('SELECT name FROM agencies WHERE id = $1', [req.agencyId])).rows[0].name;
+
+  if (existing.rows[0]) {
+    const u = existing.rows[0];
+    if (u.role !== 'driver') return res.status(409).json({ error: 'Conflict', message: 'This email belongs to an account that is not a driver.' });
+    if (u.agency_id === req.agencyId) return res.status(409).json({ error: 'Conflict', message: `${u.full_name} is already in your team.` });
+    if (u.agency_id) return res.status(409).json({ error: 'Conflict', message: `${u.full_name} already works for another agency.` });
+    await db.withTransaction(async (client) => {
+      await client.query('UPDATE drivers SET agency_id = $2 WHERE user_id = $1', [u.id, req.agencyId]);
+      await notify(client, [u.id], 'You joined an agency', `${agencyName} added you as a driver.`, null);
+    });
+    return res.status(201).json({ driver: { id: u.id, name: u.full_name, licenseNo: u.license_no, verificationStatus: u.verification_status }, linked: true });
+  }
+
+  const { errors, data } = validateRegister({ ...b, email, role: 'driver' });
+  if (hasErrors(errors)) return res.status(400).json({ error: 'Validation failed', message: 'Please check the driver details.', fields: errors });
+  const passwordHash = await bcrypt.hash(data.password, 12);
+  let driver;
+  try {
+    driver = await db.withTransaction(async (client) => {
+      const { rows } = await client.query(
+        `INSERT INTO users (full_name, email, phone, password_hash, role) VALUES ($1, $2, $3, $4, 'driver') RETURNING id, full_name`,
+        [data.fullName, data.email, data.phone, passwordHash],
+      );
+      await client.query(
+        "INSERT INTO drivers (user_id, agency_id, license_no, verification_status) VALUES ($1, $2, $3, 'pending')",
+        [rows[0].id, req.agencyId, data.licenseNo],
+      );
+      await notify(client, admins, 'Driver to verify', `${agencyName} added ${data.fullName} (licence ${data.licenseNo}).`, null);
+      return { id: rows[0].id, name: rows[0].full_name, licenseNo: data.licenseNo, verificationStatus: 'pending' };
+    });
+  } catch (err) {
+    if (err.code === '23505') return res.status(409).json({ error: 'Conflict', message: 'That phone number or licence is already registered.' });
+    throw err;
+  }
+  return res.status(201).json({ driver, created: true });
 });
 
 /** POST /api/agency/vehicles  Body: { plateNo, type, capacityM3 } */

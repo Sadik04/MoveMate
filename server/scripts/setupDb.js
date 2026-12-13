@@ -57,6 +57,23 @@ const DEMO_AGENCIES = [
     vehicles: [[vid(271), 'DHA-METRO-T 12-8801', 'mini_truck', 12, 'maintenance']] },
 ];
 
+// Every demo agency gets a staff login and one driver, so any agency a customer books can
+// accept, assign and complete the move. Shifty Movers keeps agency@ / driver@ / driver2@.
+const AGENCY_LOGINS = [
+  // [agency, slug, staff name, driver name]
+  [vid(102), 'dhakapackers', 'Farhana Akter', 'Rubel Mia'],
+  [vid(103), 'quickshift', 'Tanvir Ahmed', 'Sohel Rana'],
+  [vid(104), 'gulshan', 'Sabrina Haque', 'Mizanur Rahman'],
+  [vid(105), 'oldtown', 'Abdul Kader', 'Jahid Hasan'],
+  [vid(106), 'bashundhara', 'Nafisa Islam', 'Habib Ullah'],
+  [vid(107), 'fastmove', 'Arif Chowdhury', 'Shakil Ahmed'],
+  [vid(108), 'savar', 'Moushumi Sultana', 'Alamgir Kabir'],
+].map(([agencyId, slug, staffName, driverName], i) => ({
+  agencyId,
+  staff: { id: vid(302 + i), name: staffName, email: `${slug}@movemate.com`, phone: `+88017000003${String(i + 2).padStart(2, '0')}`, role: 'agency_staff', password: 'Agency@1234' },
+  driver: { id: vid(402 + i), name: driverName, email: `driver.${slug}@movemate.com`, phone: `+88017000004${String(i + 2).padStart(2, '0')}`, role: 'driver', password: 'Driver@1234', licenseNo: `DHA-DL-2026-1${String(i + 2).padStart(2, '0')}` },
+}));
+
 const DEMO_USERS = [
   { id: ID.admin, name: 'Super Admin', email: 'admin@movemate.com', phone: '+8801700000001', role: 'admin', password: 'Admin@1234' },
   { id: ID.customer, name: 'Rahim Uddin', email: 'customer@movemate.com', phone: '+8801700000002', role: 'customer', password: 'Customer@1234' },
@@ -85,7 +102,8 @@ async function ensureDatabaseExists() {
 
 async function seed(client) {
   const positions = [];
-  for (const u of DEMO_USERS) {
+  const allUsers = [...DEMO_USERS, ...AGENCY_LOGINS.flatMap((a) => [a.staff, a.driver])];
+  for (const u of allUsers) {
     const hash = await bcrypt.hash(u.password, 12);
     await client.query(
       `INSERT INTO users (id, full_name, email, phone, password_hash, role)
@@ -96,14 +114,14 @@ async function seed(client) {
 
   for (const ag of DEMO_AGENCIES) {
     const area = areaById.get(ag.area);
-    // Upsert so a Sprint 1 database also gets the Sprint 2 location and price data.
+    // Upsert so an older database also gets the location and price data (ratings & verification are kept).
     await client.query(
       `INSERT INTO agencies (id, name, phone, address, service_areas, verification_status, rating, rating_count,
                              base_area, base_lat, base_lng, price_factor)
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
        ON CONFLICT (id) DO UPDATE SET
-         name = EXCLUDED.name, verification_status = EXCLUDED.verification_status,
-         rating = EXCLUDED.rating, rating_count = EXCLUDED.rating_count,
+         -- Sprint 6: ratings and the admin's verification decision are real data now, so a re-run keeps them.
+         name = EXCLUDED.name,
          base_area = EXCLUDED.base_area, base_lat = EXCLUDED.base_lat, base_lng = EXCLUDED.base_lng,
          price_factor = EXCLUDED.price_factor`,
       [ag.id, ag.name, ag.phone, `${area.name}, Dhaka`, ag.serviceAreas, ag.status, ag.rating, ag.ratingCount,
@@ -133,6 +151,18 @@ async function seed(client) {
      VALUES ($1, $2, 'DHA-DL-2026-0057', 'verified', true) ON CONFLICT DO NOTHING`,
     [ID.driver2User, ID.agency],
   );
+
+  for (const a of AGENCY_LOGINS) {
+    await client.query(
+      `INSERT INTO agency_staff (user_id, agency_id, designation) VALUES ($1, $2, 'Operations Manager') ON CONFLICT DO NOTHING`,
+      [a.staff.id, a.agencyId],
+    );
+    await client.query(
+      `INSERT INTO drivers (user_id, agency_id, license_no, verification_status, is_available)
+       VALUES ($1, $2, $3, 'verified', true) ON CONFLICT DO NOTHING`,
+      [a.driver.id, a.agencyId, a.driver.licenseNo],
+    );
+  }
 
   // Sprint 4: give every demo truck a GPS position near its agency's base (only if it has none yet).
   // Small, fixed offsets (about 0.5-2.5 km) so the "nearest vehicle" ranking has something to rank.
@@ -168,6 +198,11 @@ async function main() {
     console.log(`Demo data loaded (${DEMO_AGENCIES.length} agencies).\n`);
     console.log('Demo accounts (email / password):');
     for (const u of DEMO_USERS) console.log(`  ${u.role.padEnd(13)} ${u.email.padEnd(24)} ${u.password}`);
+    console.log('\nOther agencies (staff / driver, passwords Agency@1234 / Driver@1234):');
+    for (const a of AGENCY_LOGINS) {
+      const agency = DEMO_AGENCIES.find((x) => x.id === a.agencyId);
+      console.log(`  ${agency.name.padEnd(24)} ${a.staff.email.padEnd(26)} ${a.driver.email}`);
+    }
   } finally {
     await client.end();
   }

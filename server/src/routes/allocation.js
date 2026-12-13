@@ -97,7 +97,7 @@ async function driversFor(agencyId, booking) {
             ) AS busy
        FROM drivers d JOIN users u ON u.id = d.user_id
       WHERE d.agency_id = $1 AND u.is_active
-      ORDER BY busy, u.full_name`,
+      ORDER BY d.verification_status <> 'verified', busy, u.full_name`,
     [agencyId, booking.id, booking.moveDate],
   );
   return rows.map((d) => ({
@@ -131,6 +131,7 @@ router.post('/agency/requests/:id/assign', staff, async (req, res) => {
   }
   const driver = drivers.find((d) => d.id === driverId);
   if (!driver) return res.status(409).json({ error: 'Conflict', message: 'That driver does not work for your agency.' });
+  if (!driver.verified) return res.status(409).json({ error: 'Conflict', message: `${driver.name} is not verified by MoveMate yet, so cannot be assigned.` });
   if (driver.busy) return res.status(409).json({ error: 'Conflict', message: `${driver.name} already has a job that day.` });
 
   const previousDriverId = booking.assignment?.driver?.id;

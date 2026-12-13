@@ -194,6 +194,15 @@ erDiagram
 - **`notifications`:** `push_status` (sent / no_device / failed).
 - The database now has **15 tables**.
 
+## Sprint 6 changes
+
+- **`agencies.rating`** now has two decimals (`numeric(3,2)`), so one new review visibly moves the average. A re-run of `db:setup` keeps ratings and the admin's verification decisions.
+- **`agencies`** and **`drivers`:** `verification_note` (reason when rejected), `verified_at`, `verified_by`.
+- **`users`:** `suspended_reason`, `suspended_at`.
+- **`reviews`** (from Sprint 1) is now used: one per booking, only after Completed.
+- **`admin_actions`** (new table): every approve / reject / suspend / reactivate with the admin, reason and time.
+- The database now has **16 tables**.
+
 ## Commands
 
 | Command (run in `server/`) | What it does |

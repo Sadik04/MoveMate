@@ -2,7 +2,7 @@
 
 CSE327.4 Software Engineering project.
 
-This repo holds the work up to **Sprint 5 (Week 5): Live Tracking & Alerts**.
+This repo holds the **complete project, release 1.0**: all six sprints, up to **Sprint 6 (Week 6): Admin, QA & Release**.
 
 | Sprint | Week | Scrum Master | What it added |
 |---|---|---|---|
@@ -11,6 +11,7 @@ This repo holds the work up to **Sprint 5 (Week 5): Live Tracking & Alerts**.
 | 3 | Week 3 | Syed Mohammad Zubaer Abdullah | Booking form & My Bookings (PB-05), sandbox advance payment with bKash / Nagad / card / cash on delivery (PB-06), agency incoming requests with live refresh, accept / reject (PB-07). Details: [`docs/SPRINT3.md`](docs/SPRINT3.md) |
 | 4 | Week 4 | Maisha Zafri | Agency profile, trade-licence upload & fleet availability (PB-08), nearest-vehicle allocation by distance/ETA with driver notification (PB-09). Details: [`docs/SPRINT4.md`](docs/SPRINT4.md) |
 | 5 | Week 5 | Ahmed As Sadik | Driver jobs: accept / reject and transit status (PB-10), live GPS tracking & ETA on a map (PB-11), real-time notifications with Firebase push (PB-12). Details: [`docs/SPRINT5.md`](docs/SPRINT5.md) |
+| 6 | Week 6 | Syed Mohammad Zubaer Abdullah | Digital invoice with PDF (PB-13), rate & review the agency (PB-14), Super Admin verification, users & reports with CSV (PB-15), tests, load test, hardening and deployment (EN-03). Details: [`docs/SPRINT6.md`](docs/SPRINT6.md), [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) |
 
 **Already ran an earlier sprint?** See [section 0](#0-upgrading-from-an-earlier-sprint).
 
@@ -25,32 +26,32 @@ This repo holds the work up to **Sprint 5 (Week 5): Live Tracking & Alerts**.
 
 ## 0. Upgrading from an earlier sprint
 
-Your `.env` files stay as they are. Sprints 2–5 add **no new server or web packages**. The Sprint 5 live-GPS update adds **two mobile packages** (step 4).
+Your `.env` files stay as they are. Sprint 6 adds **no new packages**. (Sprint 5 added two mobile packages; step 4 makes sure they are listed with the right versions.)
 
-1. Unzip `MoveMate_Sprint5.zip` in **Downloads**. Windows creates `MoveMate_Sprint5`, with the project inside it in `movemate-sprint5`.
+1. Unzip `MoveMate_Sprint6.zip` in **Downloads**. Windows creates `MoveMate_Sprint6` with the project inside it in `movemate-sprint6`; on a Mac, `unzip` creates `movemate-sprint6`.
 2. Copy the new files over the project folder you already use (this keeps `.env`, `node_modules` and git history).
 
    **Windows (PowerShell)** — change `movemate-sprint2` to the name of your project folder:
    ```powershell
-   robocopy "$HOME\Downloads\MoveMate_Sprint5\movemate-sprint5" "$HOME\Downloads\movemate-sprint2" /E /XD node_modules .git /XF .env
+   robocopy "$HOME\Downloads\MoveMate_Sprint6\movemate-sprint6" "$HOME\Downloads\movemate-sprint2" /E /XD node_modules .git /XF .env
    ```
    **macOS:**
    ```bash
-   rsync -av --exclude node_modules --exclude .env --exclude .git ~/Downloads/movemate-sprint5/ ~/Downloads/movemate/
+   rsync -av --exclude node_modules --exclude .env --exclude .git ~/Downloads/movemate-sprint6/ ~/Downloads/movemate/
    ```
-3. Upgrade the database. This adds the new columns and tables (tracking, invoices, push tokens) and keeps your users and data:
+3. Upgrade the database. This adds the review, verification and admin-log columns and keeps your users and data:
    ```bash
    cd server
    npm run db:setup
-   npm test            # 81 tests should pass
+   npm test            # 105 tests should pass
    ```
-4. Install the two new mobile packages (phone GPS and the native map), once:
+4. Pin the two mobile packages to the versions for your Expo SDK (quick if they are already installed):
    ```bash
    cd ../mobile
    npx expo install expo-location react-native-maps
    ```
 5. Start everything as before: `npm run dev` in `server/` and `web/`, and `npx expo start` in `mobile/`.
-6. Optional: Google Maps keys for the live map — see "Live GPS on Google Maps" in [`docs/SPRINT5.md`](docs/SPRINT5.md).
+6. Deployment (Render website + Android APK): [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md). Load test: `npm run loadtest` in `server/`.
 
 ---
 
@@ -108,7 +109,7 @@ npm run dev                 # starts http://localhost:5000
 
 Open http://localhost:5000/api/health. You should see `{"status":"ok","database":"connected"}`.
 
-To run the automated tests (81 tests), open a **second** terminal:
+To run the automated tests (105 tests), open a **second** terminal:
 
 ```bash
 cd server
@@ -124,6 +125,20 @@ npm test
 | Customer | customer@movemate.com | Customer@1234 | Mobile or web |
 | Driver | driver@movemate.com | Driver@1234 | Mobile or web |
 | Driver 2 (Jamal Uddin, Shifty Movers) | driver2@movemate.com | Driver@1234 | Mobile or web |
+
+**Every other demo agency has its own staff login and one driver** (password `Agency@1234` / `Driver@1234`), so any mover a customer books can accept, assign and complete the move:
+
+| Agency | Staff login | Driver login |
+|---|---|---|
+| Dhaka Packers & Movers (Mirpur) | dhakapackers@movemate.com | driver.dhakapackers@movemate.com |
+| QuickShift BD (Uttara) | quickshift@movemate.com | driver.quickshift@movemate.com |
+| Gulshan Premium Movers | gulshan@movemate.com | driver.gulshan@movemate.com |
+| Old Town Shifting (Lalbagh) | oldtown@movemate.com | driver.oldtown@movemate.com |
+| Bashundhara Relocation | bashundhara@movemate.com | driver.bashundhara@movemate.com |
+| Fast Move Co. (pending verification) | fastmove@movemate.com | driver.fastmove@movemate.com |
+| Savar Cargo Movers | savar@movemate.com | driver.savar@movemate.com |
+
+**When does an agency appear to customers?** It must be (1) verified by the admin, (2) have a base area (sign-up or Profile), (3) a truck that is not in maintenance and big enough for the move, free on that date, within 25 km of the pickup, and (4) at least one verified driver. A new agency's dashboard shows a checklist of what is missing, the admin's Verification page shows it too, and the customer's mover list says how many agencies were left out and why.
 
 The demo data also includes **8 moving agencies** with trucks around Dhaka. Two of them are there on purpose to show the matching rules: one is not verified, and one only has a truck in maintenance. See [`docs/SPRINT2.md`](docs/SPRINT2.md).
 
@@ -186,8 +201,18 @@ Base URL: `http://localhost:5000`. Protected routes need the header `Authorizati
 | GET | `/api/auth/me` | logged in | Returns the current user and role details |
 | GET | `/api/customer/home` | customer | Home screen data (C3) |
 | GET | `/api/agency/dashboard` | agency_staff | Dashboard counts (A1) |
-| GET | `/api/admin/overview` | admin | Users by role, pending verifications (S1) |
-| GET | `/api/admin/users?role=` | admin | List users (S3) |
+| GET | `/api/admin/overview` | admin | KPIs (bookings today, trucks on the road, pending verifications, availability), 7-day chart, users by role (S1) |
+| GET | `/api/admin/verifications?type=agency\|driver&status=pending\|verified\|rejected\|all` | admin | Verification lists with documents (S2) |
+| POST | `/api/admin/agencies/:id/verify`, `/api/admin/drivers/:id/verify` | admin | Body: `decision` = `approve` or `reject`, `reason` (required to reject) |
+| GET | `/api/admin/users?q=&role=&status=` | admin | Search users by name / email / phone (S3) |
+| PATCH | `/api/admin/users/:id` | admin | Body: `active` (true/false), `reason` (required to suspend) |
+| GET | `/api/admin/reports?from=&to=` | admin | Bookings per day, completion rate, revenue, top agencies (S4) |
+| GET | `/api/admin/reports.csv?from=&to=` | admin | CSV export, one row per booking |
+| GET | `/api/bookings/:id/invoice` | customer, that agency, driver, admin | Invoice (C10): line items, total, advance paid, balance |
+| GET | `/api/bookings/:id/invoice.pdf` | same, or `?dl=<link token>` | Invoice as PDF |
+| POST | `/api/bookings/:id/invoice/link` | same | A 5-minute PDF link (for phones) |
+| POST | `/api/bookings/:id/review` | customer | Body: `rating` 1–5, `comment` (optional, ≤ 500). Only after Completed, once |
+| GET | `/api/agencies/:id/reviews` | public | Average rating and the latest reviews |
 | GET | `/api/catalog` | anyone | Areas, home sizes and heavy items for the form |
 | POST | `/api/estimates` | anyone (guest or logged in) | Instant estimate. Body: `pickupArea, pickupAddress?, pickupFloor, pickupHasLift, dropoffArea, dropoffAddress?, dropoffFloor, dropoffHasLift, homeType, heavyItems: { fridge: 1 }`. Returns the price range, breakdown, vehicle, crew and reason. |
 | GET | `/api/estimates/:id` | anyone | A saved estimate |
@@ -208,6 +233,7 @@ Base URL: `http://localhost:5000`. Protected routes need the header `Authorizati
 | POST | `/api/agency/vehicles` | agency_staff | Add a vehicle. Body: `plateNo, type, capacityM3` |
 | PATCH | `/api/agency/vehicles/:id` | agency_staff | Body: `status` = `available`, `on_job` or `maintenance`. Matching uses it at once. |
 | PATCH | `/api/agency/crew` | agency_staff | Body: `crewAvailable` |
+| POST | `/api/agency/drivers` | agency_staff | Add a driver: `fullName, email, phone, licenseNo, password` (new login, pending verification), or just `email` of a driver who signed up alone |
 | GET | `/api/agency/requests/:id/allocation` | agency_staff | Suitable trucks ranked by ETA/distance, plus drivers (A3) |
 | POST | `/api/agency/requests/:id/assign` | agency_staff | Body: `vehicleId, driverId`. Notifies the driver and the customer. |
 | GET | `/api/driver/jobs` | driver | Current jobs (with `needsResponse`, `nextStatus`) and the last 5 completed (D1) |
@@ -246,6 +272,7 @@ Sprint 2 (PB-02, PB-03, PB-04): see [`docs/SPRINT2.md`](docs/SPRINT2.md).
 Sprint 3 (PB-05, PB-06, PB-07): see [`docs/SPRINT3.md`](docs/SPRINT3.md).
 Sprint 4 (PB-08, PB-09): see [`docs/SPRINT4.md`](docs/SPRINT4.md).
 Sprint 5 (PB-10, PB-11, PB-12): see [`docs/SPRINT5.md`](docs/SPRINT5.md).
+Sprint 6 (PB-13, PB-14, PB-15, EN-03): see [`docs/SPRINT6.md`](docs/SPRINT6.md) and [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
 
 ### Sprint 1
 
@@ -324,4 +351,4 @@ Then protect `main`:
   - Ahmed As Sadik (backend + API)
   - Syed Mohammad Zubaer Abdullah (frontend & UI/UX)
 
-**Next: Sprint 6 (Week 6).** Admin, QA & release: PB-13 (digital invoice & PDF), PB-14 (rate & review agency), PB-15 (admin verification, users & reports), EN-03 (testing, hardening & deployment). Scrum Master: Syed Mohammad Zubaer Abdullah.
+**Project complete:** all 6 sprints and the 18 scheduled backlog items (113 story points) are done. Left out of release 1.0, as planned in the presentation: PB-16 moving insurance (Won't have this time). Ideas for later: background GPS and push in a custom app build, multi-truck dispatch, a paid hosting plan for 99.9 % uptime (NFR-02).

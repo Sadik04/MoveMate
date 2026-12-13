@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { getAgencyProfile, openDocument, updateAgencyProfile, uploadDocument } from '../api.js';
+import { getAgencyProfile, getAgencyReviews, openDocument, updateAgencyProfile, uploadDocument } from '../api.js';
+import Stars from '../components/Stars.jsx';
 
 // Screen A5 - Agency profile & verification documents (PB-08)
 const VERIFY = { verified: ['Verified', 'ok'], pending: ['Pending verification', 'warn'], rejected: ['Rejected', 'denied'] };
@@ -21,11 +22,13 @@ export default function AgencyProfile({ token }) {
   const [error, setError] = useState('');
   const [saved, setSaved] = useState('');
   const [uploading, setUploading] = useState(false);
+  const [reviews, setReviews] = useState(null);
 
   async function load() {
     try {
       const d = await getAgencyProfile(token);
       setData(d);
+      getAgencyReviews(d.profile.id).then(setReviews).catch(() => setReviews(null));
       setForm({
         name: d.profile.name, phone: (d.profile.phone || '').replace('+880', '0'), address: d.profile.address || '',
         serviceAreas: d.profile.serviceAreas, baseArea: d.profile.baseArea || '',
@@ -149,6 +152,23 @@ export default function AgencyProfile({ token }) {
             {data.profile.documents.length === 0 && <tr><td colSpan="4" className="muted">No documents uploaded yet.</td></tr>}
           </tbody>
         </table>
+      </section>
+      <section className="card">
+        <div className="card-head">
+          <h3>Customer reviews</h3>
+          {reviews && <span className="muted">★ {reviews.agency.rating.toFixed(2)} from {reviews.agency.ratingCount} reviews</span>}
+        </div>
+        {reviews && reviews.reviews.length === 0 && <p className="muted">No written reviews yet. Customers can rate you after each completed move.</p>}
+        <ul className="review-list">
+          {(reviews?.reviews || []).map((r) => (
+            <li key={r.createdAt}>
+              <Stars value={r.rating} size={16} />
+              <strong>{r.author}</strong>
+              <small className="muted">{new Date(r.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</small>
+              {r.comment && <p>{r.comment}</p>}
+            </li>
+          ))}
+        </ul>
       </section>
     </>
   );
