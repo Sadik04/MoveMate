@@ -141,6 +141,8 @@ describe('live GPS on Google Maps', () => {
   });
 
   test('the web app gets a browser key only when one is set (never the server key)', async () => {
+    const realBrowserKey = process.env.GOOGLE_MAPS_BROWSER_KEY; // ignore the key in .env for this test
+    delete process.env.GOOGLE_MAPS_BROWSER_KEY;
     let c = (await call('GET', '/api/maps/config', { token: customer })).body;
     assert.equal(c.provider, 'osm');
     assert.equal(c.browserKey, null);
@@ -152,5 +154,6 @@ describe('live GPS on Google Maps', () => {
     assert.equal(c.mapId, 'DEMO_MAP_ID');
     assert.ok(!JSON.stringify(c).includes('test-server-key'));
     assert.equal((await call('GET', '/api/maps/config')).status, 401);
+    if (realBrowserKey) process.env.GOOGLE_MAPS_BROWSER_KEY = realBrowserKey;
   });
 });
