@@ -19,6 +19,7 @@ const ID = {
   customer: '00000000-0000-4000-8000-000000000002',
   agencyUser: '00000000-0000-4000-8000-000000000003',
   driverUser: '00000000-0000-4000-8000-000000000004',
+  driver2User: '00000000-0000-4000-8000-000000000005',
   agency: '00000000-0000-4000-8000-000000000101',
 };
 
@@ -61,6 +62,7 @@ const DEMO_USERS = [
   { id: ID.customer, name: 'Rahim Uddin', email: 'customer@movemate.com', phone: '+8801700000002', role: 'customer', password: 'Customer@1234' },
   { id: ID.agencyUser, name: 'Nusrat Jahan', email: 'agency@movemate.com', phone: '+8801700000003', role: 'agency_staff', password: 'Agency@1234' },
   { id: ID.driverUser, name: 'Karim Hossain', email: 'driver@movemate.com', phone: '+8801700000004', role: 'driver', password: 'Driver@1234' },
+  { id: ID.driver2User, name: 'Jamal Uddin', email: 'driver2@movemate.com', phone: '+8801700000005', role: 'driver', password: 'Driver@1234' },
 ];
 
 async function ensureDatabaseExists() {
@@ -82,6 +84,7 @@ async function ensureDatabaseExists() {
 }
 
 async function seed(client) {
+  const positions = [];
   for (const u of DEMO_USERS) {
     const hash = await bcrypt.hash(u.password, 12);
     await client.query(
@@ -125,6 +128,29 @@ async function seed(client) {
      VALUES ($1, $2, 'DHA-DL-2026-0042', 'verified', true) ON CONFLICT DO NOTHING`,
     [ID.driverUser, ID.agency],
   );
+  await client.query(
+    `INSERT INTO drivers (user_id, agency_id, license_no, verification_status, is_available)
+     VALUES ($1, $2, 'DHA-DL-2026-0057', 'verified', true) ON CONFLICT DO NOTHING`,
+    [ID.driver2User, ID.agency],
+  );
+
+  // Sprint 4: give every demo truck a GPS position near its agency's base (only if it has none yet).
+  // Small, fixed offsets (about 0.5-2.5 km) so the "nearest vehicle" ranking has something to rank.
+  const OFFSETS = [[0.004, 0.006], [-0.012, 0.009], [0.018, -0.011], [-0.007, -0.015], [0.022, 0.014]];
+  for (const ag of DEMO_AGENCIES) {
+    const area = areaById.get(ag.area);
+    ag.vehicles.forEach(([vehicleId], i) => {
+      const [dLat, dLng] = OFFSETS[i % OFFSETS.length];
+      positions.push([vehicleId, area.lat + dLat, area.lng + dLng]);
+    });
+  }
+  for (const [vehicleId, lat, lng] of positions) {
+    await client.query(
+      `UPDATE vehicles SET current_lat = $2, current_lng = $3, location_updated_at = now()
+        WHERE id = $1 AND current_lat IS NULL`,
+      [vehicleId, lat.toFixed(6), lng.toFixed(6)],
+    );
+  }
 }
 
 async function main() {

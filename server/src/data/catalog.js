@@ -64,8 +64,11 @@ const VEHICLES = [
   { type: 'large_truck', label: 'Large Truck (16 ft)', capacityM3: 28, baseFare: 5000, perKm: 90 },
 ];
 
+// Service zones an agency can cover (agency profile, screen A5).
+const SERVICE_ZONES = ['Dhaka North', 'Dhaka South', 'Savar', 'Gazipur', 'Narayanganj', 'Keraniganj'];
+
 const areaById = new Map(AREAS.map((a) => [a.id, a]));
 const homeById = new Map(HOME_TYPES.map((h) => [h.id, h]));
 const itemById = new Map(HEAVY_ITEMS.map((i) => [i.id, i]));
 
-module.exports = { AREAS, HOME_TYPES, HEAVY_ITEMS, VEHICLES, areaById, homeById, itemById };
+module.exports = { AREAS, HOME_TYPES, HEAVY_ITEMS, VEHICLES, SERVICE_ZONES, areaById, homeById, itemById };

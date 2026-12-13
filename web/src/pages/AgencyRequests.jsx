@@ -106,6 +106,8 @@ export default function AgencyRequests({ token }) {
                 <span className="muted small">Contact {b.customer.phone}{b.notes ? ` · “${b.notes}”` : ''}</span>
               </div>
               {b.stage === 'declined' && <p className="muted small">Declined: {b.rejectReason}</p>}
+              {b.assignment && <p className="ok-note">Assigned: {b.assignment.vehicle.plateNo} · {b.assignment.driver?.name}</p>}
+              {b.stage === 'accepted' && !b.assignment && <p className="muted small">Next: assign a truck in <strong>Assign</strong>.</p>}
 
               {canAct && rejecting !== b.id && (
                 <div className="actions">

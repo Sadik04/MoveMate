@@ -1,12 +1,14 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { getMyBookings, getNotifications, readAllNotifications } from '../api';
 import { BackHeader, Button, ErrorBox } from '../components/ui';
 import { PAYMENT_LABEL, STAGE, prettyDate, taka } from '../flow';
 import { colors } from '../theme';
+import Stepper from '../components/Stepper';
+import { useLiveRefresh } from '../live/LiveContext';
 
-// My Bookings + updates from the agency. Refreshes every 5 seconds.
-export default function MyBookingsScreen({ session, banner, onBack, onPay, onNewEstimate }) {
+// My Bookings + updates from the agency and driver, delivered live (Sprint 5).
+export default function MyBookingsScreen({ session, banner, onBack, onPay, onNewEstimate, onTrack }) {
   const [bookings, setBookings] = useState(null);
   const [notes, setNotes] = useState({ unread: 0, notifications: [] });
   const [error, setError] = useState('');
@@ -22,11 +24,7 @@ export default function MyBookingsScreen({ session, banner, onBack, onPay, onNew
     }
   }, [session.token]);
 
-  useEffect(() => {
-    load();
-    const timer = setInterval(load, 5000);
-    return () => clearInterval(timer);
-  }, [load]);
+  useLiveRefresh(load, { types: ['notification', 'booking', 'read'] });
 
   return (
     <View>
@@ -71,6 +69,17 @@ export default function MyBookingsScreen({ session, banner, onBack, onPay, onNew
                   : b.paymentOption === 'cash_on_delivery' ? 'Cash on delivery' : 'Not paid'}
             </Text>
             {b.stage === 'declined' && <Text style={styles.declined}>Declined: {b.rejectReason}</Text>}
+            {b.assignment && (
+              <View style={styles.assigned}>
+                <Text style={styles.assignedText}>Truck {b.assignment.vehicle.plateNo} ({b.assignment.vehicle.label})</Text>
+                {b.assignment.driver && <Text style={styles.assignedText}>Driver {b.assignment.driver.name} · {b.assignment.driver.phone}</Text>}
+              </View>
+            )}
+            {b.transit && <Stepper status={b.status} />}
+            {b.trackingActive && <Button title="Track live" onPress={() => onTrack(b)} />}
+            {b.invoice && (
+              <Text style={styles.invoice}>Invoice {b.invoice.invoiceNo}: total {taka(b.invoice.total)} · paid {taka(b.invoice.advancePaid)} · balance {taka(b.invoice.balanceDue)}</Text>
+            )}
             {b.stage === 'awaiting_payment' && <Button title={`Pay ${taka(b.advanceAmount)} advance`} onPress={() => onPay(b)} />}
           </View>
         );
@@ -99,4 +108,7 @@ const styles = StyleSheet.create({
   badge: { alignSelf: 'flex-start', fontSize: 11.5, fontWeight: '800', paddingHorizontal: 10, paddingVertical: 3, borderRadius: 999, overflow: 'hidden', marginTop: 6 },
   meta: { color: colors.muted, fontSize: 13, marginTop: 5 },
   declined: { color: colors.red, fontSize: 13, marginTop: 6, fontWeight: '600' },
+  assigned: { backgroundColor: '#ECFDF3', borderRadius: 10, padding: 10, marginTop: 8 },
+  assignedText: { color: '#166534', fontSize: 13, fontWeight: '600' },
+  invoice: { color: '#166534', fontSize: 13, fontWeight: '700', marginTop: 8 },
 });

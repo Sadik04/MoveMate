@@ -7,3 +7,7 @@ build/
 *.log
 .DS_Store
 Thumbs.db
+
+# Firebase service-account keys (Sprint 5) - private, never commit
+firebase-service-account*.json
+*-firebase-adminsdk-*.json

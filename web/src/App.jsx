@@ -9,6 +9,13 @@ import DriverHome from './pages/DriverHome.jsx';
 import EstimateFlow from './components/estimate/EstimateFlow.jsx';
 import MyBookings from './pages/MyBookings.jsx';
 import AgencyRequests from './pages/AgencyRequests.jsx';
+import AgencyAssign from './pages/AgencyAssign.jsx';
+import AgencyFleet from './pages/AgencyFleet.jsx';
+import AgencyProfile from './pages/AgencyProfile.jsx';
+import TrackPage from './pages/TrackPage.jsx';
+import NotificationsPage from './pages/NotificationsPage.jsx';
+import DriverJob from './pages/DriverJob.jsx';
+import { LiveProvider } from './components/live/LiveContext.jsx';
 import { newFlow } from './components/estimate/newFlow.js';
 import { getMe } from './api.js';
 import { loadSession, saveSession, clearSession } from './session.js';
@@ -24,7 +31,8 @@ const HOME_BY_ROLE = {
 export default function App() {
   const [session, setSession] = useState(loadSession);
   const [profile, setProfile] = useState(null);
-  const [view, setView] = useState('login'); // guests: login | register | estimate. Logged in: home | estimate | bookings | requests
+  const [view, setView] = useState('login'); // guests: login | register | estimate. Logged in: home | estimate | bookings | requests | assign | fleet | profile | track | notifications | job
+  const [params, setParams] = useState({});  // e.g. { bookingId } for track, { jobId } for job
   const [flow, setFlow] = useState(newFlow);  // estimate flow state, kept while the user logs in
   const [notice, setNotice] = useState('');
   const [checking, setChecking] = useState(Boolean(session));
@@ -113,20 +121,34 @@ export default function App() {
   }
 
   const Home = HOME_BY_ROLE[session.user.role] || CustomerHome;
-  const VIEWS = ['estimate', 'bookings', 'requests'];
+  const VIEWS = ['estimate', 'bookings', 'requests', 'assign', 'fleet', 'profile', 'track', 'notifications', 'job'];
   const activeView = VIEWS.includes(view) ? view : 'home';
-  const navigate = (v) => (v === 'estimate' ? startEstimate() : setView(v));
+  const navigate = (v, p = {}) => {
+    setParams(p);
+    if (v === 'estimate') startEstimate();
+    else setView(v);
+  };
   return (
-    <Shell user={session.user} onLogout={logout} activeView={activeView} onNavigate={navigate}>
+    <LiveProvider token={session.token}>
+    <Shell user={session.user} token={session.token} onLogout={logout} activeView={activeView} onNavigate={navigate}>
       {activeView === 'estimate' && (
         <EstimateFlow flow={flow} setFlow={setFlow} session={session} onSelectAgency={selectAgency}
           onExit={() => setView('home')} onViewBookings={() => setView('bookings')} />
       )}
-      {activeView === 'bookings' && <MyBookings token={session.token} onStartEstimate={startEstimate} />}
+      {activeView === 'bookings' && <MyBookings token={session.token} onStartEstimate={startEstimate} onNavigate={navigate} />}
+      {activeView === 'track' && (
+        <TrackPage key={params.bookingId || 'mine'} token={session.token} role={session.user.role} bookingId={params.bookingId} onNavigate={navigate} />
+      )}
+      {activeView === 'notifications' && <NotificationsPage token={session.token} />}
+      {activeView === 'job' && <DriverJob key={params.jobId || 'active'} token={session.token} jobId={params.jobId} onNavigate={navigate} />}
       {activeView === 'requests' && <AgencyRequests token={session.token} />}
+      {activeView === 'assign' && <AgencyAssign token={session.token} />}
+      {activeView === 'fleet' && <AgencyFleet token={session.token} />}
+      {activeView === 'profile' && <AgencyProfile token={session.token} />}
       {activeView === 'home' && (
         <Home token={session.token} user={session.user} profile={profile} onStartEstimate={startEstimate} onNavigate={navigate} />
       )}
     </Shell>
+    </LiveProvider>
   );
 }

@@ -18,7 +18,23 @@ export const STAGE = {
   accepted: ['Accepted by agency', 'ok'],
   declined: ['Declined by agency', 'denied'],
   cancelled: ['Cancelled', 'denied'],
+  // Sprint 5: transit status set by the driver
+  dispatched: ['Truck dispatched', 'info'],
+  arrived_at_pickup: ['Truck at pickup', 'info'],
+  in_transit: ['In transit', 'info'],
+  completed: ['Completed', 'ok'],
 };
+
+export const ETA_SOURCE = {
+  google: 'live traffic · Google Maps',
+  estimated: 'estimated (no Google Maps key)',
+  arrived: 'arrived',
+};
+
+/** Clock time in Dhaka, e.g. "14:35". */
+export const dhakaClock = (iso) => new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Dhaka' });
+
+export const secondsAgo = (iso) => (iso ? Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 1000)) : null);
 
 export const PAYMENT_LABEL = {
   bkash: 'bKash', nagad: 'Nagad', card: 'Card', cash_on_delivery: 'Cash on delivery',

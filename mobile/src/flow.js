@@ -37,5 +37,10 @@ export const STAGE = {
   accepted: ['Accepted by agency', '#166534', '#DCFCE7'],
   declined: ['Declined by agency', '#991B1B', '#FEE2E2'],
   cancelled: ['Cancelled', '#991B1B', '#FEE2E2'],
+  dispatched: ['Truck dispatched', '#1E3A8A', '#E8EFFF'],
+  arrived_at_pickup: ['Truck at pickup', '#1E3A8A', '#E8EFFF'],
+  in_transit: ['In transit', '#1E3A8A', '#E8EFFF'],
+  completed: ['Completed', '#166534', '#DCFCE7'],
 };
+export const ETA_SOURCE = { google: 'live traffic · Google Maps', estimated: 'estimated', arrived: 'arrived' };
 export const PAYMENT_LABEL = { bkash: 'bKash', nagad: 'Nagad', card: 'Card', cash_on_delivery: 'Cash on delivery' };

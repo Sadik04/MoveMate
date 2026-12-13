@@ -20,8 +20,10 @@ export async function api(path, { method = 'GET', body, token } = {}) {
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
       body: body ? JSON.stringify(body) : undefined,
+      signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined,
     });
-  } catch {
+  } catch (err) {
+    if (err?.name === 'TimeoutError') throw new ApiError(0, { message: 'The server took too long to answer. Please try again.' });
     throw new ApiError(0, { message: 'Cannot reach the MoveMate server. Is it running on port 5000?' });
   }
   let data = null;
@@ -57,3 +59,37 @@ export const acceptRequest = (id, token) => api(`/api/agency/requests/${id}/acce
 export const rejectRequest = (id, reason, token) => api(`/api/agency/requests/${id}/reject`, { method: 'POST', body: { reason }, token });
 export const getNotifications = (token) => api('/api/notifications', { token });
 export const readAllNotifications = (token) => api('/api/notifications/read-all', { method: 'POST', token });
+
+// ---- Sprint 4: agency profile, documents, fleet, allocation ----
+export const getAgencyProfile = (token) => api('/api/agency/profile', { token });
+export const updateAgencyProfile = (body, token) => api('/api/agency/profile', { method: 'PATCH', body, token });
+export const uploadDocument = (body, token) => api('/api/agency/documents', { method: 'POST', body, token });
+export const getFleet = (token) => api('/api/agency/fleet', { token });
+export const addVehicle = (body, token) => api('/api/agency/vehicles', { method: 'POST', body, token });
+export const setVehicleStatus = (id, status, token) => api(`/api/agency/vehicles/${id}`, { method: 'PATCH', body: { status }, token });
+export const setCrew = (crewAvailable, token) => api('/api/agency/crew', { method: 'PATCH', body: { crewAvailable }, token });
+export const getAllocation = (id, token) => api(`/api/agency/requests/${id}/allocation`, { token });
+export const assignVehicle = (id, body, token) => api(`/api/agency/requests/${id}/assign`, { method: 'POST', body, token });
+
+/** Opens an uploaded document in a new tab (the file needs the login token, so it is fetched first). */
+export async function openDocument(id, token) {
+  const win = window.open('', '_blank');
+  const res = await fetch(`/api/agency/documents/${id}/file`, { headers: { Authorization: `Bearer ${token}` } });
+  if (!res.ok) {
+    if (win) win.close();
+    throw new ApiError(res.status, { message: 'Could not open the document.' });
+  }
+  const url = URL.createObjectURL(await res.blob());
+  if (win) win.location.href = url;
+  else window.location.href = url;
+}
+
+// ---- Sprint 5: driver jobs & transit, live tracking, notifications ----
+export const getDriverJobs = (token) => api('/api/driver/jobs', { token });
+export const getDriverJob = (id, token) => api(`/api/driver/jobs/${id}`, { token });
+export const acceptJob = (id, token) => api(`/api/driver/jobs/${id}/accept`, { method: 'POST', token });
+export const rejectJob = (id, reason, token) => api(`/api/driver/jobs/${id}/reject`, { method: 'POST', body: { reason }, token });
+export const setJobStatus = (id, status, token) => api(`/api/driver/jobs/${id}/status`, { method: 'POST', body: { status }, token });
+export const sendLocation = (id, position, token) => api(`/api/driver/jobs/${id}/location`, { method: 'POST', body: position, token });
+export const getTracking = (id, token) => api(`/api/bookings/${id}/tracking`, { token });
+export const readNotification = (id, token) => api(`/api/notifications/${id}/read`, { method: 'POST', token });

@@ -5,6 +5,7 @@ export class ApiError extends Error {
     super(body?.message || `Request failed (${status})`);
     this.status = status;
     this.fields = body?.fields || {};
+    this.body = body;
   }
 }
 
@@ -57,3 +58,14 @@ export const getMyBookings = (token) => api('/api/bookings', { token });
 export const payBooking = (id, body, token) => api(`/api/bookings/${id}/pay`, { method: 'POST', body, token });
 export const getNotifications = (token) => api('/api/notifications', { token });
 export const readAllNotifications = (token) => api('/api/notifications/read-all', { method: 'POST', token });
+
+// ---- Sprint 5: driver jobs & transit, live tracking, notifications ----
+export const getDriverJobs = (token) => api('/api/driver/jobs', { token });
+export const getDriverJob = (id, token) => api(`/api/driver/jobs/${id}`, { token });
+export const acceptJob = (id, token) => api(`/api/driver/jobs/${id}/accept`, { method: 'POST', token });
+export const rejectJob = (id, reason, token) => api(`/api/driver/jobs/${id}/reject`, { method: 'POST', body: { reason }, token });
+export const setJobStatus = (id, status, token) => api(`/api/driver/jobs/${id}/status`, { method: 'POST', body: { status }, token });
+export const sendLocation = (id, position, token) => api(`/api/driver/jobs/${id}/location`, { method: 'POST', body: position, token });
+export const getTracking = (id, token) => api(`/api/bookings/${id}/tracking`, { token });
+export const readNotification = (id, token) => api(`/api/notifications/${id}/read`, { method: 'POST', token });
+export const getCustomerHome = (token) => api('/api/customer/home', { token });

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { getMe } from './src/api';
@@ -15,9 +15,13 @@ import AgenciesScreen from './src/screens/AgenciesScreen';
 import BookingScreen from './src/screens/BookingScreen';
 import PaymentScreen from './src/screens/PaymentScreen';
 import MyBookingsScreen from './src/screens/MyBookingsScreen';
+import TrackingScreen from './src/screens/TrackingScreen';
+import NotificationsScreen from './src/screens/NotificationsScreen';
+import DriverJobScreen from './src/screens/DriverJobScreen';
+import { LiveProvider, useLive } from './src/live/LiveContext';
 
 // Screens: loading | welcome | login | register | home | details (C4) | estimate (C5) | agencies (C6)
-//          | book (C7) | pay (C8) | bookings (My Bookings)
+//          | book (C7) | pay (C8) | bookings (My Bookings) | track (C9) | notifications (C11) | job (D2–D4)
 export default function App() {
   const [screen, setScreen] = useState('loading');
   const [session, setSession] = useState(null);
@@ -25,6 +29,8 @@ export default function App() {
   const [notice, setNotice] = useState('');
   const [payTarget, setPayTarget] = useState(null); // booking being paid
   const [banner, setBanner] = useState('');
+  const [params, setParams] = useState({}); // { bookingId } for track, { jobId } for job
+  const navigate = useCallback((next, p = {}) => { setParams(p); setScreen(next); }, []);
 
   // On start, restore a saved login and check it is still valid.
   useEffect(() => {
@@ -134,16 +140,28 @@ export default function App() {
     case 'bookings':
       content = (
         <MyBookingsScreen session={session} banner={banner} onBack={() => setScreen('home')}
-          onPay={(b) => { setPayTarget(b); setScreen('pay'); }} onNewEstimate={startEstimate} />
+          onPay={(b) => { setPayTarget(b); setScreen('pay'); }} onNewEstimate={startEstimate}
+          onTrack={(b) => navigate('track', { bookingId: b.id, back: 'bookings' })} />
       );
       break;
+    case 'track':
+      content = <TrackingScreen session={session} bookingId={params.bookingId} onBack={() => setScreen(params.back || 'home')} />;
+      break;
+    case 'notifications':
+      content = <NotificationsScreen session={session} onBack={() => setScreen('home')} />;
+      break;
+    case 'job':
+      content = <DriverJobScreen key={params.jobId} session={session} jobId={params.jobId} onBack={() => setScreen('home')} />;
+      break;
     default:
-      content = <HomeScreen session={session} onLogout={logout} onStartEstimate={startEstimate} onMyBookings={() => openBookings()} />;
+      content = <HomeScreen session={session} onLogout={logout} onStartEstimate={startEstimate} onMyBookings={() => openBookings()} onNavigate={navigate} />;
   }
 
   return (
     <SafeAreaProvider>
+      <LiveProvider token={session?.token}>
       <SafeAreaView style={styles.safe}>
+        {session && <InAppBanner onOpen={() => navigate('notifications')} />}
         <StatusBar style="dark" />
         <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
           {screen === 'welcome' ? (
@@ -153,7 +171,26 @@ export default function App() {
           )}
         </KeyboardAvoidingView>
       </SafeAreaView>
+      </LiveProvider>
     </SafeAreaProvider>
+  );
+}
+
+// Pop-down banner for each new notification (PB-12: delivered within 5 seconds).
+function InAppBanner({ onOpen }) {
+  const [note, setNote] = useState(null);
+  useLive((type, data) => { if (type === 'notification') setNote({ ...data, key: Date.now() }); });
+  useEffect(() => {
+    if (!note) return undefined;
+    const t = setTimeout(() => setNote(null), 5000);
+    return () => clearTimeout(t);
+  }, [note]);
+  if (!note) return null;
+  return (
+    <Pressable style={styles.banner} onPress={() => { setNote(null); onOpen(); }} accessibilityRole="button">
+      <Text style={styles.bannerTitle}>{note.title}</Text>
+      <Text style={styles.bannerText} numberOfLines={2}>{note.message}</Text>
+    </Pressable>
   );
 }
 
@@ -161,4 +198,7 @@ const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: '#FFFFFF' },
   flex: { flex: 1 },
   pad: { padding: 22, paddingBottom: 40 },
+  banner: { position: 'absolute', top: 8, left: 12, right: 12, zIndex: 20, backgroundColor: '#0F1D3D', borderRadius: 14, padding: 14, elevation: 6 },
+  bannerTitle: { color: '#fff', fontWeight: '800', fontSize: 14 },
+  bannerText: { color: '#CBD5E1', fontSize: 13, marginTop: 2 },
 });
