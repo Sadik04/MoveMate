@@ -20,7 +20,7 @@ export default function AgencyAssign({ token }) {
 
   useEffect(() => { load(); }, [load]);
 
-  const bookings = (list?.requests || []).filter((b) => view === 'to_assign' || b.assignment);
+  const bookings = (list?.requests || []).filter((b) => view === 'to_assign' || b.assignment?.driver);
 
   return (
     <>
@@ -51,9 +51,9 @@ export default function AgencyAssign({ token }) {
                 <h3>{b.bookingNo} · {b.customer.name}</h3>
                 <p className="muted">{prettyDate(b.moveDate)} at {b.moveTime} · {b.pickup.address} → {b.dropoff.address}</p>
               </div>
-              {b.assignment
-                ? <span className="status ok">{b.assignment.vehicle.plateNo} · {b.assignment.driver?.name}</span>
-                : <span className="status warn">Needs a truck</span>}
+              {b.assignment?.driver
+                ? <span className="status ok">{b.assignment.vehicle.plateNo} · {b.assignment.driver.name}{b.assignment.driverResponse === 'awaiting' ? ' · waiting for driver' : ''}</span>
+                : <span className="status warn">{b.assignment ? 'Needs a driver' : 'Needs a truck'}</span>}
             </div>
             <div className="booking-facts">
               <div><span>Load</span><strong>{b.homeType} · {b.loadM3} m³</strong></div>
@@ -61,13 +61,16 @@ export default function AgencyAssign({ token }) {
               <div><span>Crew</span><strong>{b.crewSize} packers</strong></div>
               <div><span>Price</span><strong>{taka(b.totalPrice)}</strong></div>
             </div>
+            {b.assignment?.driverRejectReason && !b.assignment.driver && (
+              <div className="alert">Driver declined: “{b.assignment.driverRejectReason}”. Choose another driver.</div>
+            )}
             {openId === b.id
               ? <AllocationPanel booking={b} token={token} onClose={() => setOpenId(null)} onAssigned={() => { setOpenId(null); load(); }} />
-              : (
+              : b.status === 'confirmed' ? (
                 <button type="button" className="btn btn-primary" onClick={() => setOpenId(b.id)}>
-                  {b.assignment ? 'Change truck or driver' : 'Find nearest truck'}
+                  {b.assignment?.driver ? 'Change truck or driver' : 'Find nearest truck'}
                 </button>
-              )}
+              ) : <p className="muted small">On the road ({b.transit?.label}). Truck and driver can no longer be changed.</p>}
           </article>
         ))}
       </div>

@@ -1,68 +1,117 @@
-import { useCallback, useEffect, useState } from 'react';
-import { api, getNotifications, readAllNotifications } from '../api.js';
-import { prettyDate, timeAgo } from '../format.js';
+import { useCallback, useState } from 'react';
+import { acceptJob, getDriverJobs, rejectJob } from '../api.js';
+import { prettyDate } from '../format.js';
+import { useLiveRefresh } from '../components/live/LiveContext.jsx';
+import StageBadge from '../components/booking/StageBadge.jsx';
 import AccessCheck from '../components/AccessCheck.jsx';
 
-// Screen D1 - Assigned jobs. New assignments from the agency (Sprint 4) appear here within 5 seconds.
-export default function DriverHome({ token, profile }) {
-  const [jobs, setJobs] = useState(null);
-  const [notes, setNotes] = useState({ unread: 0, notifications: [] });
+// Screen D1 - Assigned jobs (PB-10). New dispatches have Accept / Reject; others open the job.
+export default function DriverHome({ token, profile, onNavigate }) {
+  const [data, setData] = useState(null);
   const [error, setError] = useState('');
+  const [rejecting, setRejecting] = useState(null);
+  const [reason, setReason] = useState('');
+  const [busy, setBusy] = useState(false);
 
   const load = useCallback(async () => {
     try {
-      const [j, n] = await Promise.all([api('/api/driver/jobs', { token }), getNotifications(token)]);
-      setJobs(j.jobs);
-      setNotes(n);
+      setData(await getDriverJobs(token));
       setError('');
     } catch (err) {
       setError(err.message);
     }
   }, [token]);
+  useLiveRefresh(load);
 
-  useEffect(() => {
-    load();
-    const t = setInterval(load, 5000);
-    return () => clearInterval(t);
-  }, [load]);
+  async function accept(job) {
+    setBusy(true);
+    try {
+      await acceptJob(job.id, token);
+      onNavigate('job', { jobId: job.id });
+    } catch (err) {
+      setError(err.message);
+      load();
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function reject(job) {
+    setBusy(true);
+    try {
+      await rejectJob(job.id, reason, token);
+      setRejecting(null);
+      setReason('');
+      load();
+    } catch (err) {
+      setError(err.fields?.reason || err.message);
+    } finally {
+      setBusy(false);
+    }
+  }
 
   return (
     <>
       <div className="page-head">
         <h1>My jobs</h1>
-        <p className="muted">
-          Screen D1 · Drivers mainly use the mobile app
-          {profile?.licenseNo && <> · Licence {profile.licenseNo}</>}
-        </p>
+        <p className="muted">Screen D1 · Drivers mainly use the mobile app{profile?.licenseNo && <> · Licence {profile.licenseNo}</>}</p>
       </div>
-      {error && <div className="alert">{error}</div>}
+      {error && <div className="alert" role="alert">{error}</div>}
 
-      {notes.notifications.length > 0 && (
+      {data && data.jobs.length === 0 && (
+        <section className="card empty"><strong>No jobs assigned.</strong><p className="muted">New jobs from your agency appear here straight away.</p></section>
+      )}
+      <div className="booking-list">
+        {(data?.jobs || []).map((j) => (
+          <article key={j.id} className={`card booking${j.needsResponse ? ' new-job' : ''}`}>
+            <div className="booking-top">
+              <div>
+                <h3>{j.bookingNo} · {prettyDate(j.moveDate)} at {j.moveTime}</h3>
+                <p className="muted">{j.pickup.address} → {j.dropoff.address}</p>
+              </div>
+              {j.needsResponse ? <span className="status warn">New dispatch</span> : <StageBadge stage={j.status} />}
+            </div>
+            <div className="booking-facts">
+              <div><span>Load</span><strong>{j.homeType} · {j.loadM3} m³</strong></div>
+              <div><span>Truck</span><strong>{j.vehiclePlate}</strong></div>
+              <div><span>Crew</span><strong>{j.crewSize} packers</strong></div>
+              <div><span>Customer</span><strong>{j.customer.name}</strong></div>
+            </div>
+            {j.needsResponse && rejecting !== j.id && (
+              <div className="actions">
+                <button type="button" className="btn btn-ok" disabled={busy} onClick={() => accept(j)}>Accept job</button>
+                <button type="button" className="btn btn-danger-outline" disabled={busy} onClick={() => { setRejecting(j.id); setReason(''); }}>Reject</button>
+              </div>
+            )}
+            {rejecting === j.id && (
+              <div className="reject-box">
+                <label className="field">
+                  <span>Why can’t you take this job? (the agency will see this)</span>
+                  <input value={reason} onChange={(e) => setReason(e.target.value)} placeholder="e.g. Truck needs repair today" autoFocus />
+                </label>
+                <div className="actions">
+                  <button type="button" className="btn btn-danger" disabled={busy || reason.trim().length < 5} onClick={() => reject(j)}>Send rejection</button>
+                  <button type="button" className="btn btn-ghost" onClick={() => setRejecting(null)}>Cancel</button>
+                </div>
+              </div>
+            )}
+            {!j.needsResponse && (
+              <button type="button" className="btn btn-primary fit" onClick={() => onNavigate('job', { jobId: j.id })}>Open job</button>
+            )}
+          </article>
+        ))}
+      </div>
+
+      {data?.completed?.length > 0 && (
         <section className="card">
-          <div className="card-head">
-            <h3>Updates {notes.unread > 0 && <span className="count-pill">{notes.unread} new</span>}</h3>
-            {notes.unread > 0 && <button type="button" className="link-btn" onClick={async () => { await readAllNotifications(token); load(); }}>Mark all as read</button>}
-          </div>
+          <div className="card-head"><h3>Recently completed</h3></div>
           <ul className="updates">
-            {notes.notifications.slice(0, 5).map((n) => (
-              <li key={n.id} className={n.isRead ? '' : 'unread'}><strong>{n.title}</strong><span>{n.message}</span><small>{timeAgo(n.createdAt)}</small></li>
+            {data.completed.map((j) => (
+              <li key={j.id}><strong>{j.bookingNo} · {prettyDate(j.moveDate)}</strong><span>{j.pickup.areaName} → {j.dropoff.areaName}{j.invoice ? ` · ${j.invoice.invoiceNo}` : ''}</span></li>
             ))}
           </ul>
         </section>
       )}
-
-      <section className="card">
-        <div className="card-head"><h3>Assigned jobs</h3></div>
-        {jobs && jobs.length === 0 && <p className="muted">No jobs assigned yet. Your agency assigns jobs from the Assign page.</p>}
-        {(jobs || []).map((j) => (
-          <div key={j.id} className="job">
-            <strong>{j.bookingNo} · {prettyDate(j.moveDate)} at {j.moveTime}</strong>
-            <span>{j.pickup} → {j.dropoff}</span>
-            <span className="muted">Truck {j.vehiclePlate} · {j.loadM3} m³ · {j.crewSize} packers · Customer {j.customer.phone}</span>
-          </div>
-        ))}
-        <p className="muted small">Accepting a dispatch and updating the transit status come in Sprint 5.</p>
-      </section>
       <AccessCheck token={token} />
     </>
   );

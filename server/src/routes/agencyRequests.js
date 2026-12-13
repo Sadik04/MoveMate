@@ -15,7 +15,7 @@ const VIEWS = {
   accepted: "b.agency_response = 'accepted' AND b.status NOT IN ('cancelled')",
   declined: "b.agency_response = 'rejected'",
   // Sprint 4: accepted, settled bookings that still need a truck and driver (screen A3)
-  to_assign: "b.agency_response = 'accepted' AND b.status = 'confirmed' AND b.vehicle_id IS NULL",
+  to_assign: "b.agency_response = 'accepted' AND b.status = 'confirmed' AND (b.vehicle_id IS NULL OR b.driver_id IS NULL)",
   all: 'true',
 };
 

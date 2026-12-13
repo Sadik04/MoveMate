@@ -25,7 +25,7 @@ function estimateRoad(from, to) {
   };
 }
 
-async function googleRoute(from, to, apiKey) {
+async function googleRoute(from, to, apiKey, { polyline = false } = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 3000);
   try {
@@ -35,7 +35,7 @@ async function googleRoute(from, to, apiKey) {
       headers: {
         'Content-Type': 'application/json',
         'X-Goog-Api-Key': apiKey,
-        'X-Goog-FieldMask': 'routes.distanceMeters,routes.duration',
+        'X-Goog-FieldMask': `routes.distanceMeters,routes.duration${polyline ? ',routes.polyline.encodedPolyline' : ''}`,
       },
       body: JSON.stringify({
         origin: { location: { latLng: { latitude: from.lat, longitude: from.lng } } },
@@ -51,17 +51,18 @@ async function googleRoute(from, to, apiKey) {
       distanceKm: Math.round(route.distanceMeters / 100) / 10,
       durationMin: Math.round(Number.parseInt(route.duration, 10) / 60),
       source: 'google',
+      polyline: route.polyline?.encodedPolyline || null, // the real road route, drawn on the map
     };
   } finally {
     clearTimeout(timer);
   }
 }
 
-async function getRoute(from, to) {
+async function getRoute(from, to, options = {}) {
   const apiKey = process.env.GOOGLE_MAPS_API_KEY;
   if (apiKey) {
     try {
-      return await googleRoute(from, to, apiKey);
+      return await googleRoute(from, to, apiKey, options);
     } catch (err) {
       console.warn(`Google Routes failed (${err.message}); using estimated distance.`);
     }

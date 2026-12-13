@@ -21,11 +21,20 @@ router.get('/customer/home', only('customer'), async (req, res) => {
        FROM bookings WHERE customer_id = $1`,
     [req.user.id],
   );
+  // The booking to show on the home card: one on the road first, then the next move.
+  const active = await db.query(
+    `${BOOKING_SELECT}
+      WHERE b.customer_id = $1 AND b.status NOT IN ('completed', 'cancelled') AND b.agency_response <> 'rejected'
+      ORDER BY (b.status IN ('dispatched', 'arrived_at_pickup', 'in_transit')) DESC, b.move_date
+      LIMIT 1`,
+    [req.user.id],
+  );
   res.json({
     screen: 'C3 Home',
     greeting: `Hi, ${req.user.full_name.split(' ')[0]}`,
     activeBookings: toInt(rows[0].active),
     totalBookings: toInt(rows[0].total),
+    activeBooking: active.rows[0] ? toBooking(active.rows[0]) : null,
   });
 });
 
@@ -40,7 +49,7 @@ router.get('/agency/dashboard', only('agency_staff'), async (req, res) => {
   if (!agency.rows[0]) return res.status(404).json({ error: 'Not Found', message: 'No agency linked to this account.' });
   const agencyId = agency.rows[0].id;
 
-  const [fleet, requests] = await Promise.all([
+  const [fleet, requests, revenue, live, recent] = await Promise.all([
     db.query(
       `SELECT count(*) AS total, count(*) FILTER (WHERE status = 'available') AS available
          FROM vehicles WHERE agency_id = $1`,
@@ -52,6 +61,20 @@ router.get('/agency/dashboard', only('agency_staff'), async (req, res) => {
          FROM bookings WHERE agency_id = $1`,
       [agencyId],
     ),
+    db.query(
+      `SELECT COALESCE(sum(total_price), 0) AS total,
+              COALESCE(sum(total_price) FILTER (WHERE completed_at >= date_trunc('month', now())), 0) AS month,
+              count(*) AS jobs
+         FROM bookings WHERE agency_id = $1 AND status = 'completed'`,
+      [agencyId],
+    ),
+    // Sprint 5: jobs on the road right now (updates live, screen A1)
+    db.query(
+      `${BOOKING_SELECT} WHERE b.agency_id = $1 AND b.status IN ('dispatched', 'arrived_at_pickup', 'in_transit')
+        ORDER BY b.status_updated_at DESC NULLS LAST LIMIT 10`,
+      [agencyId],
+    ),
+    db.query(`${BOOKING_SELECT} WHERE b.agency_id = $1 ORDER BY b.created_at DESC LIMIT 6`, [agencyId]),
   ]);
 
   res.json({
@@ -59,35 +82,13 @@ router.get('/agency/dashboard', only('agency_staff'), async (req, res) => {
     agency: { id: agencyId, name: agency.rows[0].name, verificationStatus: agency.rows[0].verification_status },
     vehicles: { total: toInt(fleet.rows[0].total), available: toInt(fleet.rows[0].available) },
     requests: { pending: toInt(requests.rows[0].pending), active: toInt(requests.rows[0].active) },
+    revenue: { total: Number(revenue.rows[0].total), thisMonth: Number(revenue.rows[0].month), completedJobs: toInt(revenue.rows[0].jobs) },
+    liveJobs: live.rows.map(toBooking),
+    recent: recent.rows.map(toBooking),
   });
 });
 
-/** GET /api/driver/jobs  (screen D1) - jobs assigned to this driver */
-router.get('/driver/jobs', only('driver'), async (req, res) => {
-  const { rows } = await db.query(
-    `${BOOKING_SELECT}
-      WHERE b.driver_id = $1 AND b.status NOT IN ('completed', 'cancelled')
-      ORDER BY b.move_date
-      LIMIT 20`,
-    [req.user.id],
-  );
-  res.json({
-    screen: 'D1 Assigned Jobs',
-    jobs: rows.map(toBooking).map((j) => ({
-      id: j.id,
-      bookingNo: j.bookingNo,
-      pickup: j.pickup.address,
-      dropoff: j.dropoff.address,
-      moveDate: j.moveDate,
-      moveTime: j.moveTime,
-      status: j.status,
-      loadM3: j.loadM3,
-      crewSize: j.crewSize,
-      vehiclePlate: j.assignment?.vehicle.plateNo,
-      customer: j.customer,
-    })),
-  });
-});
+// GET /api/driver/jobs moved to routes/driver.js in Sprint 5.
 
 /** GET /api/admin/overview */
 router.get('/admin/overview', only('admin'), async (req, res) => {

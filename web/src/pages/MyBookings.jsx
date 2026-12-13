@@ -1,11 +1,13 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { getMyBookings, getNotifications, readAllNotifications } from '../api.js';
 import { taka, prettyDate, PAYMENT_LABEL, timeAgo } from '../format.js';
 import StageBadge from '../components/booking/StageBadge.jsx';
 import PaymentPanel from '../components/booking/PaymentPanel.jsx';
+import TransitStepper from '../components/live/TransitStepper.jsx';
+import { useLiveRefresh } from '../components/live/LiveContext.jsx';
 
-// "My Bookings" (PB-05) with live updates from the agency (PB-07). Refreshes every 5 seconds.
-export default function MyBookings({ token, onStartEstimate }) {
+// "My Bookings" (PB-05) with live updates from the agency and driver (PB-07, PB-10, PB-12).
+export default function MyBookings({ token, onStartEstimate, onNavigate }) {
   const [bookings, setBookings] = useState(null);
   const [notes, setNotes] = useState({ unread: 0, notifications: [] });
   const [paying, setPaying] = useState(null);
@@ -22,11 +24,7 @@ export default function MyBookings({ token, onStartEstimate }) {
     }
   }, [token]);
 
-  useEffect(() => {
-    load();
-    const timer = setInterval(load, 5000);
-    return () => clearInterval(timer);
-  }, [load]);
+  useLiveRefresh(load, { types: ['notification', 'booking', 'read'] });
 
   if (paying) {
     return (
@@ -105,6 +103,16 @@ export default function MyBookings({ token, onStartEstimate }) {
                 <strong>Truck {b.assignment.vehicle.plateNo}</strong> ({b.assignment.vehicle.label})
                 {b.assignment.driver && <> · Driver <strong>{b.assignment.driver.name}</strong> · {b.assignment.driver.phone}</>}
               </div>
+            )}
+            {b.transit && <TransitStepper status={b.status} />}
+            {b.trackingActive && (
+              <button type="button" className="btn btn-primary fit" onClick={() => onNavigate('track', { bookingId: b.id })}>Track live</button>
+            )}
+            {b.invoice && (
+              <p className="ok-note">
+                Invoice {b.invoice.invoiceNo}: total {taka(b.invoice.total)} · paid {taka(b.invoice.advancePaid)} · balance {taka(b.invoice.balanceDue)}.
+                {' '}Download and rating come in Sprint 6.
+              </p>
             )}
             {b.stage === 'awaiting_payment' && (
               <button type="button" className="btn btn-primary" onClick={() => setPaying(b)}>

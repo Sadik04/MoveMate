@@ -10,6 +10,8 @@ const agencyRequestRoutes = require('./routes/agencyRequests');
 const notificationRoutes = require('./routes/notifications');
 const agencyFleetRoutes = require('./routes/agencyFleet');
 const allocationRoutes = require('./routes/allocation');
+const driverRoutes = require('./routes/driver');
+const mapsRoutes = require('./routes/maps');
 
 const app = express();
 
@@ -43,6 +45,8 @@ app.use('/api', agencyRequestRoutes);
 app.use('/api', notificationRoutes);
 app.use('/api', agencyFleetRoutes);
 app.use('/api', allocationRoutes);
+app.use('/api', driverRoutes);
+app.use('/api', mapsRoutes);
 
 // 404 for unknown routes
 app.use((req, res) => {

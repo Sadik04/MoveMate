@@ -16,20 +16,35 @@ function query(text, params) {
   return pool.query(text, params);
 }
 
-/** Run several queries in one transaction. The callback gets a client. */
+/**
+ * Run several queries in one transaction. The callback gets a client.
+ * client.afterCommit(fn) runs fn only once the transaction is saved
+ * (used to send live updates and push notifications for committed data).
+ */
 async function withTransaction(callback) {
   const client = await pool.connect();
+  const hooks = [];
+  client.afterCommit = (fn) => hooks.push(fn);
+  let result;
   try {
     await client.query('BEGIN');
-    const result = await callback(client);
+    result = await callback(client);
     await client.query('COMMIT');
-    return result;
   } catch (err) {
     await client.query('ROLLBACK');
     throw err;
   } finally {
+    delete client.afterCommit;
     client.release();
   }
+  for (const fn of hooks) {
+    try {
+      fn();
+    } catch (err) {
+      console.error('afterCommit hook failed:', err.message);
+    }
+  }
+  return result;
 }
 
 module.exports = { pool, query, withTransaction };

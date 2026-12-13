@@ -323,3 +323,55 @@ CREATE INDEX IF NOT EXISTS idx_agency_documents_agency ON agency_documents (agen
 
 DROP TRIGGER IF EXISTS trg_vehicles_updated ON vehicles;
 CREATE TRIGGER trg_vehicles_updated BEFORE UPDATE ON vehicles FOR EACH ROW EXECUTE FUNCTION set_updated_at();
+
+-- =====================================================================
+-- Sprint 5 upgrade: driver dispatch & transit status, live GPS tracking,
+-- real-time / push notifications and automatic invoice creation.
+-- Safe on new and existing databases.
+-- =====================================================================
+ALTER TABLE bookings
+  ADD COLUMN IF NOT EXISTS driver_response      varchar(10) CHECK (driver_response IN ('awaiting', 'accepted', 'rejected')),
+  ADD COLUMN IF NOT EXISTS driver_responded_at  timestamptz,
+  ADD COLUMN IF NOT EXISTS driver_reject_reason text,
+  ADD COLUMN IF NOT EXISTS status_updated_at    timestamptz,
+  ADD COLUMN IF NOT EXISTS completed_at         timestamptz;
+
+-- One row per booking while the truck is on the way (created when the driver accepts).
+ALTER TABLE tracking_sessions
+  ADD COLUMN IF NOT EXISTS vehicle_id   uuid REFERENCES vehicles (id) ON DELETE SET NULL,
+  ADD COLUMN IF NOT EXISTS target       varchar(10) NOT NULL DEFAULT 'pickup' CHECK (target IN ('pickup', 'dropoff')),
+  ADD COLUMN IF NOT EXISTS eta_min      integer,
+  ADD COLUMN IF NOT EXISTS distance_km  numeric(6,1),
+  ADD COLUMN IF NOT EXISTS eta_source   varchar(20),
+  ADD COLUMN IF NOT EXISTS eta_calc_at  timestamptz,
+  ADD COLUMN IF NOT EXISTS started_at   timestamptz NOT NULL DEFAULT now(),
+  ADD COLUMN IF NOT EXISTS ended_at     timestamptz,
+  ADD COLUMN IF NOT EXISTS is_active    boolean NOT NULL DEFAULT true;
+
+-- Created automatically when the driver taps "Completed" (shown in full in Sprint 6).
+ALTER TABLE invoices
+  ADD COLUMN IF NOT EXISTS advance_paid numeric(10,2) NOT NULL DEFAULT 0 CHECK (advance_paid >= 0),
+  ADD COLUMN IF NOT EXISTS balance_due  numeric(10,2) NOT NULL DEFAULT 0 CHECK (balance_due >= 0);
+
+-- Firebase Cloud Messaging device tokens (web browsers, phones).
+CREATE TABLE IF NOT EXISTS push_tokens (
+  token        varchar(512) PRIMARY KEY,
+  user_id      uuid NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  platform     varchar(10) NOT NULL DEFAULT 'web' CHECK (platform IN ('web', 'android', 'ios')),
+  created_at   timestamptz NOT NULL DEFAULT now(),
+  last_seen_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_push_tokens_user ON push_tokens (user_id);
+
+ALTER TABLE notifications
+  ADD COLUMN IF NOT EXISTS push_status varchar(12);  -- sent | no_device | off | failed
+
+CREATE INDEX IF NOT EXISTS idx_bookings_driver_status ON bookings (driver_id, status);
+
+-- Sprint 5 (live GPS with Google Maps): road route of the current leg and GPS details.
+ALTER TABLE tracking_sessions
+  ADD COLUMN IF NOT EXISTS route_polyline text,           -- Google encoded polyline, truck → next stop
+  ADD COLUMN IF NOT EXISTS heading        smallint CHECK (heading BETWEEN 0 AND 359),
+  ADD COLUMN IF NOT EXISTS speed_kmh      numeric(5,1) CHECK (speed_kmh >= 0),
+  ADD COLUMN IF NOT EXISTS accuracy_m     integer CHECK (accuracy_m >= 0),
+  ADD COLUMN IF NOT EXISTS gps_source     varchar(10);    -- device | demo

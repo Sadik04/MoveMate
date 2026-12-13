@@ -20,8 +20,10 @@ export async function api(path, { method = 'GET', body, token } = {}) {
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
       body: body ? JSON.stringify(body) : undefined,
+      signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined,
     });
-  } catch {
+  } catch (err) {
+    if (err?.name === 'TimeoutError') throw new ApiError(0, { message: 'The server took too long to answer. Please try again.' });
     throw new ApiError(0, { message: 'Cannot reach the MoveMate server. Is it running on port 5000?' });
   }
   let data = null;
@@ -81,3 +83,13 @@ export async function openDocument(id, token) {
   if (win) win.location.href = url;
   else window.location.href = url;
 }
+
+// ---- Sprint 5: driver jobs & transit, live tracking, notifications ----
+export const getDriverJobs = (token) => api('/api/driver/jobs', { token });
+export const getDriverJob = (id, token) => api(`/api/driver/jobs/${id}`, { token });
+export const acceptJob = (id, token) => api(`/api/driver/jobs/${id}/accept`, { method: 'POST', token });
+export const rejectJob = (id, reason, token) => api(`/api/driver/jobs/${id}/reject`, { method: 'POST', body: { reason }, token });
+export const setJobStatus = (id, status, token) => api(`/api/driver/jobs/${id}/status`, { method: 'POST', body: { status }, token });
+export const sendLocation = (id, position, token) => api(`/api/driver/jobs/${id}/location`, { method: 'POST', body: position, token });
+export const getTracking = (id, token) => api(`/api/bookings/${id}/tracking`, { token });
+export const readNotification = (id, token) => api(`/api/notifications/${id}/read`, { method: 'POST', token });

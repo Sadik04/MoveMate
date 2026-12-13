@@ -6,7 +6,7 @@ const db = require('../db');
 const { authenticate, authorize } = require('../middleware/auth');
 const { requireAgency } = require('../services/agency');
 const { getRoute } = require('../services/distance');
-const { findBooking, notify } = require('../services/bookings');
+const { findBooking, notify, publishBookingChange, agencyStaffIds } = require('../services/bookings');
 const { areaById, VEHICLES } = require('../data/catalog');
 const { UUID_RE } = require('../utils/estimateValidation');
 
@@ -134,15 +134,18 @@ router.post('/agency/requests/:id/assign', staff, async (req, res) => {
   if (driver.busy) return res.status(409).json({ error: 'Conflict', message: `${driver.name} already has a job that day.` });
 
   const previousDriverId = booking.assignment?.driver?.id;
+  const staffIds = await agencyStaffIds(db, req.agencyId);
   await db.withTransaction(async (client) => {
     await client.query(
-      'UPDATE bookings SET vehicle_id = $2, driver_id = $3, assigned_at = now() WHERE id = $1',
+      `UPDATE bookings SET vehicle_id = $2, driver_id = $3, assigned_at = now(),
+              driver_response = 'awaiting', driver_reject_reason = NULL, driver_responded_at = NULL
+        WHERE id = $1`,
       [booking.id, vehicle.id, driver.id],
     );
     await notify(
       client, [driver.id],
       `New job ${booking.bookingNo}`,
-      `${booking.moveDate} at ${booking.moveTime}: ${booking.pickup.address} → ${booking.dropoff.address}. Truck ${vehicle.plateNo}, ${booking.crewSize} packers. Customer: ${booking.customer.phone}.`,
+      `Please accept or reject. ${booking.moveDate} at ${booking.moveTime}: ${booking.pickup.address} → ${booking.dropoff.address}. Truck ${vehicle.plateNo}, ${booking.crewSize} packers. Customer: ${booking.customer.phone}.`,
       booking.id,
     );
     if (previousDriverId && previousDriverId !== driver.id) {
@@ -154,6 +157,7 @@ router.post('/agency/requests/:id/assign', staff, async (req, res) => {
       `${vehicle.label} ${vehicle.plateNo} with driver ${driver.name} (${driver.phone}) will come on ${booking.moveDate} at ${booking.moveTime}.`,
       booking.id,
     );
+    publishBookingChange(client, booking, staffIds, { alsoNotify: [driver.id] });
   });
 
   return res.json({ booking: await findBooking('b.id = $1', [booking.id]) });

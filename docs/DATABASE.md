@@ -184,6 +184,16 @@ erDiagram
 - **`bookings`:** `assigned_at`. `vehicle_id` and `driver_id` are now filled in when the agency assigns a truck.
 - The database now has **14 tables**.
 
+## Sprint 5 changes
+
+- **`bookings`:** `driver_response` (awaiting / accepted / rejected), `driver_responded_at`, `driver_reject_reason`, `status_updated_at`, `completed_at`. The status now moves through `dispatched → arrived_at_pickup → in_transit → completed` (the values were already in `booking_status`).
+- **`tracking_sessions`** (one row per trip, created when the driver accepts): last truck position, `target` (pickup or drop-off), `eta_min`, `distance_km`, `eta_source` (google / estimated), `eta`, `eta_calc_at`, `started_at`, `ended_at`, `is_active`.
+- **`invoices`:** `advance_paid` and `balance_due`. Created automatically on "Completed".
+- **`tracking_sessions`** also keeps `route_polyline` (Google road route of the current leg), `heading`, `speed_kmh`, `accuracy_m` and `gps_source` (device / demo) from the driver's phone.
+- **`push_tokens`** (new table): Firebase Cloud Messaging device tokens per user (`token`, `user_id`, `platform`).
+- **`notifications`:** `push_status` (sent / no_device / failed).
+- The database now has **15 tables**.
+
 ## Commands
 
 | Command (run in `server/`) | What it does |
