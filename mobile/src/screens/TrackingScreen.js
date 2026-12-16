@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Linking, StyleSheet, Text, View } from 'react-native';
-import { getTracking } from '../api';
+import { getMyBookings, getTracking } from '../api';
 import { BackHeader, Button, ErrorBox } from '../components/ui';
 import LiveMap from '../components/LiveMap';
 import Stepper from '../components/Stepper';
@@ -9,13 +9,30 @@ import { ETA_SOURCE } from '../flow';
 import { colors } from '../theme';
 
 // Screen C9 - Live tracking (PB-11). The truck moves on each live GPS event; also refreshes every 8 s.
-export default function TrackingScreen({ session, bookingId, onBack }) {
+export default function TrackingScreen({ session, bookingId: givenId, onBack }) {
+  // Opened from "Track my move" without a booking: pick the move that is on the road now.
+  const [bookingId, setBookingId] = useState(givenId || null);
+  const [nothing, setNothing] = useState(null);
+  useEffect(() => {
+    if (givenId) return undefined;
+    const find = () => getMyBookings(session.token).then(({ bookings }) => {
+      const live = bookings.find((b) => b.trackingActive);
+      if (live) { setBookingId(live.id); setNothing(null); return; }
+      const next = bookings.find((b) => ['awaiting_payment', 'awaiting_agency', 'accepted'].includes(b.stage));
+      setNothing({ next });
+    }).catch(() => {});
+    find();
+    const t = setInterval(find, 8000); // starts tracking by itself when the driver accepts
+    return () => clearInterval(t);
+  }, [givenId, session.token]);
+
   const [t, setT] = useState(null);
   const [blocked, setBlocked] = useState(null);
   const [error, setError] = useState('');
   const [, tick] = useState(0);
 
   const load = useCallback(async () => {
+    if (!bookingId) return;
     try {
       const { tracking } = await getTracking(bookingId, session.token);
       setT(tracking);
@@ -57,7 +74,16 @@ export default function TrackingScreen({ session, bookingId, onBack }) {
       <BackHeader title={t ? `Track ${t.bookingNo}` : 'Live tracking'} onBack={onBack} />
       <Text style={styles.live}>{connected ? '● Live' : '○ Reconnecting…'}</Text>
       <ErrorBox message={error} />
-      {!t && !blocked && !error && <ActivityIndicator color={colors.blue} style={{ marginTop: 30 }} />}
+      {!bookingId && nothing && (
+        <View style={styles.card}>
+          <Text style={styles.title}>No move on the road right now</Text>
+          <Text style={styles.muted}>
+            Live tracking starts when your driver accepts the job and sets off. This screen opens the map by itself then.
+            {nothing.next ? ` Next move: ${nothing.next.bookingNo} on ${nothing.next.moveDate} at ${nothing.next.moveTime}.` : ' Book a move first.'}
+          </Text>
+        </View>
+      )}
+      {!t && !blocked && !error && (bookingId || !nothing) && <ActivityIndicator color={colors.blue} style={{ marginTop: 30 }} />}
       {blocked && (
         <View style={styles.card}>
           <Text style={styles.title}>{blocked.code === 'completed' ? 'Move completed' : 'Tracking has not started'}</Text>
