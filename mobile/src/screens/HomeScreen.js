@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { acceptJob, getCustomerHome, getDriverJobs, getNotifications, rejectJob } from '../api';
-import { API_URL } from '../config';
+import { API_URL, APP_VERSION } from '../config';
 import { Button, ErrorBox } from '../components/ui';
 import Stepper from '../components/Stepper';
 import { useLiveRefresh } from '../live/LiveContext';
@@ -53,6 +53,7 @@ export default function HomeScreen({ session, onLogout, onStartEstimate, onMyBoo
       )}
 
       <Button title="Log out" variant="outline" onPress={onLogout} />
+      <Text style={styles.version}>MoveMate {APP_VERSION}</Text>
     </View>
   );
 }
@@ -87,6 +88,8 @@ function CustomerHome({ data, onStartEstimate, onMyBookings, onNavigate }) {
         <Stat label="All bookings" value={data ? data.totalBookings : null} />
       </View>
       <Button title="My bookings" variant="outline" onPress={onMyBookings} />
+      <Button title={b?.trackingActive ? 'Track my move (live now)' : 'Track my move'} variant={b?.trackingActive ? 'primary' : 'outline'}
+        onPress={() => onNavigate('track', b?.trackingActive ? { bookingId: b.id } : {})} />
     </>
   );
 }
@@ -166,6 +169,7 @@ const styles = StyleSheet.create({
   cardTitle: { fontSize: 16, fontWeight: '800', color: colors.ink, marginBottom: 6 },
   cardText: { fontSize: 13.5, color: colors.muted, lineHeight: 19 },
   job: { paddingVertical: 10, borderTopWidth: 1, borderTopColor: colors.light },
+  version: { textAlign: 'center', color: '#9AA3B8', fontSize: 12, marginTop: 10 },
   newJob: { backgroundColor: '#FFFBEB', borderRadius: 10, paddingHorizontal: 8 },
   row: { flexDirection: 'row', gap: 10 },
   input: { height: 46, borderWidth: 1.5, borderColor: colors.line, borderRadius: 10, paddingHorizontal: 12, marginTop: 8, color: colors.ink },
