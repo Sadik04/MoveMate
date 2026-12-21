@@ -6,6 +6,7 @@ process.env.ESTIMATE_RATE_LIMIT = '1000';
 const { test, describe, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const app = require('../src/app');
+const { signUp } = require('./helpers');
 const db = require('../src/db');
 const { todayInDhaka } = require('../src/utils/estimateValidation');
 
@@ -122,7 +123,7 @@ describe('booking a move (PB-05)', () => {
     const mine = await call('GET', '/api/bookings', { token: customer });
     assert.ok(mine.body.bookings.some((b) => b.id === id));
 
-    const other = await call('POST', '/api/auth/register', {
+    const other = await signUp(call, {
       body: { fullName: 'Test Other', email: `test.other.${stamp}@example.com`, password: 'Secret123' },
     });
     assert.equal((await call('GET', `/api/bookings/${id}`, { token: other.body.token })).status, 404);
@@ -188,7 +189,7 @@ describe('agency requests (PB-07)', () => {
   });
 
   test('another agency cannot see or answer the request', async () => {
-    const other = await call('POST', '/api/auth/register', {
+    const other = await signUp(call, {
       body: { fullName: 'Test Staff', email: `test.staff.${stamp}@example.com`, password: 'Secret123', role: 'agency_staff', agencyName: 'Test Movers Sprint3' },
     });
     const list = await call('GET', '/api/agency/requests?view=all', { token: other.body.token });

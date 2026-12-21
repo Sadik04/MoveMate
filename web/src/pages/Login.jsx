@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { login } from '../api.js';
 import AuthLayout from './AuthLayout.jsx';
+import VerifyEmail from '../components/VerifyEmail.jsx';
 
 const DEMO = [
   ['Admin', 'admin@movemate.com', 'Admin@1234'],
@@ -16,6 +17,7 @@ export default function Login({ onAuthenticated, onShowRegister, notice, onShowE
   const [error, setError] = useState('');
   const [fields, setFields] = useState({});
   const [busy, setBusy] = useState(false);
+  const [pending, setPending] = useState(null); // account exists but the email is not verified yet
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -25,10 +27,19 @@ export default function Login({ onAuthenticated, onShowRegister, notice, onShowE
     try {
       onAuthenticated(await login(identifier.trim(), password));
     } catch (err) {
+      if (err.body?.code === 'EMAIL_NOT_VERIFIED') {
+        setPending(err.body);
+        setBusy(false);
+        return;
+      }
       setError(err.message);
       setFields(err.fields);
       setBusy(false);
     }
+  }
+
+  if (pending) {
+    return <VerifyEmail pending={pending} onAuthenticated={onAuthenticated} onBack={() => setPending(null)} />;
   }
 
   return (

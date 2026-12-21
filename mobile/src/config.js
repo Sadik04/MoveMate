@@ -14,4 +14,4 @@ function guessApiUrl() {
 export const API_URL = (process.env.EXPO_PUBLIC_API_URL || guessApiUrl()).replace(/\/$/, '');
 
 // Shown on the home screen so you can check which version the phone is running.
-export const APP_VERSION = '1.0 · Sprint 6';
+export const APP_VERSION = '1.1 · Sprint 6';

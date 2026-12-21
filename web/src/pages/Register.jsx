@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { getCatalog, register } from '../api.js';
 import AuthLayout from './AuthLayout.jsx';
+import VerifyEmail from '../components/VerifyEmail.jsx';
 
 const ROLES = [
   ['customer', 'Customer', 'Book and track moves'],
@@ -16,6 +17,7 @@ export default function Register({ onAuthenticated, onShowLogin, notice }) {
   const [fields, setFields] = useState({});
   const [busy, setBusy] = useState(false);
   const [areas, setAreas] = useState([]);
+  const [pending, setPending] = useState(null); // waiting for the emailed code
   useEffect(() => { getCatalog().then((c) => setAreas(c.areas)).catch(() => {}); }, []);
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
@@ -31,7 +33,13 @@ export default function Register({ onAuthenticated, onShowLogin, notice }) {
     if (body.role !== 'agency_staff' || !body.baseArea) delete body.baseArea;
     if (body.role !== 'driver') delete body.licenseNo;
     try {
-      onAuthenticated(await register(body));
+      const result = await register(body);
+      if (result.needsVerification) {
+        setPending(result);
+        setBusy(false);
+        return;
+      }
+      onAuthenticated(result);
     } catch (err) {
       setError(err.message);
       setFields(err.fields);
@@ -46,6 +54,10 @@ export default function Register({ onAuthenticated, onShowLogin, notice }) {
       {fields[key] && <small className="field-error">{fields[key]}</small>}
     </label>
   );
+
+  if (pending) {
+    return <VerifyEmail pending={pending} onAuthenticated={onAuthenticated} onBack={() => setPending(null)} />;
+  }
 
   return (
     <AuthLayout>

@@ -5,6 +5,7 @@ process.env.AUTH_RATE_LIMIT = '1000';
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const app = require('../src/app');
+const { signUp } = require('./helpers');
 const db = require('../src/db');
 
 let server;
@@ -54,8 +55,8 @@ test('health check reports the database is connected', async () => {
   assert.equal(r.body.database, 'connected');
 });
 
-test('register creates a customer and returns a token', async () => {
-  const r = await call('POST', '/api/auth/register', { body: newCustomer });
+test('register + email code creates a customer and logs them in', async () => {
+  const r = await signUp(call, { body: newCustomer });
   assert.equal(r.status, 201, JSON.stringify(r.body));
   assert.ok(r.body.token);
   assert.equal(r.body.user.role, 'customer');
@@ -70,13 +71,13 @@ test('password is stored hashed with bcrypt', async () => {
 });
 
 test('registering the same email again returns 409', async () => {
-  const r = await call('POST', '/api/auth/register', { body: newCustomer });
+  const r = await signUp(call, { body: newCustomer });
   assert.equal(r.status, 409);
   assert.ok(r.body.fields.email);
 });
 
 test('weak password and bad email are rejected with field errors', async () => {
-  const r = await call('POST', '/api/auth/register', {
+  const r = await signUp(call, {
     body: { fullName: 'X Y', email: 'not-an-email', password: 'short' },
   });
   assert.equal(r.status, 400);
@@ -85,7 +86,7 @@ test('weak password and bad email are rejected with field errors', async () => {
 });
 
 test('nobody can self-register as admin', async () => {
-  const r = await call('POST', '/api/auth/register', {
+  const r = await signUp(call, {
     body: { ...newCustomer, email: `test.admin.${stamp}@example.com`, phone: undefined, role: 'admin' },
   });
   assert.equal(r.status, 400);
@@ -93,7 +94,7 @@ test('nobody can self-register as admin', async () => {
 });
 
 test('agency staff registration also creates a pending agency', async () => {
-  const r = await call('POST', '/api/auth/register', {
+  const r = await signUp(call, {
     body: { fullName: 'Test Staff', email: `test.agency.${stamp}@example.com`, password: 'Secret123', role: 'agency_staff', agencyName: 'Test Agency Ltd.' },
   });
   assert.equal(r.status, 201, JSON.stringify(r.body));

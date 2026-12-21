@@ -6,7 +6,8 @@ const { authenticate } = require('../middleware/auth');
 const { rateLimit } = require('../middleware/rateLimit');
 const { signToken } = require('../utils/tokens');
 const { toPublicUser } = require('../utils/users');
-const { validateRegister, validateLogin, hasErrors } = require('../utils/validation');
+const { validateRegister, validateLogin, validateEmailCode, hasErrors } = require('../utils/validation');
+const verification = require('../services/emailVerification');
 
 const router = express.Router();
 const BCRYPT_ROUNDS = 12;
@@ -14,7 +15,12 @@ const BCRYPT_ROUNDS = 12;
 const DUMMY_HASH = bcrypt.hashSync('not-a-real-password-1', BCRYPT_ROUNDS);
 const authLimiter = rateLimit({ max: Number(process.env.AUTH_RATE_LIMIT) || 30 });
 
-const USER_COLUMNS = 'id, full_name, email, phone, role, is_active, created_at';
+const USER_COLUMNS = 'id, full_name, email, phone, role, is_active, email_verified, created_at';
+
+/** Extra fields for the app when the email still has to be verified (devCode only on a laptop / in tests). */
+function codeInfo(issued) {
+  return { retryAfter: issued.retryAfter, ...(issued.devCode ? { devCode: issued.devCode } : {}) };
+}
 
 /**
  * POST /api/auth/register
@@ -42,10 +48,10 @@ router.post('/register', authLimiter, async (req, res) => {
   try {
     const user = await db.withTransaction(async (client) => {
       const { rows } = await client.query(
-        `INSERT INTO users (full_name, email, phone, password_hash, role)
-         VALUES ($1, $2, $3, $4, $5)
+        `INSERT INTO users (full_name, email, phone, password_hash, role, email_verified)
+         VALUES ($1, $2, $3, $4, $5, $6)
          RETURNING ${USER_COLUMNS}`,
-        [data.fullName, data.email, data.phone, passwordHash, data.role],
+        [data.fullName, data.email, data.phone, passwordHash, data.role, !verification.isEnabled()],
       );
       const created = rows[0];
 
@@ -67,7 +73,21 @@ router.post('/register', authLimiter, async (req, res) => {
       return created;
     });
 
-    return res.status(201).json({ token: signToken(user), user: toPublicUser(user) });
+    if (user.email_verified) {
+      // Email verification is off (deployed without email settings): log in straight away as before.
+      return res.status(201).json({ token: signToken(user), user: toPublicUser(user) });
+    }
+    // No token yet: the account works once the code from the email is entered (POST /verify-email).
+    const issued = await verification.issueCode(user, { force: true });
+    return res.status(201).json({
+      needsVerification: true,
+      email: user.email,
+      user: toPublicUser(user),
+      message: issued.sent
+        ? `We sent a 6-digit code to ${user.email}. Enter it to finish creating your account.`
+        : 'Your account was created, but we could not send the code. Tap "Send a new code".',
+      ...codeInfo(issued),
+    });
   } catch (err) {
     if (err.code === '23505') { // unique_violation (e.g. same licence number, or a double click)
       return res.status(409).json({ error: 'Conflict', message: 'An account with these details already exists.' });
@@ -100,9 +120,87 @@ router.post('/login', authLimiter, async (req, res) => {
   if (!user.is_active) {
     return res.status(403).json({ error: 'Forbidden', message: 'This account has been suspended. Contact support.' });
   }
+  if (!user.email_verified && verification.isEnabled()) {
+    // Right password, but the email was never confirmed: send a code (at most one a minute) and ask for it.
+    const issued = await verification.issueCode(user);
+    return res.status(403).json({
+      error: 'EmailNotVerified',
+      code: 'EMAIL_NOT_VERIFIED',
+      email: user.email,
+      message: issued.sent
+        ? `Please verify your email first. We sent a 6-digit code to ${user.email}.`
+        : `Please verify your email first. Enter the code we emailed to ${user.email}.`,
+      ...codeInfo(issued),
+    });
+  }
 
   await db.query('UPDATE users SET last_login_at = now() WHERE id = $1', [user.id]);
   return res.json({ token: signToken(user), user: toPublicUser(user) });
+});
+
+/**
+ * POST /api/auth/verify-email
+ * Body: { email, code }  ->  { token, user } when the code is right (the user is logged in).
+ */
+router.post('/verify-email', authLimiter, async (req, res) => {
+  const { errors, data } = validateEmailCode(req.body);
+  if (hasErrors(errors)) {
+    return res.status(400).json({ error: 'Validation failed', message: 'Please fix the highlighted fields.', fields: errors });
+  }
+  const { rows } = await db.query(`SELECT ${USER_COLUMNS} FROM users WHERE email = $1`, [data.email]);
+  const user = rows[0];
+  if (user && user.email_verified) {
+    return res.status(409).json({ error: 'Conflict', message: 'This email is already verified. Please log in.' });
+  }
+  const result = user
+    ? await verification.checkCode(user.id, data.code)
+    : { ok: false, reason: 'expired' }; // unknown email: same answer as an old code
+  if (!result.ok) {
+    if (result.reason === 'wrong') {
+      const tries = result.attemptsLeft === 1 ? '1 try' : `${result.attemptsLeft} tries`;
+      return res.status(400).json({
+        error: 'WrongCode', code: 'WRONG_CODE', attemptsLeft: result.attemptsLeft,
+        message: `That code is not right. ${tries} left.`, fields: { code: 'Check the code in the email.' },
+      });
+    }
+    if (result.reason === 'tooMany') {
+      return res.status(429).json({ error: 'TooManyTries', code: 'TOO_MANY_TRIES', message: 'Too many wrong tries. Tap "Send a new code".' });
+    }
+    return res.status(400).json({ error: 'CodeExpired', code: 'CODE_EXPIRED', message: 'This code has expired. Tap "Send a new code".' });
+  }
+  if (!user.is_active) {
+    return res.status(403).json({ error: 'Forbidden', message: 'This account has been suspended. Contact support.' });
+  }
+  await db.query('UPDATE users SET last_login_at = now() WHERE id = $1', [user.id]);
+  return res.json({ token: signToken(user), user: toPublicUser({ ...user, email_verified: true }) });
+});
+
+/**
+ * POST /api/auth/resend-code
+ * Body: { email }  ->  sends a new code (at most one a minute).
+ */
+router.post('/resend-code', authLimiter, async (req, res) => {
+  const { errors, data } = validateEmailCode(req.body, { withCode: false });
+  if (hasErrors(errors)) {
+    return res.status(400).json({ error: 'Validation failed', message: 'Please fix the highlighted fields.', fields: errors });
+  }
+  const { rows } = await db.query(`SELECT ${USER_COLUMNS} FROM users WHERE email = $1`, [data.email]);
+  const user = rows[0];
+  if (!user || user.email_verified || !verification.isEnabled()) {
+    // Same answer whether or not the account exists.
+    return res.json({ message: 'If this email needs a code, a new one is on its way.', retryAfter: verification.RESEND_SECONDS });
+  }
+  const issued = await verification.issueCode(user);
+  if (!issued.sent && issued.retryAfter > 0) {
+    return res.status(429).json({
+      error: 'TooSoon', code: 'TOO_SOON', retryAfter: issued.retryAfter,
+      message: `Please wait ${issued.retryAfter} seconds before asking for a new code.`,
+    });
+  }
+  if (!issued.sent) {
+    return res.status(502).json({ error: 'EmailFailed', message: 'We could not send the email right now. Please try again in a minute.' });
+  }
+  return res.json({ message: `We sent a new code to ${user.email}.`, ...codeInfo(issued) });
 });
 
 /** GET /api/auth/me  - the logged-in user plus role details */

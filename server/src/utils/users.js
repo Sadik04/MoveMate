@@ -15,6 +15,7 @@ function toPublicUser(row) {
     phone: row.phone,
     role: row.role,
     isActive: row.is_active,
+    emailVerified: row.email_verified !== false,
     createdAt: row.created_at,
     home: ROLE_HOME[row.role],
   };

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 import { login } from '../api';
 import { BackHeader, Button, ErrorBox, Field } from '../components/ui';
+import VerifyEmail from '../components/VerifyEmail';
 import { colors } from '../theme';
 
 const DEMO = [
@@ -16,6 +17,7 @@ export default function LoginScreen({ onBack, onAuthenticated, onRegister, notic
   const [error, setError] = useState('');
   const [fields, setFields] = useState({});
   const [busy, setBusy] = useState(false);
+  const [pending, setPending] = useState(null); // account exists but the email is not verified yet
 
   async function submit() {
     setError('');
@@ -25,10 +27,19 @@ export default function LoginScreen({ onBack, onAuthenticated, onRegister, notic
       const result = await login(identifier.trim(), password);
       await onAuthenticated(result);
     } catch (err) {
+      if (err.body?.code === 'EMAIL_NOT_VERIFIED') {
+        setPending(err.body);
+        setBusy(false);
+        return;
+      }
       setError(err.message);
       setFields(err.fields);
       setBusy(false);
     }
+  }
+
+  if (pending) {
+    return <VerifyEmail pending={pending} onAuthenticated={onAuthenticated} onBack={() => setPending(null)} />;
   }
 
   return (

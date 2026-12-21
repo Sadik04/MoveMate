@@ -408,3 +408,21 @@ CREATE TABLE IF NOT EXISTS admin_actions (
   created_at  timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS idx_admin_actions_target ON admin_actions (target_type, target_id);
+
+-- =====================================================================
+-- Release 1.1 upgrade: email verification at sign-up.
+-- Safe on new and existing databases. Accounts that already exist (demo accounts,
+-- earlier sign-ups, drivers added by an agency) count as verified; only a new
+-- self sign-up starts unverified and must enter the 6-digit code sent by email.
+-- =====================================================================
+ALTER TABLE users
+  ADD COLUMN IF NOT EXISTS email_verified boolean NOT NULL DEFAULT true;
+
+-- One active code per user. Only a keyed hash of the code is stored, never the code itself.
+CREATE TABLE IF NOT EXISTS email_codes (
+  user_id    uuid PRIMARY KEY REFERENCES users (id) ON DELETE CASCADE,
+  code_hash  text        NOT NULL,
+  expires_at timestamptz NOT NULL,
+  attempts   smallint    NOT NULL DEFAULT 0,   -- wrong guesses; the code stops working after 5
+  sent_at    timestamptz NOT NULL DEFAULT now()
+);

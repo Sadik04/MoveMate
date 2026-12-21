@@ -43,6 +43,9 @@ export async function api(path, { method = 'GET', body, token } = {}) {
 export const login = (identifier, password) =>
   api('/api/auth/login', { method: 'POST', body: { identifier, password } });
 export const register = (form) => api('/api/auth/register', { method: 'POST', body: form });
+// Release 1.1: email verification at sign-up
+export const verifyEmail = (email, code) => api('/api/auth/verify-email', { method: 'POST', body: { email, code } });
+export const resendCode = (email) => api('/api/auth/resend-code', { method: 'POST', body: { email } });
 export const getMe = (token) => api('/api/auth/me', { token });
 
 // ---- Sprint 2: estimate & matching ----

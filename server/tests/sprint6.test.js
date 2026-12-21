@@ -6,6 +6,7 @@ process.env.ESTIMATE_RATE_LIMIT = '1000';
 const { test, describe, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const app = require('../src/app');
+const { signUp } = require('./helpers');
 const db = require('../src/db');
 const adminRoutes = require('../src/routes/admin');
 const { todayInDhaka } = require('../src/utils/estimateValidation');
@@ -43,7 +44,7 @@ async function login(identifier, password) {
 }
 async function registerCustomer(name) {
   const n = String(stamp + created.users.length).slice(-8);
-  const r = await call('POST', '/api/auth/register', {
+  const r = await signUp(call, {
     body: { fullName: name, email: `s6.${n}@example.com`, phone: `019${n}`, password: 'Secret123' },
   });
   assert.equal(r.status, 201, JSON.stringify(r.body));

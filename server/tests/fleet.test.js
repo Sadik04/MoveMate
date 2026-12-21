@@ -6,6 +6,7 @@ process.env.ESTIMATE_RATE_LIMIT = '1000';
 const { test, describe, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const app = require('../src/app');
+const { signUp } = require('./helpers');
 const db = require('../src/db');
 const { todayInDhaka } = require('../src/utils/estimateValidation');
 
@@ -126,7 +127,7 @@ describe('agency profile & documents (PB-08)', () => {
     assert.ok(file.type.includes('application/pdf'));
     assert.deepEqual(file.body, pdf);
     // Another agency cannot open it.
-    const other = await call('POST', '/api/auth/register', {
+    const other = await signUp(call, {
       body: { fullName: 'Test Staff4', email: `test.staff4.${stamp}@example.com`, password: 'Secret123', role: 'agency_staff', agencyName: 'Test Movers Sprint4' },
     });
     assert.equal((await call('GET', `/api/agency/documents/${r.body.document.id}/file`, { token: other.body.token })).status, 404);
