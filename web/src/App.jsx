@@ -18,6 +18,7 @@ import AgencyFleet from './pages/AgencyFleet.jsx';
 import AgencyProfile from './pages/AgencyProfile.jsx';
 import TrackPage from './pages/TrackPage.jsx';
 import NotificationsPage from './pages/NotificationsPage.jsx';
+import ChatWidget from './components/ChatWidget.jsx';
 import DriverJob from './pages/DriverJob.jsx';
 import { LiveProvider } from './components/live/LiveContext.jsx';
 import { newFlow } from './components/estimate/newFlow.js';
@@ -100,6 +101,13 @@ export default function App() {
   }
 
   if (!session) {
+    // MoveMate Assistant for visitors: answers can open the estimate or the sign-up page.
+    const chat = (
+      <ChatWidget
+        actions={['estimate', 'register']}
+        onAction={(a) => (a === 'register' ? setView('register') : (flow.estimate ? setView('estimate') : startEstimate()))}
+      />
+    );
     if (view === 'estimate') {
       return (
         <div className="public">
@@ -110,6 +118,7 @@ export default function App() {
           <main className="public-main">
             <EstimateFlow flow={flow} setFlow={setFlow} session={null} onSelectAgency={selectAgency} onExit={() => setView('login')} />
           </main>
+          {chat}
         </div>
       );
     }
@@ -119,9 +128,14 @@ export default function App() {
       onShowEstimate: flow.estimate ? () => setView('estimate') : startEstimate,
       estimateLabel: flow.estimate ? 'Back to my estimate' : 'Get an instant estimate',
     };
-    return view === 'register'
-      ? <Register {...authProps} onShowLogin={() => setView('login')} />
-      : <Login {...authProps} onShowRegister={() => setView('register')} />;
+    return (
+      <>
+        {view === 'register'
+          ? <Register {...authProps} onShowLogin={() => setView('login')} />
+          : <Login {...authProps} onShowRegister={() => setView('register')} />}
+        {chat}
+      </>
+    );
   }
 
   const Home = HOME_BY_ROLE[session.user.role] || CustomerHome;
@@ -157,6 +171,9 @@ export default function App() {
         <Home token={session.token} user={session.user} profile={profile} onStartEstimate={startEstimate} onNavigate={navigate} />
       )}
     </Shell>
+    {session.user.role === 'customer' && (
+      <ChatWidget actions={['estimate', 'track', 'bookings']} onAction={(a) => navigate(a)} />
+    )}
     </LiveProvider>
   );
 }

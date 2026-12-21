@@ -3,12 +3,6 @@ import { login } from '../api.js';
 import AuthLayout from './AuthLayout.jsx';
 import VerifyEmail from '../components/VerifyEmail.jsx';
 
-const DEMO = [
-  ['Admin', 'admin@movemate.com', 'Admin@1234'],
-  ['Agency', 'agency@movemate.com', 'Agency@1234'],
-  ['Customer', 'customer@movemate.com', 'Customer@1234'],
-  ['Driver', 'driver@movemate.com', 'Driver@1234'],
-];
 
 export default function Login({ onAuthenticated, onShowRegister, notice, onShowEstimate, estimateLabel }) {
   const [identifier, setIdentifier] = useState('');
@@ -95,25 +89,6 @@ export default function Login({ onAuthenticated, onShowRegister, notice, onShowE
         <p className="switch">
           New to MoveMate? <button type="button" className="link-btn" onClick={onShowRegister}>Create an account</button>
         </p>
-
-        <div className="demo">
-          <span>Demo accounts (from <code>npm run db:setup</code>)</span>
-          <div className="demo-chips">
-            {DEMO.map(([label, email, pw]) => (
-              <button
-                key={label}
-                type="button"
-                className="chip"
-                onClick={() => { setIdentifier(email); setPassword(pw); setError(''); setFields({}); }}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-          <small className="muted demo-more">
-            Each agency has its own login: <code>bashundhara@movemate.com</code>, <code>gulshan@movemate.com</code>, <code>dhakapackers@movemate.com</code>, <code>quickshift@movemate.com</code>, <code>oldtown@movemate.com</code>, <code>savar@movemate.com</code>, <code>fastmove@movemate.com</code> (Agency@1234). Their drivers: <code>driver.&lt;name&gt;@movemate.com</code> (Driver@1234).
-          </small>
-        </div>
       </form>
     </AuthLayout>
   );

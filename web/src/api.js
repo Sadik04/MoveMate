@@ -43,6 +43,9 @@ export const register = (form) => api('/api/auth/register', { method: 'POST', bo
 /** Email verification at sign-up (Release 1.1). */
 export const verifyEmail = (email, code) => api('/api/auth/verify-email', { method: 'POST', body: { email, code } });
 export const resendCode = (email) => api('/api/auth/resend-code', { method: 'POST', body: { email } });
+/** MoveMate Assistant (release 1.2): public chat for common questions. */
+export const getChatQuestions = () => api('/api/chat/questions');
+export const sendChat = (payload) => api('/api/chat', { method: 'POST', body: payload });
 
 export const getMe = (token) => api('/api/auth/me', { token });
 

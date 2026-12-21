@@ -2,7 +2,7 @@
 
 CSE327.4 Software Engineering project.
 
-This repo holds the **complete project, release 1.1**: all six sprints, up to **Sprint 6 (Week 6): Admin, QA & Release**, plus **email verification at sign-up** (release 1.1, see [`docs/EMAIL_VERIFICATION.md`](docs/EMAIL_VERIFICATION.md)).
+This repo holds the **complete project, release 1.2**: all six sprints, up to **Sprint 6 (Week 6): Admin, QA & Release**, plus **email verification at sign-up** (release 1.1, see [`docs/EMAIL_VERIFICATION.md`](docs/EMAIL_VERIFICATION.md)) and the **MoveMate Assistant** chat on the website (release 1.2, see [`docs/CHATBOT.md`](docs/CHATBOT.md)).
 
 | Sprint | Week | Scrum Master | What it added |
 |---|---|---|---|
@@ -161,7 +161,7 @@ Then:
    1. Click **Get an instant estimate**. No login is needed.
    2. Fill in the move, then click **Calculate estimate** and **Find movers**.
    3. Pressing **Select** asks you to log in. After login you come back to your saved choice.
-3. Click a demo-account chip (Admin, Agency, Customer or Driver).
+3. Type one of the demo accounts from the table above (the login page no longer shows demo buttons, release 1.2).
 4. Press **Log in**. Each role opens its own home page.
 5. Press **Run check**. Your own role shows **200 Allowed** and every other role shows **403 Forbidden**.
 
@@ -197,6 +197,8 @@ Base URL: `http://localhost:5000`. Protected routes need the header `Authorizati
 |---|---|---|---|
 | GET | `/api/health` | anyone | Checks the server and the database connection |
 | POST | `/api/auth/register` | anyone | Creates an account and emails a 6-digit code; returns `{ needsVerification, email, retryAfter }` (no token yet). Body: `fullName, email, phone?, password, role?` (`customer`, `driver` + `licenseNo`, or `agency_staff` + `agencyName`). When email verification is off it returns `{ token, user }` as before |
+| GET | `/api/chat/questions` | anyone | Quick questions for the MoveMate Assistant, and `mode` (`faq` or `ai`) |
+| POST | `/api/chat` | anyone | Body: `{ questionId }` or `{ message, history? }`. Returns `{ answer, source, action?, suggestions }`. 20 messages a minute per visitor |
 | POST | `/api/auth/verify-email` | anyone | Body: `email, code`. A right code verifies the email and returns `{ token, user }`. Wrong code → 400 with `attemptsLeft`; 5 wrong tries → 429; expired → 400 `CODE_EXPIRED` |
 | POST | `/api/auth/resend-code` | anyone | Body: `email`. Sends a new code (at most one a minute; 429 with `retryAfter` if too soon) |
 | POST | `/api/auth/login` | anyone | Logs in and returns `{ token, user }`. Body: `identifier` (email or phone), `password`. An account whose email is not verified gets 403 `EMAIL_NOT_VERIFIED` and a new code |
