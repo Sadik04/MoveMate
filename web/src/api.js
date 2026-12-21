@@ -43,6 +43,10 @@ export const register = (form) => api('/api/auth/register', { method: 'POST', bo
 /** Email verification at sign-up (Release 1.1). */
 export const verifyEmail = (email, code) => api('/api/auth/verify-email', { method: 'POST', body: { email, code } });
 export const resendCode = (email) => api('/api/auth/resend-code', { method: 'POST', body: { email } });
+/** Release 1.3: forgot password and My profile. */
+export const forgotPassword = (email) => api('/api/auth/forgot-password', { method: 'POST', body: { email } });
+export const resetPassword = (email, code, password) => api('/api/auth/reset-password', { method: 'POST', body: { email, code, password } });
+export const updateProfile = (body, token) => api('/api/auth/me', { method: 'PATCH', body, token });
 /** MoveMate Assistant (release 1.2): public chat for common questions. */
 export const getChatQuestions = () => api('/api/chat/questions');
 export const sendChat = (payload) => api('/api/chat', { method: 'POST', body: payload });

@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { login } from '../api';
 import { BackHeader, Button, ErrorBox, Field } from '../components/ui';
 import VerifyEmail from '../components/VerifyEmail';
+import ForgotPassword from '../components/ForgotPassword';
 import { colors } from '../theme';
 
 
@@ -14,6 +15,7 @@ export default function LoginScreen({ onBack, onAuthenticated, onRegister, notic
   const [fields, setFields] = useState({});
   const [busy, setBusy] = useState(false);
   const [pending, setPending] = useState(null); // account exists but the email is not verified yet
+  const [forgot, setForgot] = useState(false);   // "Forgot password?" screens
 
   async function submit() {
     setError('');
@@ -36,6 +38,15 @@ export default function LoginScreen({ onBack, onAuthenticated, onRegister, notic
 
   if (pending) {
     return <VerifyEmail pending={pending} onAuthenticated={onAuthenticated} onBack={() => setPending(null)} />;
+  }
+  if (forgot) {
+    return (
+      <ForgotPassword
+        initialEmail={identifier.includes('@') ? identifier.trim() : ''}
+        onAuthenticated={onAuthenticated}
+        onBack={() => setForgot(false)}
+      />
+    );
   }
 
   return (
@@ -65,7 +76,7 @@ export default function LoginScreen({ onBack, onAuthenticated, onRegister, notic
         error={fields.password}
         onSubmitEditing={submit}
       />
-      <Pressable onPress={() => Alert.alert('Password reset', 'Password reset arrives in a later sprint.')}>
+      <Pressable onPress={() => { setError(''); setForgot(true); }} accessibilityRole="button">
         <Text style={styles.forgot}>Forgot password?</Text>
       </Pressable>
 

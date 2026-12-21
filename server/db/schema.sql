@@ -426,3 +426,19 @@ CREATE TABLE IF NOT EXISTS email_codes (
   attempts   smallint    NOT NULL DEFAULT 0,   -- wrong guesses; the code stops working after 5
   sent_at    timestamptz NOT NULL DEFAULT now()
 );
+
+-- =====================================================================
+-- Release 1.3 upgrade: forgot password + profile editing. Safe to run again.
+-- =====================================================================
+-- When the password last changed; logins (tokens) issued before it stop working.
+ALTER TABLE users
+  ADD COLUMN IF NOT EXISTS password_changed_at timestamptz;
+
+-- One active password-reset code per user (same rules as email_codes: 10 minutes, 5 tries, hash only).
+CREATE TABLE IF NOT EXISTS password_reset_codes (
+  user_id    uuid PRIMARY KEY REFERENCES users (id) ON DELETE CASCADE,
+  code_hash  text        NOT NULL,
+  expires_at timestamptz NOT NULL,
+  attempts   smallint    NOT NULL DEFAULT 0,
+  sent_at    timestamptz NOT NULL DEFAULT now()
+);

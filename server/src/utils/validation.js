@@ -84,6 +84,25 @@ function validateEmailCode(body = {}, { withCode = true } = {}) {
   return { errors, data: { email, code } };
 }
 
+/** My profile (release 1.3): only name and phone can change; the email is fixed. */
+function validateProfile(body = {}) {
+  const errors = {};
+  const fullName = clean(body.fullName);
+  const phone = normalizePhone(body.phone);
+  if (fullName.length < 2 || fullName.length > 100) errors.fullName = 'Enter your full name (2-100 characters).';
+  if (phone === undefined) errors.phone = 'Enter a valid Bangladeshi mobile number, e.g. 017XXXXXXXX.';
+  if (body.email !== undefined || body.role !== undefined) errors.email = 'Only your name and phone number can be changed.';
+  return { errors, data: { fullName, phone } };
+}
+
+/** Forgot password (release 1.3): email + 6-digit code + new password. */
+function validateResetPassword(body = {}) {
+  const { errors, data } = validateEmailCode(body);
+  const pwError = validatePassword(body.password);
+  if (pwError) errors.password = pwError;
+  return { errors, data: { ...data, password: body.password } };
+}
+
 const hasErrors = (errors) => Object.keys(errors).length > 0;
 
-module.exports = { validateRegister, validateLogin, validateEmailCode, validatePassword, normalizePhone, hasErrors, PUBLIC_ROLES };
+module.exports = { validateRegister, validateLogin, validateEmailCode, validateProfile, validateResetPassword, validatePassword, normalizePhone, hasErrors, PUBLIC_ROLES };

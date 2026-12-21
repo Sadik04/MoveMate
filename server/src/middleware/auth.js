@@ -1,6 +1,12 @@
 const db = require('../db');
 const { verifyToken } = require('../utils/tokens');
 
+/** Release 1.3: a login made before the last password change (e.g. on a lost phone) no longer works. */
+function issuedBeforePasswordChange(payload, user) {
+  if (!user.password_changed_at || !payload.iat) return false;
+  return payload.iat < Math.floor(new Date(user.password_changed_at).getTime() / 1000);
+}
+
 /**
  * Requires a valid "Authorization: Bearer <token>" header.
  * Loads the user from the database so suspended accounts and role changes take effect at once.
@@ -28,12 +34,15 @@ async function authenticate(req, res, next) {
   }
 
   const { rows } = await db.query(
-    'SELECT id, full_name, email, phone, role, is_active, created_at FROM users WHERE id = $1',
+    'SELECT id, full_name, email, phone, role, is_active, email_verified, password_changed_at, created_at FROM users WHERE id = $1',
     [payload.sub],
   );
   const user = rows[0];
   if (!user) {
     return res.status(401).json({ error: 'Unauthorized', message: 'Account not found. Please log in again.' });
+  }
+  if (issuedBeforePasswordChange(payload, user)) {
+    return res.status(401).json({ error: 'Unauthorized', message: 'Your password was changed. Please log in again.' });
   }
   if (!user.is_active) {
     return res.status(403).json({ error: 'Forbidden', message: 'This account has been suspended. Contact support.' });
@@ -66,10 +75,10 @@ async function optionalAuthenticate(req, res, next) {
   try {
     const payload = verifyToken(token);
     const { rows } = await db.query(
-      'SELECT id, full_name, email, phone, role, is_active, created_at FROM users WHERE id = $1',
+      'SELECT id, full_name, email, phone, role, is_active, email_verified, password_changed_at, created_at FROM users WHERE id = $1',
       [payload.sub],
     );
-    if (rows[0] && rows[0].is_active) req.user = rows[0];
+    if (rows[0] && rows[0].is_active && !issuedBeforePasswordChange(payload, rows[0])) req.user = rows[0];
   } catch {
     /* invalid or expired token: treat as a guest */
   }
