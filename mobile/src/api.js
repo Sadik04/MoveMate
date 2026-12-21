@@ -50,6 +50,9 @@ export const resendCode = (email) => api('/api/auth/resend-code', { method: 'POS
 export const forgotPassword = (email) => api('/api/auth/forgot-password', { method: 'POST', body: { email } });
 export const resetPassword = (email, code, password) => api('/api/auth/reset-password', { method: 'POST', body: { email, code, password } });
 export const updateProfile = (body, token) => api('/api/auth/me', { method: 'PATCH', body, token });
+// Release 1.4: MoveMate Assistant (same chat as the website)
+export const getChatQuestions = () => api('/api/chat/questions');
+export const sendChat = (payload) => api('/api/chat', { method: 'POST', body: payload });
 export const getMe = (token) => api('/api/auth/me', { token });
 
 // ---- Sprint 2: estimate & matching ----

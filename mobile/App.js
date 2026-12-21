@@ -20,6 +20,7 @@ import NotificationsScreen from './src/screens/NotificationsScreen';
 import ProfileScreen from './src/screens/ProfileScreen';
 import DriverJobScreen from './src/screens/DriverJobScreen';
 import InvoiceScreen from './src/screens/InvoiceScreen';
+import ChatAssistant from './src/components/ChatAssistant';
 import { LiveProvider, useLive } from './src/live/LiveContext';
 
 // Screens: loading | welcome | login | register | home | details (C4) | estimate (C5) | agencies (C6)
@@ -173,6 +174,16 @@ export default function App() {
       content = <HomeScreen session={session} onLogout={logout} onStartEstimate={startEstimate} onMyBookings={() => openBookings()} onNavigate={navigate} />;
   }
 
+  // MoveMate Assistant (release 1.4): for visitors and customers, on screens without their own bottom buttons or map.
+  const CHAT_SCREENS = ['welcome', 'login', 'register', 'details', 'estimate', 'agencies', 'home', 'bookings', 'notifications', 'profile'];
+  const showChat = CHAT_SCREENS.includes(screen) && (!session || session.user.role === 'customer');
+  const chatAction = (a) => {
+    if (a === 'estimate') startEstimate();
+    else if (a === 'register') setScreen('register');
+    else if (a === 'bookings') openBookings();
+    else if (a === 'track') navigate('track');
+  };
+
   return (
     <SafeAreaProvider>
       <LiveProvider token={session?.token}>
@@ -181,11 +192,17 @@ export default function App() {
         <StatusBar style="dark" />
         <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
           {screen === 'welcome' ? (
-            <View style={[styles.flex, styles.pad]}>{content}</View>
+            <View style={[styles.flex, styles.pad, showChat && styles.roomForChat]}>{content}</View>
           ) : (
-            <ScrollView contentContainerStyle={styles.pad} keyboardShouldPersistTaps="handled">{content}</ScrollView>
+            <ScrollView contentContainerStyle={[styles.pad, showChat && styles.roomForChat]} keyboardShouldPersistTaps="handled">{content}</ScrollView>
           )}
         </KeyboardAvoidingView>
+        {showChat && (
+          <ChatAssistant
+            actions={session ? ['estimate', 'track', 'bookings'] : ['estimate', 'register']}
+            onAction={chatAction}
+          />
+        )}
       </SafeAreaView>
       </LiveProvider>
     </SafeAreaProvider>
@@ -214,6 +231,7 @@ const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: '#FFFFFF' },
   flex: { flex: 1 },
   pad: { padding: 22, paddingBottom: 40 },
+  roomForChat: { paddingBottom: 96 }, // so the chat button never covers the last button on the screen
   banner: { position: 'absolute', top: 8, left: 12, right: 12, zIndex: 20, backgroundColor: '#0F1D3D', borderRadius: 14, padding: 14, elevation: 6 },
   bannerTitle: { color: '#fff', fontWeight: '800', fontSize: 14 },
   bannerText: { color: '#CBD5E1', fontSize: 13, marginTop: 2 },
