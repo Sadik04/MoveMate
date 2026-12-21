@@ -28,3 +28,5 @@ services:
         sync: false
       - key: GOOGLE_MAPS_BROWSER_KEY  # optional: browser key (Maps JavaScript API), allow https://<your-app>.onrender.com/*
         sync: false
+      # Release 1.1, email verification: add BREVO_API_KEY and EMAIL_FROM in the Render dashboard
+      # (movemate -> Environment). Without them sign-up works as before; see docs/EMAIL_VERIFICATION.md.

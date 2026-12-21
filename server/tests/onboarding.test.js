@@ -6,6 +6,7 @@ process.env.ESTIMATE_RATE_LIMIT = '1000';
 const { test, describe, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const app = require('../src/app');
+const { signUp } = require('./helpers');
 const db = require('../src/db');
 const { todayInDhaka } = require('../src/utils/estimateValidation');
 
@@ -107,7 +108,7 @@ describe('a new agency gets into customer matching', () => {
   let staff; let agencyId; let est;
 
   test('sign-up can set the base area; the agency starts pending and hidden', async () => {
-    const r = await call('POST', '/api/auth/register', {
+    const r = await signUp(call, {
       body: { fullName: 'New Owner', email: `owner.${stamp}@example.com`, phone: `0171${stamp}`, password: 'Secret123', role: 'agency_staff', agencyName: `Tejgaon Movers ${stamp}`, baseArea: 'tejgaon' },
     });
     assert.equal(r.status, 201, JSON.stringify(r.body));
@@ -119,7 +120,7 @@ describe('a new agency gets into customer matching', () => {
     const steps = Object.fromEntries(dash.body.readiness.steps.map((s) => [s.key, s.done]));
     assert.deepEqual(steps, { verified: false, baseArea: true, vehicles: false, drivers: false });
     assert.equal(dash.body.readiness.ready, false);
-    assert.equal((await call('POST', '/api/auth/register', {
+    assert.equal((await signUp(call, {
       body: { fullName: 'X', email: `bad.${stamp}@example.com`, password: 'Secret123', role: 'agency_staff', agencyName: 'Bad Area', baseArea: 'mars' },
     })).status, 400);
   });
@@ -162,7 +163,7 @@ describe('a new agency gets into customer matching', () => {
   });
 
   test('a driver who signed up alone can be added by email, but only by one agency', async () => {
-    const r = await call('POST', '/api/auth/register', {
+    const r = await signUp(call, {
       body: { fullName: 'Solo Driver', email: `solo.${stamp}@example.com`, phone: `0191${stamp}`, password: 'Secret123', role: 'driver', licenseNo: `DHA-DL-S-${stamp}` },
     });
     assert.equal(r.status, 201);

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { register } from '../api';
 import { BackHeader, Button, ErrorBox, Field } from '../components/ui';
+import VerifyEmail from '../components/VerifyEmail';
 import { colors } from '../theme';
 
 // Mobile sign-up is for customers and drivers. Agencies sign up on the web dashboard.
@@ -15,6 +16,7 @@ export default function RegisterScreen({ onBack, onAuthenticated, onLogin, notic
   const [error, setError] = useState('');
   const [fields, setFields] = useState({});
   const [busy, setBusy] = useState(false);
+  const [pending, setPending] = useState(null); // waiting for the emailed code
   const set = (key) => (value) => setForm((f) => ({ ...f, [key]: value }));
 
   async function submit() {
@@ -25,12 +27,22 @@ export default function RegisterScreen({ onBack, onAuthenticated, onLogin, notic
     if (!body.phone) delete body.phone;
     if (body.role !== 'driver') delete body.licenseNo;
     try {
-      await onAuthenticated(await register(body));
+      const result = await register(body);
+      if (result.needsVerification) {
+        setPending(result);
+        setBusy(false);
+        return;
+      }
+      await onAuthenticated(result);
     } catch (err) {
       setError(err.message);
       setFields(err.fields);
       setBusy(false);
     }
+  }
+
+  if (pending) {
+    return <VerifyEmail pending={pending} onAuthenticated={onAuthenticated} onBack={() => setPending(null)} />;
   }
 
   return (

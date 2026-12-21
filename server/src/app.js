@@ -18,6 +18,7 @@ const invoiceRoutes = require('./routes/invoices');
 const adminRoutes = require('./routes/admin');
 const { rateLimit } = require('./middleware/rateLimit');
 const uptime = require('./services/uptime');
+const emailVerification = require('./services/emailVerification');
 
 const app = express();
 
@@ -54,7 +55,8 @@ app.use((req, res, next) => (req.path === '/api/agency/documents' ? uploadJson :
 app.get('/api/health', async (req, res) => {
   try {
     await db.query('SELECT 1');
-    res.json({ status: 'ok', database: 'connected' });
+    // emailVerification: 'email' (codes are emailed), 'console' (laptop: printed in the server window) or 'off'.
+    res.json({ status: 'ok', database: 'connected', emailVerification: emailVerification.mode() });
   } catch (err) {
     res.status(503).json({ status: 'error', database: 'unreachable', message: err.message });
   }

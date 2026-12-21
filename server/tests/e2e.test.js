@@ -7,6 +7,7 @@ process.env.ESTIMATE_RATE_LIMIT = '1000';
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const app = require('../src/app');
+const { signUp } = require('./helpers');
 const db = require('../src/db');
 const { todayInDhaka } = require('../src/utils/estimateValidation');
 
@@ -65,7 +66,7 @@ test('a complete move, from guest estimate to admin report', async () => {
   assert.ok(matches.body.agencies.some((a) => a.id === SHIFTY));
 
   // 2. Sign up and book (PB-01, PB-05) - the guest estimate is re-used
-  const reg = await call('POST', '/api/auth/register', { body: { fullName: 'Nadia Rahman', email: `e2e.${stamp}@example.com`, phone: `018${stamp}`, password: 'Secret123' } });
+  const reg = await signUp(call, { body: { fullName: 'Nadia Rahman', email: `e2e.${stamp}@example.com`, phone: `018${stamp}`, password: 'Secret123' } });
   assert.equal(reg.status, 201);
   customerId = reg.body.user.id;
   const customer = reg.body.token;

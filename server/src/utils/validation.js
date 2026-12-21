@@ -74,6 +74,16 @@ function validateLogin(body = {}) {
   return { errors, data: { lookup, password: body.password } };
 }
 
+/** Email + 6-digit code (verify-email), or email only (resend-code: withCode = false). */
+function validateEmailCode(body = {}, { withCode = true } = {}) {
+  const errors = {};
+  const email = clean(body.email).toLowerCase();
+  const code = clean(String(body.code ?? '')).replace(/\s/g, '');
+  if (!EMAIL_RE.test(email) || email.length > 255) errors.email = 'Enter a valid email address.';
+  if (withCode && !/^\d{6}$/.test(code)) errors.code = 'Enter the 6-digit code from the email.';
+  return { errors, data: { email, code } };
+}
+
 const hasErrors = (errors) => Object.keys(errors).length > 0;
 
-module.exports = { validateRegister, validateLogin, validatePassword, normalizePhone, hasErrors, PUBLIC_ROLES };
+module.exports = { validateRegister, validateLogin, validateEmailCode, validatePassword, normalizePhone, hasErrors, PUBLIC_ROLES };

@@ -55,6 +55,7 @@ On the laptop, in the `mobile` folder:
 - [ ] Customer books and pays; agency accepts and assigns; driver completes; invoice PDF downloads; review saved
 - [ ] Admin: Verification, Users, Reports (CSV download) work
 - [ ] APK installs on an Android phone and logs in to the deployed server
+- [ ] Release 1.1: `/api/health` shows `"emailVerification":"email"`, and a new sign-up receives the 6-digit code by email ([`EMAIL_VERIFICATION.md`](EMAIL_VERIFICATION.md))
 
 ## Running the load test (NFR-01)
 On the laptop (against your own database):

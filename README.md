@@ -2,7 +2,7 @@
 
 CSE327.4 Software Engineering project.
 
-This repo holds the **complete project, release 1.0**: all six sprints, up to **Sprint 6 (Week 6): Admin, QA & Release**.
+This repo holds the **complete project, release 1.1**: all six sprints, up to **Sprint 6 (Week 6): Admin, QA & Release**, plus **email verification at sign-up** (release 1.1, see [`docs/EMAIL_VERIFICATION.md`](docs/EMAIL_VERIFICATION.md)).
 
 | Sprint | Week | Scrum Master | What it added |
 |---|---|---|---|
@@ -196,8 +196,10 @@ Base URL: `http://localhost:5000`. Protected routes need the header `Authorizati
 | Method | Path | Who | What it does |
 |---|---|---|---|
 | GET | `/api/health` | anyone | Checks the server and the database connection |
-| POST | `/api/auth/register` | anyone | Creates an account and returns `{ token, user }`. Body: `fullName, email, phone?, password, role?` (`customer`, `driver` + `licenseNo`, or `agency_staff` + `agencyName`) |
-| POST | `/api/auth/login` | anyone | Logs in and returns `{ token, user }`. Body: `identifier` (email or phone), `password` |
+| POST | `/api/auth/register` | anyone | Creates an account and emails a 6-digit code; returns `{ needsVerification, email, retryAfter }` (no token yet). Body: `fullName, email, phone?, password, role?` (`customer`, `driver` + `licenseNo`, or `agency_staff` + `agencyName`). When email verification is off it returns `{ token, user }` as before |
+| POST | `/api/auth/verify-email` | anyone | Body: `email, code`. A right code verifies the email and returns `{ token, user }`. Wrong code → 400 with `attemptsLeft`; 5 wrong tries → 429; expired → 400 `CODE_EXPIRED` |
+| POST | `/api/auth/resend-code` | anyone | Body: `email`. Sends a new code (at most one a minute; 429 with `retryAfter` if too soon) |
+| POST | `/api/auth/login` | anyone | Logs in and returns `{ token, user }`. Body: `identifier` (email or phone), `password`. An account whose email is not verified gets 403 `EMAIL_NOT_VERIFIED` and a new code |
 | GET | `/api/auth/me` | logged in | Returns the current user and role details |
 | GET | `/api/customer/home` | customer | Home screen data (C3) |
 | GET | `/api/agency/dashboard` | agency_staff | Dashboard counts (A1) |
@@ -288,6 +290,7 @@ Sprint 6 (PB-13, PB-14, PB-15, EN-03): see [`docs/SPRINT6.md`](docs/SPRINT6.md) 
 
 ### Extra security in this build
 
+- New accounts must confirm their email with a 6-digit code before they can log in (release 1.1). Codes work for 10 minutes and 5 tries, only a hash is stored, and a new code can be requested once a minute.
 - Admin accounts cannot be created through sign-up. The only admin is the one `db:setup` creates.
 - A wrong password and an unknown email give the same message and take the same time. This stops attackers from finding out which emails are registered.
 - Login and sign-up are rate-limited.
