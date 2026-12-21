@@ -16,9 +16,11 @@ const driverRoutes = require('./routes/driver');
 const mapsRoutes = require('./routes/maps');
 const invoiceRoutes = require('./routes/invoices');
 const adminRoutes = require('./routes/admin');
+const chatRoutes = require('./routes/chat');
 const { rateLimit } = require('./middleware/rateLimit');
 const uptime = require('./services/uptime');
 const emailVerification = require('./services/emailVerification');
+const chatbot = require('./services/chatbot');
 
 const app = express();
 
@@ -56,7 +58,8 @@ app.get('/api/health', async (req, res) => {
   try {
     await db.query('SELECT 1');
     // emailVerification: 'email' (codes are emailed), 'console' (laptop: printed in the server window) or 'off'.
-    res.json({ status: 'ok', database: 'connected', emailVerification: emailVerification.mode() });
+    // chatbot: 'ai' (Gemini answers typed questions) or 'faq' (built-in answers only).
+    res.json({ status: 'ok', database: 'connected', emailVerification: emailVerification.mode(), chatbot: chatbot.mode() });
   } catch (err) {
     res.status(503).json({ status: 'error', database: 'unreachable', message: err.message });
   }
@@ -74,6 +77,7 @@ app.use('/api', driverRoutes);
 app.use('/api', mapsRoutes);
 app.use('/api', invoiceRoutes);
 app.use('/api', adminRoutes);
+app.use('/api', chatRoutes);
 
 // Sprint 6 deployment: serve the built web app (web/dist) from the same server, so one
 // service runs the whole site. Any non-API path returns index.html (single-page app).

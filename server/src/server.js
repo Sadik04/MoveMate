@@ -12,6 +12,7 @@ const server = app.listen(config.port, '0.0.0.0', () => {
     off: 'OFF - set BREVO_API_KEY and EMAIL_FROM to turn it on',
   };
   console.log(`Email verification: ${how[emailVerification.mode()]}`);
+  console.log(`Chat assistant:     ${process.env.GEMINI_API_KEY ? 'AI answers (Gemini) + quick answers' : 'quick answers only (set GEMINI_API_KEY for AI answers)'}`);
 });
 
 // Graceful shutdown (hosting platforms send SIGTERM on every deploy): finish open requests, then close the database pool.

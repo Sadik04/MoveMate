@@ -5,10 +5,6 @@ import { BackHeader, Button, ErrorBox, Field } from '../components/ui';
 import VerifyEmail from '../components/VerifyEmail';
 import { colors } from '../theme';
 
-const DEMO = [
-  ['Customer', 'customer@movemate.com', 'Customer@1234'],
-  ['Driver', 'driver@movemate.com', 'Driver@1234'],
-];
 
 // Screen C2 - Log in (all roles; the home screen depends on the role)
 export default function LoginScreen({ onBack, onAuthenticated, onRegister, notice }) {
@@ -78,17 +74,6 @@ export default function LoginScreen({ onBack, onAuthenticated, onRegister, notic
       <Pressable onPress={onRegister} style={styles.switch}>
         <Text style={styles.switchText}>New here? <Text style={styles.link}>Create account</Text></Text>
       </Pressable>
-
-      <View style={styles.demo}>
-        <Text style={styles.demoLabel}>Demo accounts</Text>
-        <View style={styles.chips}>
-          {DEMO.map(([label, email, pw]) => (
-            <Pressable key={label} style={styles.chip} onPress={() => { setIdentifier(email); setPassword(pw); setError(''); }}>
-              <Text style={styles.chipText}>{label}</Text>
-            </Pressable>
-          ))}
-        </View>
-      </View>
     </View>
   );
 }
@@ -102,9 +87,4 @@ const styles = StyleSheet.create({
   switch: { marginTop: 18, alignItems: 'center' },
   switchText: { color: colors.muted, fontSize: 14 },
   link: { color: colors.blue, fontWeight: '700' },
-  demo: { marginTop: 26, paddingTop: 14, borderTopWidth: 1, borderTopColor: colors.light },
-  demoLabel: { fontSize: 12, color: colors.muted, marginBottom: 8 },
-  chips: { flexDirection: 'row', gap: 8 },
-  chip: { borderWidth: 1.5, borderColor: colors.line, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 7 },
-  chipText: { fontSize: 13, fontWeight: '600', color: colors.ink },
 });

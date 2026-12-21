@@ -57,7 +57,7 @@ export default function Shell({ user, token, onLogout, activeView = 'home', onNa
             );
           })}
         </nav>
-        <div className="sidebar-foot">Release 1.1 · Sprint 6</div>
+        <div className="sidebar-foot">Release 1.2 · Sprint 6</div>
       </aside>
 
       <div className="main">

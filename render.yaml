@@ -30,3 +30,5 @@ services:
         sync: false
       # Release 1.1, email verification: add BREVO_API_KEY and EMAIL_FROM in the Render dashboard
       # (movemate -> Environment). Without them sign-up works as before; see docs/EMAIL_VERIFICATION.md.
+      # Release 1.2, chat assistant: optionally add GEMINI_API_KEY the same way for AI answers;
+      # without it the chat uses its built-in answers. See docs/CHATBOT.md.
