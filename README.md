@@ -2,7 +2,7 @@
 
 CSE327.4 Software Engineering project.
 
-This repo holds the **complete project, release 1.2**: all six sprints, up to **Sprint 6 (Week 6): Admin, QA & Release**, plus **email verification at sign-up** (release 1.1, see [`docs/EMAIL_VERIFICATION.md`](docs/EMAIL_VERIFICATION.md)) and the **MoveMate Assistant** chat on the website (release 1.2, see [`docs/CHATBOT.md`](docs/CHATBOT.md)).
+This repo holds the **complete project, release 1.3**: all six sprints, up to **Sprint 6 (Week 6): Admin, QA & Release**, plus **email verification at sign-up** (release 1.1, see [`docs/EMAIL_VERIFICATION.md`](docs/EMAIL_VERIFICATION.md)) the **MoveMate Assistant** chat on the website (release 1.2, see [`docs/CHATBOT.md`](docs/CHATBOT.md)), and **My profile + Forgot password** (release 1.3, see [`docs/ACCOUNT.md`](docs/ACCOUNT.md)).
 
 | Sprint | Week | Scrum Master | What it added |
 |---|---|---|---|
@@ -199,6 +199,9 @@ Base URL: `http://localhost:5000`. Protected routes need the header `Authorizati
 | POST | `/api/auth/register` | anyone | Creates an account and emails a 6-digit code; returns `{ needsVerification, email, retryAfter }` (no token yet). Body: `fullName, email, phone?, password, role?` (`customer`, `driver` + `licenseNo`, or `agency_staff` + `agencyName`). When email verification is off it returns `{ token, user }` as before |
 | GET | `/api/chat/questions` | anyone | Quick questions for the MoveMate Assistant, and `mode` (`faq` or `ai`) |
 | POST | `/api/chat` | anyone | Body: `{ questionId }` or `{ message, history? }`. Returns `{ answer, source, action?, suggestions }`. 20 messages a minute per visitor |
+| POST | `/api/auth/forgot-password` | anyone | Body: `email`. Emails a 6-digit reset code (one a minute; same answer whether or not the account exists) |
+| POST | `/api/auth/reset-password` | anyone | Body: `email, code, password`. Saves the new password, signs out older logins, returns `{ token, user }` |
+| PATCH | `/api/auth/me` | logged in | My profile. Body: `fullName, phone` (empty phone removes it). The email can't be changed |
 | POST | `/api/auth/verify-email` | anyone | Body: `email, code`. A right code verifies the email and returns `{ token, user }`. Wrong code → 400 with `attemptsLeft`; 5 wrong tries → 429; expired → 400 `CODE_EXPIRED` |
 | POST | `/api/auth/resend-code` | anyone | Body: `email`. Sends a new code (at most one a minute; 429 with `retryAfter` if too soon) |
 | POST | `/api/auth/login` | anyone | Logs in and returns `{ token, user }`. Body: `identifier` (email or phone), `password`. An account whose email is not verified gets 403 `EMAIL_NOT_VERIFIED` and a new code |
@@ -292,6 +295,7 @@ Sprint 6 (PB-13, PB-14, PB-15, EN-03): see [`docs/SPRINT6.md`](docs/SPRINT6.md) 
 
 ### Extra security in this build
 
+- Forgot password (release 1.3): a 6-digit code by email (10 minutes, 5 tries) lets the user set a new password; logins made before the reset stop working.
 - New accounts must confirm their email with a 6-digit code before they can log in (release 1.1). Codes work for 10 minutes and 5 tries, only a hash is stored, and a new code can be requested once a minute.
 - Admin accounts cannot be created through sign-up. The only admin is the one `db:setup` creates.
 - A wrong password and an unknown email give the same message and take the same time. This stops attackers from finding out which emails are registered.

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { login } from '../api.js';
 import AuthLayout from './AuthLayout.jsx';
 import VerifyEmail from '../components/VerifyEmail.jsx';
+import ForgotPassword from '../components/ForgotPassword.jsx';
 
 
 export default function Login({ onAuthenticated, onShowRegister, notice, onShowEstimate, estimateLabel }) {
@@ -12,6 +13,7 @@ export default function Login({ onAuthenticated, onShowRegister, notice, onShowE
   const [fields, setFields] = useState({});
   const [busy, setBusy] = useState(false);
   const [pending, setPending] = useState(null); // account exists but the email is not verified yet
+  const [forgot, setForgot] = useState(false);   // "Forgot password?" screen
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -34,6 +36,15 @@ export default function Login({ onAuthenticated, onShowRegister, notice, onShowE
 
   if (pending) {
     return <VerifyEmail pending={pending} onAuthenticated={onAuthenticated} onBack={() => setPending(null)} />;
+  }
+  if (forgot) {
+    return (
+      <ForgotPassword
+        initialEmail={identifier.includes('@') ? identifier.trim() : ''}
+        onAuthenticated={onAuthenticated}
+        onBack={() => setForgot(false)}
+      />
+    );
   }
 
   return (
@@ -77,6 +88,9 @@ export default function Login({ onAuthenticated, onShowRegister, notice, onShowE
           </div>
           {fields.password && <small className="field-error">{fields.password}</small>}
         </label>
+        <p className="forgot-row">
+          <button type="button" className="link-btn" onClick={() => { setError(''); setForgot(true); }}>Forgot password?</button>
+        </p>
 
         <button type="submit" className="btn btn-primary btn-block" disabled={busy}>
           {busy ? 'Logging in…' : 'Log in'}

@@ -17,6 +17,7 @@ import PaymentScreen from './src/screens/PaymentScreen';
 import MyBookingsScreen from './src/screens/MyBookingsScreen';
 import TrackingScreen from './src/screens/TrackingScreen';
 import NotificationsScreen from './src/screens/NotificationsScreen';
+import ProfileScreen from './src/screens/ProfileScreen';
 import DriverJobScreen from './src/screens/DriverJobScreen';
 import InvoiceScreen from './src/screens/InvoiceScreen';
 import { LiveProvider, useLive } from './src/live/LiveContext';
@@ -55,6 +56,13 @@ export default function App() {
       }
     })();
   }, []);
+
+  // My profile saved: keep the new name/phone in the app and in the phone's secure storage.
+  const handleUserUpdated = useCallback(async (user) => {
+    const next = { ...session, user };
+    await saveSession(next);
+    setSession(next);
+  }, [session]);
 
   const handleAuthenticated = useCallback(async ({ token, user }) => {
     const next = { token, user };
@@ -154,6 +162,9 @@ export default function App() {
       break;
     case 'notifications':
       content = <NotificationsScreen session={session} onBack={() => setScreen('home')} />;
+      break;
+    case 'profile':
+      content = <ProfileScreen session={session} onBack={() => setScreen('home')} onUserUpdated={handleUserUpdated} />;
       break;
     case 'job':
       content = <DriverJobScreen key={params.jobId} session={session} jobId={params.jobId} onBack={() => setScreen('home')} />;

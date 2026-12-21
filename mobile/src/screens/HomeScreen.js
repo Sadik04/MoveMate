@@ -52,6 +52,7 @@ export default function HomeScreen({ session, onLogout, onStartEstimate, onMyBoo
         </View>
       )}
 
+      <Button title="My profile" variant="outline" onPress={() => onNavigate('profile')} />
       <Button title="Log out" variant="outline" onPress={onLogout} />
       <Text style={styles.version}>MoveMate {APP_VERSION}</Text>
     </View>

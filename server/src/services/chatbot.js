@@ -156,6 +156,20 @@ const FAQ = [
     action: 'register',
   },
   {
+    id: 'password',
+    question: 'I forgot my password. What do I do?',
+    keywords: ['forgot', 'forget', 'password', 'reset', 'recover', 'locked', 'pass'],
+    answer: () => 'On the login page tap "Forgot password?", enter your email and we send you a 6-digit code. '
+      + 'Type the code and your new password, and you are logged in. The code works for 10 minutes; check Spam if you can\'t find it.',
+  },
+  {
+    id: 'profile',
+    question: 'How do I change my name or phone number?',
+    keywords: ['profile', 'name', 'phone', 'number', 'mobile', 'change', 'update', 'details', 'edit'],
+    answer: () => 'Log in and open "My profile". You can change your name and phone number there. '
+      + 'Your email is your login, so it can\'t be changed.',
+  },
+  {
     id: 'cancel',
     question: 'Can I cancel or change a booking?',
     keywords: ['cancel', 'cancellation', 'change', 'reschedule', 'date', 'modify', 'edit', 'postpone'],

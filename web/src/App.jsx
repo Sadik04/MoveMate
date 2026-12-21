@@ -19,6 +19,7 @@ import AgencyProfile from './pages/AgencyProfile.jsx';
 import TrackPage from './pages/TrackPage.jsx';
 import NotificationsPage from './pages/NotificationsPage.jsx';
 import ChatWidget from './components/ChatWidget.jsx';
+import AccountPage from './pages/AccountPage.jsx';
 import DriverJob from './pages/DriverJob.jsx';
 import { LiveProvider } from './components/live/LiveContext.jsx';
 import { newFlow } from './components/estimate/newFlow.js';
@@ -71,6 +72,13 @@ export default function App() {
     setNotice('');
     // Came here from "Select" on a mover? Go straight back to the saved estimate.
     setView(flow.selected ? 'estimate' : 'home');
+  }
+
+  /** My profile saved: show the new name everywhere and keep it after a reload. */
+  function handleUserUpdated(user) {
+    const next = { ...session, user };
+    saveSession(next);
+    setSession(next);
   }
 
   function logout() {
@@ -139,7 +147,7 @@ export default function App() {
   }
 
   const Home = HOME_BY_ROLE[session.user.role] || CustomerHome;
-  const VIEWS = ['estimate', 'bookings', 'requests', 'assign', 'fleet', 'profile', 'track', 'notifications', 'job', 'invoice', 'verify', 'users', 'reports'];
+  const VIEWS = ['estimate', 'bookings', 'requests', 'assign', 'fleet', 'profile', 'track', 'notifications', 'job', 'invoice', 'verify', 'users', 'reports', 'account'];
   const activeView = VIEWS.includes(view) ? view : 'home';
   const navigate = (v, p = {}) => {
     setParams(p);
@@ -158,6 +166,7 @@ export default function App() {
         <TrackPage key={params.bookingId || 'mine'} token={session.token} role={session.user.role} bookingId={params.bookingId} onNavigate={navigate} />
       )}
       {activeView === 'notifications' && <NotificationsPage token={session.token} />}
+      {activeView === 'account' && <AccountPage key={session.user.id} token={session.token} user={session.user} onUserUpdated={handleUserUpdated} />}
       {activeView === 'invoice' && <InvoicePage key={params.bookingId} token={session.token} role={session.user.role} bookingId={params.bookingId} onNavigate={navigate} />}
       {activeView === 'verify' && <AdminVerification token={session.token} />}
       {activeView === 'users' && <AdminUsers token={session.token} me={session.user.id} />}
