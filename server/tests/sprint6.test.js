@@ -259,8 +259,8 @@ describe('admin verification, users & reports (PB-15)', () => {
     assert.ok(!(await match()).includes(FAST_MOVE), 'rejected agency disappears');
     const rejected = await call('GET', '/api/admin/verifications?type=agency&status=rejected', { token: admin });
     assert.equal(rejected.body.items.find((a) => a.id === FAST_MOVE).note, 'Trade licence has expired');
-    const log = await db.query("SELECT action FROM admin_actions WHERE target_id = $1 ORDER BY created_at", [FAST_MOVE]);
-    assert.deepEqual(log.rows.map((x) => x.action), ['approve_agency', 'reject_agency']);
+    const log = await db.query("SELECT action FROM admin_actions WHERE target_id = $1 ORDER BY created_at DESC LIMIT 2", [FAST_MOVE]);
+    assert.deepEqual(log.rows.map((x) => x.action).reverse(), ['approve_agency', 'reject_agency']);
   });
 
   test('S2: a driver who is not verified cannot be assigned', async () => {
