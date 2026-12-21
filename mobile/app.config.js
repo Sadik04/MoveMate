@@ -1,14 +1,6 @@
-// Adds secrets from the environment to app.json at build time (Sprint 6, Android APK).
-// GOOGLE_MAPS_ANDROID_KEY: a Google key with "Maps SDK for Android" enabled. Expo Go does not
-// need it, but the installed APK shows a blank map without it. Set it in eas.json or as an EAS secret.
-// The expo-location plugin is added only when the package is installed, so "npx expo start"
-// still works before "npx expo install expo-location react-native-maps" has been run.
-function installed(name) {
-  try { require.resolve(`${name}/package.json`, { paths: [__dirname] }); return true; } catch { return false; }
-}
-
-// The expo-location plugin (location permission text for app builds) is added only when the
-// package is installed, so "npx expo start" never fails before "npm install".
+// Adds settings to app.json at build time (Sprint 6, Android APK).
+// GOOGLE_MAPS_ANDROID_KEY comes from the EAS environment variable (never put the key in code).
+// Plugins are added only when their package is installed, so "npx expo start" never fails before "npm install".
 function installed(name) {
   try {
     require.resolve(`${name}/package.json`, { paths: [__dirname] });
@@ -25,11 +17,9 @@ module.exports = ({ config }) => ({
   plugins: [
     ...(config.plugins || []),
     ...(installed('expo-location') ? [['expo-location', { locationWhenInUsePermission: LOCATION_TEXT }]] : []),
-  ],
-  plugins: [
-    ...(config.plugins || []),
-    ...(installed('expo-location')
-      ? [['expo-location', { locationWhenInUsePermission: 'MoveMate shares your location with the customer while you drive a move.' }]]
+    // Release APK: R8 code shrinking removed WorkManager's database class and the app crashed at start.
+    ...(installed('expo-build-properties')
+      ? [['expo-build-properties', { android: { enableMinifyInReleaseBuilds: false, enableShrinkResourcesInReleaseBuilds: false } }]]
       : []),
   ],
   android: {
