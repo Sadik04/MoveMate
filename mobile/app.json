@@ -23,6 +23,12 @@
     },
     "web": {
       "favicon": "./assets/icon.png"
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "471cc723-9827-4fde-838d-098ccb20530e"
+      }
+    },
+    "owner": "sadik04"
   }
 }

@@ -1,25 +1,16 @@
 {
-  "cli": {
-    "appVersionSource": "local"
-  },
+  "cli": { "appVersionSource": "local" },
   "build": {
     "preview": {
       "distribution": "internal",
-      "android": {
-        "buildType": "apk"
-      },
-      "env": {
-        "EXPO_PUBLIC_API_URL": "https://YOUR-RENDER-APP.onrender.com",
-        "GOOGLE_MAPS_ANDROID_KEY": ""
-      }
+      "environment": "preview",
+      "android": { "buildType": "apk" },
+      "env": { "EXPO_PUBLIC_API_URL": "https://movemate-h4qa.onrender.com" }
     },
     "production": {
-      "android": {
-        "buildType": "app-bundle"
-      },
-      "env": {
-        "EXPO_PUBLIC_API_URL": "https://YOUR-RENDER-APP.onrender.com"
-      }
+      "environment": "production",
+      "android": { "buildType": "app-bundle" },
+      "env": { "EXPO_PUBLIC_API_URL": "https://movemate-h4qa.onrender.com" }
     }
   }
 }
