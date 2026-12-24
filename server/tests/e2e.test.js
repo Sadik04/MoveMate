@@ -84,6 +84,7 @@ test('a complete move, from guest estimate to admin report', async () => {
 
   // 4. Agency accepts (PB-07) and assigns the nearest truck + a driver (PB-08/09)
   const staff = await login('agency@movemate.com', 'Agency@1234');
+  const before = (await call('GET', '/api/agency/dashboard', { token: staff })).body.revenue;
   assert.equal((await call('POST', `/api/agency/requests/${id}/accept`, { token: staff })).status, 200);
   const alloc = await call('GET', `/api/agency/requests/${id}/allocation`, { token: staff });
   const truck = alloc.body.vehicles[0];
@@ -100,6 +101,13 @@ test('a complete move, from guest estimate to admin report', async () => {
   for (const status of ['arrived_at_pickup', 'in_transit', 'completed']) {
     assert.equal((await call('POST', `/api/driver/jobs/${id}/status`, { token: driverToken, body: { status } })).status, 200);
   }
+
+  // The agency's revenue includes the completed move straight away (A1 dashboard)
+  const booked = (await db.query('SELECT total_price FROM bookings WHERE id = $1', [id])).rows[0];
+  const afterRev = (await call('GET', '/api/agency/dashboard', { token: staff })).body.revenue;
+  console.log('  revenue before', before, 'after', afterRev, 'price', booked.total_price);
+  assert.equal(afterRev.completedJobs, before.completedJobs + 1);
+  assert.equal(afterRev.total, before.total + Number(booked.total_price));
 
   // 6. Notifications arrived for the customer (PB-12)
   const notes = await call('GET', '/api/notifications', { token: customer });

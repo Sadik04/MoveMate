@@ -53,6 +53,9 @@ router.post('/bookings', customerOnly, async (req, res) => {
   }
 
   const total = agency.price;
+  if (!Number.isFinite(total) || total <= 0) {
+    return res.status(409).json({ error: 'Conflict', message: 'The price for this move could not be worked out. Please get a new estimate.' });
+  }
   const advance = roundTo(total * ADVANCE_RATE, 10);
   const moveAt = `${data.moveDate}T${data.moveTime}:00+06:00`;
 

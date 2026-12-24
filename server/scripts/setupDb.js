@@ -4,6 +4,7 @@
  *   npm run db:reset         -> DELETE everything, then rebuild and add demo accounts
  */
 const fs = require('fs');
+const { repairPrices } = require('./repairPrices');
 const path = require('path');
 const { Client } = require('pg');
 const bcrypt = require('bcryptjs');
@@ -195,6 +196,7 @@ async function main() {
     await client.query(fs.readFileSync(path.join(__dirname, '../db/schema.sql'), 'utf8'));
     console.log('Schema is up to date.');
     await seed(client);
+    await repairPrices(client); // fixes bookings saved with a NaN price before the distance fix
     console.log(`Demo data loaded (${DEMO_AGENCIES.length} agencies).\n`);
     console.log('Demo accounts (email / password):');
     for (const u of DEMO_USERS) console.log(`  ${u.role.padEnd(13)} ${u.email.padEnd(24)} ${u.password}`);

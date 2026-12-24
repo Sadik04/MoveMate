@@ -271,14 +271,14 @@ router.get('/admin/reports', adminOnly, async (req, res) => {
       `SELECT count(*) AS total,
               count(*) FILTER (WHERE b.status = 'completed') AS completed,
               count(*) FILTER (WHERE b.status = 'cancelled') AS cancelled,
-              COALESCE(sum(b.total_price) FILTER (WHERE b.status = 'completed'), 0) AS revenue
+              COALESCE(sum(b.total_price) FILTER (WHERE b.status = 'completed' AND b.total_price <> 'NaN'), 0) AS revenue
          FROM bookings b WHERE ${DHAKA_DAY} BETWEEN $1::date AND $2::date`,
       [r.from, r.to],
     ),
     db.query(
       `SELECT a.id, a.name, a.rating, a.rating_count, count(b.id) AS bookings,
               count(b.id) FILTER (WHERE b.status = 'completed') AS completed,
-              COALESCE(sum(b.total_price) FILTER (WHERE b.status = 'completed'), 0) AS revenue
+              COALESCE(sum(b.total_price) FILTER (WHERE b.status = 'completed' AND b.total_price <> 'NaN'), 0) AS revenue
          FROM agencies a JOIN bookings b ON b.agency_id = a.id AND ${DHAKA_DAY} BETWEEN $1::date AND $2::date
         GROUP BY a.id ORDER BY completed DESC, bookings DESC, a.rating DESC LIMIT 5`,
       [r.from, r.to],

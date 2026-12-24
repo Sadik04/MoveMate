@@ -9,7 +9,7 @@ const W_BOLD = [278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,
 /** Keeps characters the standard fonts can show; others become "?" (e.g. Bangla script). */
 function clean(text) {
   return String(text ?? '')
-    .replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/→/g, '->').replace(/৳/g, 'Tk ')
+    .replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/→/g, '->').replace(/৳/g, 'Tk ').replace(/×/g, 'x').replace(/³/g, '3')
     .replace(/[^\x20-\x7E]/g, '?');
 }
 const esc = (t) => clean(t).replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');

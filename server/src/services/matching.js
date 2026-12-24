@@ -66,6 +66,7 @@ async function recommendAgencies(estimate, moveDate, sort = 'best') {
   // notReady = verified but not set up yet (no base area or no verified driver), so it can't take jobs.
   const excluded = { unverified: Number(unverified.rows[0].n) || 0, notReady: 0, noFreeVehicle: 0, outOfArea: 0 };
   const midPrice = (estimate.priceMin + estimate.priceMax) / 2;
+  if (!Number.isFinite(midPrice)) return { agencies: [], excluded }; // broken estimate: never offer a NaN price
   const candidates = [];
 
   for (const r of rows) {

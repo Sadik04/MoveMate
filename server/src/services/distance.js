@@ -47,9 +47,14 @@ async function googleRoute(from, to, apiKey, { polyline = false } = {}) {
     if (!res.ok) throw new Error(`Google Routes API ${res.status}`);
     const route = (await res.json()).routes?.[0];
     if (!route) throw new Error('No route found');
+    // Google leaves a field out when it is 0 (e.g. pickup and drop-off in the same area),
+    // so a missing value means 0, never NaN.
+    const meters = Number(route.distanceMeters ?? 0);
+    const seconds = Number.parseInt(route.duration ?? '0', 10);
+    if (!Number.isFinite(meters) || !Number.isFinite(seconds)) throw new Error('Route without distance');
     return {
-      distanceKm: Math.round(route.distanceMeters / 100) / 10,
-      durationMin: Math.round(Number.parseInt(route.duration, 10) / 60),
+      distanceKm: Math.round(meters / 100) / 10,
+      durationMin: Math.round(seconds / 60),
       source: 'google',
       polyline: route.polyline?.encodedPolyline || null, // the real road route, drawn on the map
     };
@@ -58,16 +63,25 @@ async function googleRoute(from, to, apiKey, { polyline = false } = {}) {
   }
 }
 
+// A move inside one area still drives a few km between the two addresses, so a trip is
+// never priced below this distance (pickup and drop-off areas share one map point).
+const MIN_TRIP_KM = 2;
+
+function withMinimum(route) {
+  if (route.distanceKm >= MIN_TRIP_KM) return route;
+  return { ...route, distanceKm: MIN_TRIP_KM, durationMin: Math.max(route.durationMin || 0, 10) };
+}
+
 async function getRoute(from, to, options = {}) {
   const apiKey = process.env.GOOGLE_MAPS_API_KEY;
   if (apiKey) {
     try {
-      return await googleRoute(from, to, apiKey, options);
+      return withMinimum(await googleRoute(from, to, apiKey, options));
     } catch (err) {
       console.warn(`Google Routes failed (${err.message}); using estimated distance.`);
     }
   }
-  return estimateRoad(from, to);
+  return withMinimum(estimateRoad(from, to));
 }
 
-module.exports = { getRoute, estimateRoad, haversineKm, CITY_SPEED_KMH, ROAD_FACTOR };
+module.exports = { MIN_TRIP_KM, getRoute, estimateRoad, haversineKm, CITY_SPEED_KMH, ROAD_FACTOR };
