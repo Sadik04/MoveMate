@@ -12,7 +12,7 @@
     "dev": "node --watch src/server.js",
     "db:setup": "node scripts/setupDb.js",
     "db:reset": "node scripts/setupDb.js --reset",
-    "test": "node --test --test-concurrency=1 tests/api.test.js tests/estimate.test.js tests/booking.test.js tests/fleet.test.js tests/transit.test.js tests/livegps.test.js tests/sprint6.test.js tests/onboarding.test.js tests/verification.test.js tests/chatbot.test.js tests/account.test.js tests/e2e.test.js",
+    "test": "node --test --test-concurrency=1 tests/api.test.js tests/estimate.test.js tests/booking.test.js tests/fleet.test.js tests/transit.test.js tests/livegps.test.js tests/sprint6.test.js tests/onboarding.test.js tests/verification.test.js tests/chatbot.test.js tests/account.test.js tests/revenue.test.js tests/e2e.test.js",
     "loadtest": "node scripts/loadtest.js"
   },
   "dependencies": {

@@ -63,8 +63,8 @@ router.get('/agency/dashboard', only('agency_staff'), async (req, res) => {
       [agencyId],
     ),
     db.query(
-      `SELECT COALESCE(sum(total_price), 0) AS total,
-              COALESCE(sum(total_price) FILTER (WHERE completed_at >= date_trunc('month', now())), 0) AS month,
+      `SELECT COALESCE(sum(total_price) FILTER (WHERE total_price <> 'NaN'), 0) AS total,
+              COALESCE(sum(total_price) FILTER (WHERE completed_at >= date_trunc('month', now()) AND total_price <> 'NaN'), 0) AS month,
               count(*) AS jobs
          FROM bookings WHERE agency_id = $1 AND status = 'completed'`,
       [agencyId],
